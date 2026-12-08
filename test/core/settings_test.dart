@@ -1,0 +1,62 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sudoku_port/core/enums.dart';
+import 'package:sudoku_port/core/settings.dart';
+
+void main() {
+  test('defaults match org.gnome.Sudoku gschema', () {
+    final settings = SudokuSettings();
+    expect(settings.showTimer, isFalse);
+    expect(settings.autocleanEarmarks, isFalse);
+    expect(settings.numberPickerSecondClick, isFalse);
+    expect(settings.showPossibilities, isFalse);
+    expect(settings.duplicateWarnings, isTrue);
+    expect(settings.solutionWarnings, isTrue);
+    expect(settings.earmarkWarnings, isFalse);
+    expect(settings.highlightRowColumn, isFalse);
+    expect(settings.highlightBlock, isFalse);
+    expect(settings.highlightNumbers, isFalse);
+    expect(settings.zoomLevel, ZoomLevel.medium);
+  });
+
+  test('JSON round-trip preserves all 11 settings', () {
+    final settings = SudokuSettings(
+      showTimer: true,
+      autocleanEarmarks: true,
+      numberPickerSecondClick: true,
+      showPossibilities: true,
+      duplicateWarnings: false,
+      solutionWarnings: false,
+      earmarkWarnings: true,
+      highlightRowColumn: true,
+      highlightBlock: true,
+      highlightNumbers: true,
+      zoomLevel: ZoomLevel.large,
+    );
+    final json = settings.toJson();
+    final decoded = jsonDecode(json) as Map<String, dynamic>;
+    expect(decoded.length, 11);
+    expect(decoded['zoom-level'], 'large');
+    final restored = SudokuSettings.fromJson(json);
+    expect(restored.toJson(), json);
+  });
+
+  test('unknown or missing keys fall back to defaults', () {
+    final restored = SudokuSettings.fromJson(
+      '{"zoom-level":"huge","duplicate-warnings":false,"extra":1}',
+    );
+    expect(restored.zoomLevel, ZoomLevel.medium);
+    expect(restored.duplicateWarnings, isFalse);
+    expect(restored.solutionWarnings, isTrue);
+    expect(SudokuSettings.fromJson('{}').toJson(), SudokuSettings().toJson());
+  });
+
+  test('copyWith changes only requested fields', () {
+    final original = SudokuSettings();
+    final changed = original.copyWith(zoomLevel: ZoomLevel.small);
+    expect(changed.zoomLevel, ZoomLevel.small);
+    expect(changed.duplicateWarnings, original.duplicateWarnings);
+    expect(original.zoomLevel, ZoomLevel.medium);
+  });
+}
