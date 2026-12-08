@@ -1,0 +1,25 @@
+---
+summary: "Семантика ввода GNOME Sudoku: выбор, earmarks, autoclean, предупреждения, undo/redo, подсветка, завершение. Читать перед портом поля и обработчиков ввода."
+sources:
+  - ../../origin/src/cell.rs
+  - ../../origin/src/grid.rs
+  - ../../origin/src/game_view.rs
+  - ../../origin/src/lib/backend.rs
+  - ../../origin/src/lib/game.rs
+  - ../../origin/src/lib/board.rs
+---
+
+## Выбор и навигация
+Старт — центр (4,4) (`grid.rs:124-125`). Клик/фокус выбирает ячейку и закрывает поповер (`cell.rs:184-238`, `grid.rs:138-151`); Escape снимает подсветку (`grid.rs:753-761`). WASD и Tab с переходом через край (`grid.rs:59-64,490-539`).
+
+## Клавиатура и мышь
+`1–9` — значение, `Ctrl+1..9` — earmark (`cell.rs:50-59`); `e` переключает режим (`cell.rs:232`), `p`, `Ctrl+R`, `u/Ctrl+Z`, `r/Ctrl+Shift+Z` (`game_view.rs:57-64`). ЛКМ/ПКМ с Ctrl открывают value/earmark picker (`cell.rs:212-222`); кнопки мыши 8/9 — undo/redo (`game_view.rs:173-198`).
+
+## Ввод и состояние
+`game_set_value` игнорирует fixed-клетки и то же значение (`backend.rs:344-377`). При `autoclean_earmarks` цифра гасится в 21 соседней клетке и чистятся earmarks целевой (`game.rs:442-469`). Обычная вставка тоже чистит earmarks целевой. Earmarks допустимы только в пустых клетках (`backend.rs:379-390`); очистка удаляет значение, иначе earmarks (`backend.rs:344-359`). `is_complete` — пустой `broken` и 81 заполненная клетка (`board.rs:143-146`).
+
+## Ошибки, подсветка, завершение
+Предупреждения: дубли, несовпадение с `solution`, невозможный earmark (`cell.rs:521-571`). Подсветка строки/столбца/блока/совпадающих цифр (`grid.rs:257-335`). Завершение — анимация ~800 мс по `play_order` и диалог (`grid.rs:693-751`, `game_view.rs:462-521`).
+
+## Undo/redo
+Стек `StackItem{value_changes, earmark_changes, action}`; новый action обрезает redo (`game.rs:113-122,207-222,571-634`). Известный quirk — в [../decisions/upstream-quirks.md](../decisions/upstream-quirks.md).
