@@ -1,0 +1,458 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/backend.dart';
+import '../core/enums.dart';
+import '../core/game.dart';
+import '../core/settings.dart';
+import '../ui/sudoku_grid.dart';
+import 'dialogs.dart';
+import 'json_file_storage.dart';
+
+/// Игровой экран (`origin/src/blueprints/game-view.blp` + `origin/src/game_view.rs`).
+class SudokuGameView extends StatefulWidget {
+  final SudokuBackend backend;
+  final SudokuGridController gridController;
+  final Widget menuButton;
+  final VoidCallback onNewGame;
+  final VoidCallback onPlayAgain;
+  final VoidCallback onQuit;
+
+  const SudokuGameView({
+    super.key,
+    required this.backend,
+    required this.gridController,
+    required this.menuButton,
+    required this.onNewGame,
+    required this.onPlayAgain,
+    required this.onQuit,
+  });
+
+  @override
+  State<SudokuGameView> createState() => SudokuGameViewState();
+}
+
+class SudokuGameViewState extends State<SudokuGameView> {
+  bool _undoEnabled = false;
+  bool _redoEnabled = false;
+  bool _resetEnabled = false;
+  bool _pauseEnabled = true;
+  bool _newHighscore = false;
+
+  StreamSubscription<void>? _gameChangedSub;
+  StreamSubscription<SudokuSettings>? _settingsSub;
+  StreamSubscription<bool>? _earmarkModeSub;
+  StreamSubscription<void>? _tickSub;
+  StreamSubscription<bool>? _pausedSub;
+  StreamSubscription<void>? _completedSub;
+  StreamSubscription<StackAction>? _actionSub;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscribeBackend();
+    _syncFromGameInitial();
+    _subscribeGame();
+  }
+
+  @override
+  void didUpdateWidget(covariant SudokuGameView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.backend != widget.backend) {
+      _unsubscribeAll();
+      _subscribeBackend();
+      _syncFromGameInitial();
+      _subscribeGame();
+    }
+  }
+
+  void _subscribeBackend() {
+    _gameChangedSub = widget.backend.gameChanged.listen((_) {
+      _newHighscore = false;
+      _pauseEnabled = true;
+      _syncFromGameInitial();
+      _subscribeGame();
+      if (mounted) setState(() {});
+    });
+    _settingsSub = widget.backend.settingsChanged.listen((_) {
+      if (mounted) setState(() {});
+    });
+    _earmarkModeSub = widget.backend.earmarkModeChanged.listen((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  void _syncFromGameInitial() {
+    if (!widget.backend.gameExists) {
+      _undoEnabled = false;
+      _redoEnabled = false;
+      _resetEnabled = false;
+      return;
+    }
+    // Совпадает с `game_view.rs:389-391` (`initialize_buttons`), включая
+    // апстрим-квайрк `game_can_undo`!
+    _undoEnabled = widget.backend.gameCanUndo;
+    _redoEnabled = widget.backend.gameCanRedo;
+    _resetEnabled = !widget.backend.gameIsEmpty;
+  }
+
+  void _subscribeGame() {
+    _unsubscribeGame();
+    final game = widget.backend.game;
+    if (game == null) return;
+
+    _tickSub = game.tick.listen((_) {
+      if (mounted) setState(() {});
+    });
+    _pausedSub = game.paused.listen((paused) {
+      if (!mounted) return;
+      setState(() {
+        // Совпадает с `game_view.rs:587` (перенос 1:1).
+        _resetEnabled = paused ? false : widget.backend.gameIsEmpty;
+      });
+    });
+    _completedSub = game.completed.listen((_) {
+      if (!mounted) return;
+      _onGameCompleted();
+    });
+    _actionSub = game.actionCompleted.listen((_) {
+      if (!mounted) return;
+      setState(() {
+        // Совпадает с `game_view.rs:550-552` (`action-completed`).
+        _undoEnabled = !game.isUndoStackNull;
+        _redoEnabled = !game.isRedoStackNull;
+        _resetEnabled = !game.board.isEmpty();
+      });
+    });
+  }
+
+  void _unsubscribeGame() {
+    _tickSub?.cancel();
+    _pausedSub?.cancel();
+    _completedSub?.cancel();
+    _actionSub?.cancel();
+    _tickSub = null;
+    _pausedSub = null;
+    _completedSub = null;
+    _actionSub = null;
+  }
+
+  void _unsubscribeAll() {
+    _gameChangedSub?.cancel();
+    _settingsSub?.cancel();
+    _earmarkModeSub?.cancel();
+    _gameChangedSub = null;
+    _settingsSub = null;
+    _earmarkModeSub = null;
+    _unsubscribeGame();
+  }
+
+  void _onGameCompleted() {
+    widget.backend.saveCompleted();
+    widget.backend.gameStopClock();
+    final highscoreChanged = widget.backend.saveHighscore();
+    setState(() {
+      _newHighscore = highscoreChanged;
+      _resetEnabled = false;
+      _undoEnabled = false;
+      _redoEnabled = false;
+      _pauseEnabled = false;
+    });
+  }
+
+  Future<void> showCompletedDialog() async {
+    if (!mounted) return;
+    final isCustom =
+        widget.backend.selectedDifficulty == DifficultyCategory.custom;
+    final result = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Text('Puzzle Completed!'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop('quit'),
+            child: const Text('Quit'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop('start-menu'),
+            child: Text(isCustom ? 'New Game…' : 'Change Difficulty'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop('play-again'),
+            child: const Text('Play Again'),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    switch (result) {
+      case 'quit':
+        widget.onQuit();
+      case 'start-menu':
+        widget.onNewGame();
+      case 'play-again':
+        widget.onPlayAgain();
+    }
+  }
+
+  Future<void> sharePuzzle() async {
+    if (!widget.backend.gameExists) return;
+    await Clipboard.setData(ClipboardData(text: widget.backend.gameAscii));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(
+        const SnackBar(
+          content: Text('Puzzle copied to clipboard'),
+          duration: Duration(seconds: 3),
+        ),
+      );
+  }
+
+  Future<void> saveGameAs() async {
+    if (!widget.backend.gameExists) return;
+    final storage = widget.backend.storage;
+    final baseDir = storage is JsonFileSudokuStorage
+        ? storage.savedDir.path
+        : Directory.current.path;
+    final initialPath =
+        '$baseDir${Platform.pathSeparator}${widget.backend.gameSaveAsSuggestedName}';
+    final path = await showSavePathDialog(
+      context,
+      title: 'Save Game As…',
+      initialPath: initialPath,
+    );
+    if (path == null || path.isEmpty) return;
+    final json = widget.backend.game!.board.toJson(
+      widget.backend.settings.showTimer ? widget.backend.gameTimePlayed : -1.0,
+    );
+    File(path)
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync(json);
+  }
+
+  Future<void> exportPuzzle() async {
+    if (!widget.backend.gameExists) return;
+    final baseDir = Directory.current.path;
+    final initialPath = '$baseDir${Platform.pathSeparator}Sudoku puzzle.skp';
+    final path = await showSavePathDialog(
+      context,
+      title: 'Export Puzzle…',
+      initialPath: initialPath,
+    );
+    if (path == null || path.isEmpty) return;
+    File(path)
+      ..parent.createSync(recursive: true)
+      ..writeAsStringSync(widget.backend.gameExportPretty);
+  }
+
+  String _formatDuration(int seconds) {
+    final safe = seconds < 0 ? 0 : seconds;
+    final hours = safe ~/ 3600;
+    final minutes = (safe % 3600) ~/ 60;
+    final secs = safe % 60;
+    String two(int n) => n.toString().padLeft(2, '0');
+    if (hours > 0) return '$hours:${two(minutes)}:${two(secs)}';
+    return '${two(minutes)}:${two(secs)}';
+  }
+
+  @override
+  void dispose() {
+    _unsubscribeAll();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final hasGame = widget.backend.gameExists;
+    final showTimer = widget.backend.settings.showTimer;
+    final paused = hasGame && widget.backend.gamePaused;
+    final difficultyLabel =
+        hasGame ? widget.backend.gameDifficulty.displayName : '';
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final height = constraints.maxHeight;
+        final portrait = height > 0 && (width / height) <= 0.75;
+        final widthIsSmall = width < 600;
+
+        final showClock = showTimer && (!widthIsSmall || portrait);
+        final showRedo = !showTimer || !widthIsSmall || portrait;
+
+        return Listener(
+          onPointerDown: (event) {
+            if ((event.buttons & kBackMouseButton) != 0 && _undoEnabled) {
+              widget.backend.gameUndo();
+            } else if ((event.buttons & kForwardMouseButton) != 0 &&
+                _redoEnabled) {
+              widget.backend.gameRedo();
+            }
+          },
+          child: Scaffold(
+            appBar: AppBar(
+              centerTitle: true,
+              leadingWidth: portrait ? 0 : 200,
+              leading: portrait
+                  ? null
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const SizedBox(width: 4),
+                        _undoButton(),
+                        if (showRedo) _redoButton(),
+                        _earmarkModeButton(),
+                        if (showTimer) _pauseButton(paused),
+                      ],
+                    ),
+              title: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Text('Sudoku'),
+                  if (difficultyLabel.isNotEmpty)
+                    Text(
+                      difficultyLabel,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+              actions: [
+                if (portrait && showClock) _buildClockWidget(context),
+                if (!portrait && showClock) ...[
+                  _buildClockWidget(context),
+                  const SizedBox(width: 4),
+                ],
+                widget.menuButton,
+              ],
+            ),
+            body: GestureDetector(
+              behavior: HitTestBehavior.translucent,
+              onTap: () {
+                if (hasGame && !widget.backend.gamePaused) {
+                  widget.gridController.unselect();
+                }
+              },
+              onSecondaryTap: () {
+                if (hasGame && !widget.backend.gamePaused) {
+                  widget.gridController.unselect();
+                }
+              },
+              child: SudokuGridWidget(
+                backend: widget.backend,
+                controller: widget.gridController,
+                onCompletedAnimationFinished: showCompletedDialog,
+              ),
+            ),
+            bottomNavigationBar: portrait
+                ? BottomAppBar(
+                    height: 56,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Row(
+                      children: [
+                        _undoButton(),
+                        if (showRedo) _redoButton(),
+                        const Spacer(),
+                        _earmarkModeButton(),
+                        if (showTimer) _pauseButton(paused),
+                      ],
+                    ),
+                  )
+                : null,
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _undoButton() {
+    return IconButton(
+      key: const ValueKey('undo-button'),
+      tooltip: 'Undo Action',
+      icon: const Icon(Icons.undo),
+      onPressed: _undoEnabled ? widget.backend.gameUndo : null,
+    );
+  }
+
+  Widget _redoButton() {
+    return IconButton(
+      key: const ValueKey('redo-button'),
+      tooltip: 'Redo Action',
+      icon: const Icon(Icons.redo),
+      onPressed: _redoEnabled ? widget.backend.gameRedo : null,
+    );
+  }
+
+  Widget _earmarkModeButton() {
+    final active = widget.backend.earmarkMode;
+    return IconButton(
+      key: const ValueKey('earmark-mode-button'),
+      tooltip: 'Earmark Mode',
+      isSelected: active,
+      icon: Icon(active ? Icons.edit : Icons.edit_outlined),
+      onPressed: () {
+        widget.backend.setEarmarkMode(!active);
+      },
+    );
+  }
+
+  Widget _pauseButton(bool paused) {
+    return IconButton(
+      key: const ValueKey('pause-button'),
+      tooltip: paused ? 'Play' : 'Pause',
+      icon: Icon(paused ? Icons.play_arrow : Icons.pause),
+      onPressed: _pauseEnabled ? widget.backend.gameTogglePause : null,
+    );
+  }
+
+  Widget _buildClockWidget(BuildContext context) {
+    if (!widget.backend.gameExists) return const SizedBox.shrink();
+    final elapsed = widget.backend.gameTimePlayed.toInt();
+    final highscore = widget.backend.gameHighscore;
+    final theme = Theme.of(context);
+
+    Color? timeColor;
+    String? tooltip;
+    if (highscore != null) {
+      final hsSec = highscore.toInt();
+      tooltip = '🥇${_formatDuration(hsSec)}';
+      if (elapsed <= hsSec - 60) {
+        timeColor = Colors.green;
+      } else if (elapsed <= hsSec) {
+        timeColor = Colors.orange;
+      }
+    }
+
+    final content = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (_newHighscore)
+          const Text('🥇', style: TextStyle(fontSize: 16))
+        else
+          const Icon(Icons.schedule, size: 18),
+        const SizedBox(width: 6),
+        Text(
+          _formatDuration(elapsed),
+          key: const ValueKey('clock-label'),
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: timeColor,
+            fontFeatures: const [FontFeature.tabularFigures()],
+          ),
+        ),
+      ],
+    );
+
+    if (tooltip != null) {
+      return Tooltip(message: tooltip, child: content);
+    }
+    return content;
+  }
+
+  bool get resetEnabled => _resetEnabled;
+}

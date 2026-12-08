@@ -1,0 +1,296 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../core/backend.dart';
+import '../core/enums.dart';
+import 'dialogs.dart';
+
+/// Начальный экран выбора сложности (`origin/src/blueprints/start-view.blp` + `start_view.rs`).
+class SudokuStartView extends StatefulWidget {
+  final SudokuBackend backend;
+  final bool isGenerating;
+  final Widget menuButton;
+  final VoidCallback onBack;
+  final VoidCallback onStartGeneratedGame;
+  final VoidCallback onStartSharedGame;
+  final bool enableClipboardCheck;
+
+  const SudokuStartView({
+    super.key,
+    required this.backend,
+    required this.isGenerating,
+    required this.menuButton,
+    required this.onBack,
+    required this.onStartGeneratedGame,
+    required this.onStartSharedGame,
+    this.enableClipboardCheck = true,
+  });
+
+  @override
+  State<SudokuStartView> createState() => _SudokuStartViewState();
+}
+
+class _SudokuStartViewState extends State<SudokuStartView> {
+  StreamSubscription<void>? _tgameSub;
+  String _lastClipboardText = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _tgameSub = widget.backend.tgameChanged.listen((_) {
+      if (mounted) setState(() {});
+    });
+    if (widget.backend.selectedDifficulty == DifficultyCategory.custom) {
+      _checkClipboard();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant SudokuStartView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.backend != widget.backend) {
+      _tgameSub?.cancel();
+      _tgameSub = widget.backend.tgameChanged.listen((_) {
+        if (mounted) setState(() {});
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _tgameSub?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _checkClipboard() async {
+    if (!widget.enableClipboardCheck) return;
+    try {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final text = data?.text;
+      if (text != null && text != _lastClipboardText) {
+        _lastClipboardText = text;
+        widget.backend.checkClipboard(text);
+      }
+    } catch (_) {
+      // Игнорируем ошибку доступа к буферу обмена (например, в headless-среде).
+    }
+  }
+
+  void _selectDifficulty(DifficultyCategory difficulty) {
+    widget.backend.setSelectedDifficulty(difficulty);
+    setState(() {});
+    if (difficulty == DifficultyCategory.custom) {
+      _checkClipboard();
+    }
+  }
+
+  Future<void> _handleOpenPuzzle() async {
+    final content = await showOpenPuzzleDialog(context);
+    if (!mounted || content == null) return;
+    final loaded = widget.backend.loadGameContent(content);
+    if (!loaded && mounted) {
+      final retry = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text(
+            'Failed to import the puzzle, please enter a valid Sudoku puzzle',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.of(context).pop(true),
+              child: const Text('Try Again'),
+            ),
+          ],
+        ),
+      );
+      if (retry == true && mounted) {
+        await _handleOpenPuzzle();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final selected = widget.backend.selectedDifficulty;
+    final hasShared = widget.backend.tgame != null;
+
+    return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        leading: widget.backend.gameExists
+            ? IconButton(
+                key: const ValueKey('start-back-button'),
+                tooltip: 'Back',
+                icon: const Icon(Icons.arrow_back),
+                onPressed: widget.onBack,
+              )
+            : null,
+        title: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('Sudoku'),
+            Text(
+              'Select Difficulty',
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+        actions: [widget.menuButton],
+      ),
+      body: Align(
+        alignment: Alignment.topCenter,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Select Puzzle Difficulty',
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: _buildDifficultyTile(
+                    title: 'Custom',
+                    difficulty: DifficultyCategory.custom,
+                    selected: selected,
+                  ),
+                ),
+                const SizedBox(height: 12),
+                Card(
+                  margin: EdgeInsets.zero,
+                  clipBehavior: Clip.antiAlias,
+                  child: Column(
+                    children: [
+                      _buildDifficultyTile(
+                        title: 'Easy',
+                        difficulty: DifficultyCategory.easy,
+                        selected: selected,
+                      ),
+                      const Divider(height: 1),
+                      _buildDifficultyTile(
+                        title: 'Medium',
+                        difficulty: DifficultyCategory.medium,
+                        selected: selected,
+                      ),
+                      const Divider(height: 1),
+                      _buildDifficultyTile(
+                        title: 'Hard',
+                        difficulty: DifficultyCategory.hard,
+                        selected: selected,
+                      ),
+                      const Divider(height: 1),
+                      _buildDifficultyTile(
+                        title: 'Very Hard',
+                        difficulty: DifficultyCategory.veryHard,
+                        selected: selected,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 160),
+                  child: selected == DifficultyCategory.custom
+                      ? (hasShared
+                            ? Row(
+                                key: const ValueKey('open-and-shared'),
+                                children: [
+                                  Expanded(
+                                    child: OutlinedButton(
+                                      onPressed: _handleOpenPuzzle,
+                                      child: const Text('Open…'),
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Expanded(
+                                    child: FilledButton(
+                                      key: const ValueKey(
+                                        'start-shared-button',
+                                      ),
+                                      onPressed: widget.onStartSharedGame,
+                                      child: const Text('Start Shared Game'),
+                                    ),
+                                  ),
+                                ],
+                              )
+                            : Center(
+                                key: const ValueKey('open-pill'),
+                                child: FilledButton(
+                                  key: const ValueKey('open-puzzle-button'),
+                                  style: FilledButton.styleFrom(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 28,
+                                      vertical: 14,
+                                    ),
+                                  ),
+                                  onPressed: _handleOpenPuzzle,
+                                  child: const Text('Open…'),
+                                ),
+                              ))
+                      : Center(
+                          key: const ValueKey('start-pill'),
+                          child: FilledButton(
+                            key: const ValueKey('start-game-button'),
+                            style: FilledButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 28,
+                                vertical: 14,
+                              ),
+                            ),
+                            onPressed: widget.isGenerating
+                                ? null
+                                : widget.onStartGeneratedGame,
+                            child: widget.isGenerating
+                                ? const SizedBox(
+                                    width: 18,
+                                    height: 18,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Text('Start Game'),
+                          ),
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDifficultyTile({
+    required String title,
+    required DifficultyCategory difficulty,
+    required DifficultyCategory selected,
+  }) {
+    final isSelected = selected == difficulty;
+    return ListTile(
+      key: ValueKey('difficulty-${difficulty.schemaName}'),
+      leading: Icon(
+        isSelected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+        color: isSelected ? Theme.of(context).colorScheme.primary : null,
+      ),
+      title: Text(title),
+      onTap: () => _selectDifficulty(difficulty),
+    );
+  }
+}

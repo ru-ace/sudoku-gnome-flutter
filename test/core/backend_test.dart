@@ -1,0 +1,146 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sudoku_port/core/backend.dart';
+import 'package:sudoku_port/core/board.dart';
+import 'package:sudoku_port/core/enums.dart';
+
+const String _samplePuzzle =
+    '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
+
+void main() {
+  group('SudokuBackend', () {
+    test('loads defaults and persists settings updates', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 42,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+
+      expect(backend.settings.duplicateWarnings, isTrue);
+      expect(backend.settings.zoomLevel, ZoomLevel.medium);
+
+      backend.zoomIn();
+      expect(backend.settings.zoomLevel, ZoomLevel.large);
+      expect(storage.settingsJson, contains('"zoom-level": "large"'));
+
+      backend.zoomOut();
+      expect(backend.settings.zoomLevel, ZoomLevel.medium);
+
+      backend.zoomIn();
+      backend.zoomReset();
+      expect(backend.settings.zoomLevel, ZoomLevel.medium);
+    });
+
+    test('generates game, sets values, saves and restores active save', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 123,
+        enableTimers: false,
+      );
+
+      backend.setSelectedDifficulty(DifficultyCategory.easy);
+      backend.generateGame(seed: 7);
+      expect(backend.gameExists, isTrue);
+      expect(backend.gameDifficulty, DifficultyCategory.easy);
+
+      // Найти первую не-fixed клетку и записать туда цифру.
+      Coord? emptyPos;
+      for (var r = 0; r < 9 && emptyPos == null; r++) {
+        for (var c = 0; c < 9; c++) {
+          final pos = Coord(r, c);
+          if (!backend.gameFixed(pos)) {
+            emptyPos = pos;
+            break;
+          }
+        }
+      }
+      expect(emptyPos, isNotNull);
+      final target = emptyPos!;
+      backend.gameSetValue(target, 4);
+      expect(backend.gameValue(target), 4);
+      expect(backend.gameCanUndo, isFalse); // Quirk: проверяет redo-стек.
+
+      backend.gameUndo();
+      expect(backend.gameValue(target), isNull);
+      expect(backend.gameCanUndo, isTrue); // Redo-стек не пуст.
+      backend.gameRedo();
+      expect(backend.gameValue(target), 4);
+
+      backend.dispose();
+      expect(storage.activeSaveJson, isNotNull);
+
+      // Восстановление в новом экземпляре backend.
+      final restored = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 123,
+        enableTimers: false,
+      );
+      addTearDown(restored.dispose);
+      expect(restored.gameExists, isTrue);
+      expect(restored.gameValue(target), 4);
+    });
+
+    test('showPossibilities enables earmarks immediately on toggle', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 1,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+      expect(backend.gameHasEarmarks(const Coord(0, 0)), isFalse);
+
+      backend.updateSettings(
+        backend.settings.copyWith(showPossibilities: true),
+      );
+      expect(backend.gameHasEarmarks(const Coord(0, 0)), isTrue);
+    });
+
+    test('checkClipboard parses shared ASCII and starts shared game', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 1,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+
+      final board = SudokuBoard.fromQqwing(_samplePuzzle);
+      final ascii = board.fixedToAscii();
+
+      expect(backend.checkClipboard('not-a-puzzle'), isFalse);
+      expect(backend.tgame, isNull);
+
+      expect(backend.checkClipboard(ascii), isTrue);
+      expect(backend.tgame, isNotNull);
+      expect(backend.gameExists, isFalse);
+
+      backend.startSharedGame();
+      expect(backend.gameExists, isTrue);
+      expect(backend.tgame, isNull);
+      expect(backend.gameAscii, ascii);
+    });
+
+    test('saveHighscore and saveCompleted update data and archive', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 1,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+
+      backend.loadGameContent(_samplePuzzle);
+      expect(backend.saveHighscore(), isTrue);
+      expect(backend.gameHighscore, isNotNull);
+
+      backend.saveCompleted();
+      expect(storage.activeSaveJson, isNull);
+      expect(storage.finishedGames, isNotEmpty);
+    });
+  });
+}
