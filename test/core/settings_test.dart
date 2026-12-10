@@ -18,9 +18,11 @@ void main() {
     expect(settings.highlightBlock, isFalse);
     expect(settings.highlightNumbers, isFalse);
     expect(settings.zoomLevel, ZoomLevel.medium);
+    expect(settings.language, 'auto');
+    expect(settings.theme, AppTheme.system);
   });
 
-  test('JSON round-trip preserves all 11 settings', () {
+  test('JSON round-trip preserves all 13 settings', () {
     final settings = SudokuSettings(
       showTimer: true,
       autocleanEarmarks: true,
@@ -33,11 +35,15 @@ void main() {
       highlightBlock: true,
       highlightNumbers: true,
       zoomLevel: ZoomLevel.large,
+      language: 'ru',
+      theme: AppTheme.dark,
     );
     final json = settings.toJson();
     final decoded = jsonDecode(json) as Map<String, dynamic>;
-    expect(decoded.length, 11);
+    expect(decoded.length, 13);
     expect(decoded['zoom-level'], 'large');
+    expect(decoded['language'], 'ru');
+    expect(decoded['theme'], 'dark');
     final restored = SudokuSettings.fromJson(json);
     expect(restored.toJson(), json);
   });

@@ -1,0 +1,407 @@
+{
+  "@@locale": "hu",
+  "newGame": "Új játék...",
+  "@newGame": {
+    "description": "GNOME Sudoku string: New Game…"
+  },
+  "reset": "Visszaállítás",
+  "@reset": {
+    "description": "GNOME Sudoku string: Reset"
+  },
+  "share": "Megosztás",
+  "@share": {
+    "description": "GNOME Sudoku string: Share"
+  },
+  "saveAs": "Mentés másként...",
+  "@saveAs": {
+    "description": "GNOME Sudoku string: Save As…"
+  },
+  "export": "Exportálás...",
+  "@export": {
+    "description": "GNOME Sudoku string: Export…"
+  },
+  "printGenerator": "Nyomtatási előállító",
+  "@printGenerator": {
+    "description": "GNOME Sudoku string: Print Generator"
+  },
+  "puzzle": "Feladvány",
+  "@puzzle": {
+    "description": "GNOME Sudoku string: Puzzle"
+  },
+  "zoom": "Nagyítás",
+  "@zoom": {
+    "description": "GNOME Sudoku string: Zoom"
+  },
+  "zoomOut": "Kicsinyítés",
+  "@zoomOut": {
+    "description": "GNOME Sudoku string: Zoom Out"
+  },
+  "zoomIn": "Nagyítás",
+  "@zoomIn": {
+    "description": "GNOME Sudoku string: Zoom In"
+  },
+  "leaveFullscreen": "Teljes képernyő elhagyása",
+  "@leaveFullscreen": {
+    "description": "GNOME Sudoku string: Leave Fullscreen"
+  },
+  "fullscreen": "Teljes képernyő",
+  "@fullscreen": {
+    "description": "GNOME Sudoku string: Fullscreen"
+  },
+  "preferences": "Beállítások",
+  "@preferences": {
+    "description": "GNOME Sudoku string: Preferences"
+  },
+  "keyboardShortcuts": "Gyorsbillentyűk",
+  "@keyboardShortcuts": {
+    "description": "GNOME Sudoku string: Keyboard Shortcuts"
+  },
+  "help": "Súgó",
+  "@help": {
+    "description": "GNOME Sudoku string: Help"
+  },
+  "aboutSudoku": "A Sudoku névjegye",
+  "@aboutSudoku": {
+    "description": "GNOME Sudoku string: About Sudoku"
+  },
+  "mainMenu": "Főmenü",
+  "@mainMenu": {
+    "description": "GNOME Sudoku string: Main Menu"
+  },
+  "failedImport": "Nem sikerült importálni a feladványt, adjon meg egy érvényes Sudoku-feladványt",
+  "@failedImport": {
+    "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
+  },
+  "cancel": "Mégse",
+  "@cancel": {
+    "description": "GNOME Sudoku string: Cancel"
+  },
+  "tryAgain": "Próbálja újra",
+  "@tryAgain": {
+    "description": "GNOME Sudoku string: Try Again"
+  },
+  "back": "Vissza",
+  "@back": {
+    "description": "GNOME Sudoku string: Back"
+  },
+  "sudoku": "Sudoku",
+  "@sudoku": {
+    "description": "GNOME Sudoku string: Sudoku"
+  },
+  "selectDifficulty": "Nehézség kiválasztása",
+  "@selectDifficulty": {
+    "description": "GNOME Sudoku string: Select Difficulty"
+  },
+  "selectPuzzleDifficulty": "Feladvány nehézségének kiválasztása",
+  "@selectPuzzleDifficulty": {
+    "description": "GNOME Sudoku string: Select Puzzle Difficulty"
+  },
+  "custom": "Egyéni",
+  "@custom": {
+    "description": "GNOME Sudoku string: Custom"
+  },
+  "easy": "Könnyű",
+  "@easy": {
+    "description": "GNOME Sudoku string: Easy"
+  },
+  "medium": "Közepes",
+  "@medium": {
+    "description": "GNOME Sudoku string: Medium"
+  },
+  "hard": "Nehéz",
+  "@hard": {
+    "description": "GNOME Sudoku string: Hard"
+  },
+  "veryHard": "Nagyon nehéz",
+  "@veryHard": {
+    "description": "GNOME Sudoku string: Very Hard"
+  },
+  "open": "Megnyitás...",
+  "@open": {
+    "description": "GNOME Sudoku string: Open…"
+  },
+  "startSharedGame": "Megosztott játék indítása",
+  "@startSharedGame": {
+    "description": "GNOME Sudoku string: Start Shared Game"
+  },
+  "startGame": "Játék indítása",
+  "@startGame": {
+    "description": "GNOME Sudoku string: Start Game"
+  },
+  "general": "Általános",
+  "@general": {
+    "description": "GNOME Sudoku string: General"
+  },
+  "timerAndHighscores": "Időzítő és legjobb pontszámok",
+  "@timerAndHighscores": {
+    "description": "GNOME Sudoku string: Timer and Highscores"
+  },
+  "automaticallyCleanEarmarks": "Füljelzők automatikus törlése",
+  "@automaticallyCleanEarmarks": {
+    "description": "GNOME Sudoku string: Automatically Clean Earmarks"
+  },
+  "numberPickerSecondClick": "Számválasztó a második kattintásra",
+  "@numberPickerSecondClick": {
+    "description": "GNOME Sudoku string: Number Picker on Second Click"
+  },
+  "showEarmarkPossibilities": "Füljelző lehetőségeinek megjelenítése",
+  "@showEarmarkPossibilities": {
+    "description": "GNOME Sudoku string: Show Earmark Possibilities"
+  },
+  "zoomLevel": "Nagyítási szint",
+  "@zoomLevel": {
+    "description": "GNOME Sudoku string: Zoom Level"
+  },
+  "small": "Small",
+  "@small": {
+    "description": "GNOME Sudoku string: Small"
+  },
+  "large": "Large",
+  "@large": {
+    "description": "GNOME Sudoku string: Large"
+  },
+  "warnings": "Figyelmeztetések",
+  "@warnings": {
+    "description": "GNOME Sudoku string: Warnings"
+  },
+  "duplicateWarnings": "Kettőzési figyelmeztetések",
+  "@duplicateWarnings": {
+    "description": "GNOME Sudoku string: Duplicate Warnings"
+  },
+  "solutionWarnings": "Megoldási figyelmeztetések",
+  "@solutionWarnings": {
+    "description": "GNOME Sudoku string: Solution Warnings"
+  },
+  "earmarkWarnings": "Füljelző figyelmeztetések",
+  "@earmarkWarnings": {
+    "description": "GNOME Sudoku string: Earmark Warnings"
+  },
+  "highlighter": "Kiemelő",
+  "@highlighter": {
+    "description": "GNOME Sudoku string: Highlighter"
+  },
+  "highlightRowAndColumn": "Sor és oszlop kiemelése",
+  "@highlightRowAndColumn": {
+    "description": "GNOME Sudoku string: Highlight Row and Column"
+  },
+  "highlightBlock": "Blokk kiemelése",
+  "@highlightBlock": {
+    "description": "GNOME Sudoku string: Highlight Block"
+  },
+  "highlightMatchingNumbers": "Egyező számok kiemelése",
+  "@highlightMatchingNumbers": {
+    "description": "GNOME Sudoku string: Highlight Matching Numbers"
+  },
+  "close": "Bezárás",
+  "@close": {
+    "description": "GNOME Sudoku string: Close"
+  },
+  "game": "Játék",
+  "@game": {
+    "description": "GNOME Sudoku string: Game"
+  },
+  "move": "Lépés",
+  "@move": {
+    "description": "GNOME Sudoku string: Move"
+  },
+  "earmarks": "Füljegyzők",
+  "@earmarks": {
+    "description": "GNOME Sudoku string: Earmarks"
+  },
+  "clearCell": "Cella törlése",
+  "@clearCell": {
+    "description": "GNOME Sudoku string: Clear Cell"
+  },
+  "numberPicker": "Számválasztó",
+  "@numberPicker": {
+    "description": "GNOME Sudoku string: Number Picker"
+  },
+  "earmarkPicker": "Füljelzőválasztó",
+  "@earmarkPicker": {
+    "description": "GNOME Sudoku string: Earmark Picker"
+  },
+  "earmarkMode": "Füljelző mód",
+  "@earmarkMode": {
+    "description": "GNOME Sudoku string: Earmark Mode"
+  },
+  "pause": "Szüneteltetés",
+  "@pause": {
+    "description": "GNOME Sudoku string: Pause"
+  },
+  "undo": "Visszavonás",
+  "@undo": {
+    "description": "GNOME Sudoku string: Undo"
+  },
+  "redo": "Újra",
+  "@redo": {
+    "description": "GNOME Sudoku string: Redo"
+  },
+  "zoomReset": "Nagyítás visszaállítása",
+  "@zoomReset": {
+    "description": "GNOME Sudoku string: Zoom Reset"
+  },
+  "window": "Ablak",
+  "@window": {
+    "description": "GNOME Sudoku string: Window"
+  },
+  "goBack": "Vissza",
+  "@goBack": {
+    "description": "GNOME Sudoku string: Go Back"
+  },
+  "quit": "Kilépés",
+  "@quit": {
+    "description": "GNOME Sudoku string: Quit"
+  },
+  "menu": "Menü",
+  "@menu": {
+    "description": "GNOME Sudoku string: Menu"
+  },
+  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "@helpIntro": {
+    "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
+  },
+  "aboutText": "Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later).",
+  "@aboutText": {
+    "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
+  },
+  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "@printMultiplePuzzles": {
+    "description": "GNOME Sudoku string: Print Multiple Puzzles"
+  },
+  "numberOfPuzzles": "Number of puzzles",
+  "@numberOfPuzzles": {
+    "description": "GNOME Sudoku string: Number of puzzles"
+  },
+  "puzzlesPerPage": "Puzzles per page",
+  "@puzzlesPerPage": {
+    "description": "GNOME Sudoku string: Puzzles per page"
+  },
+  "difficulty": "Nehézség",
+  "@difficulty": {
+    "description": "GNOME Sudoku string: Difficulty"
+  },
+  "printCurrentPuzzle": "Jelenlegi feladvány nyomtatása",
+  "@printCurrentPuzzle": {
+    "description": "GNOME Sudoku string: Print Current Puzzle"
+  },
+  "print": "Nyomtatás...",
+  "@print": {
+    "description": "GNOME Sudoku string: Print…"
+  },
+  "openPuzzle": "Open Puzzle",
+  "@openPuzzle": {
+    "description": "GNOME Sudoku string: Open Puzzle"
+  },
+  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "@enterPath": {
+    "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
+  },
+  "filePath": "File path",
+  "@filePath": {
+    "description": "GNOME Sudoku string: File path"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "GNOME Sudoku string: Save"
+  },
+  "puzzleCompleted": "A feladvány befejezve!",
+  "@puzzleCompleted": {
+    "description": "GNOME Sudoku string: Puzzle Completed!"
+  },
+  "changeDifficulty": "Nehézség megváltoztatása",
+  "@changeDifficulty": {
+    "description": "GNOME Sudoku string: Change Difficulty"
+  },
+  "playAgain": "Játék újra",
+  "@playAgain": {
+    "description": "GNOME Sudoku string: Play Again"
+  },
+  "puzzleCopied": "A feladvány a vágólapra másolva",
+  "@puzzleCopied": {
+    "description": "GNOME Sudoku string: Puzzle copied to clipboard"
+  },
+  "saveGameAs": "Save Game As…",
+  "@saveGameAs": {
+    "description": "GNOME Sudoku string: Save Game As…"
+  },
+  "exportPuzzle": "Export Puzzle…",
+  "@exportPuzzle": {
+    "description": "GNOME Sudoku string: Export Puzzle…"
+  },
+  "paused": "Szüneteltetve",
+  "@paused": {
+    "description": "GNOME Sudoku string: Paused"
+  },
+  "undoAction": "Művelet visszavonása",
+  "@undoAction": {
+    "description": "GNOME Sudoku string: Undo Action"
+  },
+  "redoAction": "Művelet ismétlése",
+  "@redoAction": {
+    "description": "GNOME Sudoku string: Redo Action"
+  },
+  "play": "Játszás",
+  "@play": {
+    "description": "GNOME Sudoku string: Play"
+  },
+  "clear": "Törlés",
+  "@clear": {
+    "description": "GNOME Sudoku string: Clear"
+  },
+  "lock": "Zárolás",
+  "@lock": {
+    "description": "GNOME Sudoku string: Lock"
+  },
+  "unlock": "Unlock",
+  "@unlock": {
+    "description": "GNOME Sudoku string: Unlock"
+  },
+  "easyDifficulty": "Egyszerű nehézség",
+  "@easyDifficulty": {
+    "description": "GNOME Sudoku string: Easy Difficulty"
+  },
+  "mediumDifficulty": "Közepes nehézség",
+  "@mediumDifficulty": {
+    "description": "GNOME Sudoku string: Medium Difficulty"
+  },
+  "hardDifficulty": "Magas nehézség",
+  "@hardDifficulty": {
+    "description": "GNOME Sudoku string: Hard Difficulty"
+  },
+  "veryHardDifficulty": "Nagyon magas nehézség",
+  "@veryHardDifficulty": {
+    "description": "GNOME Sudoku string: Very Hard Difficulty"
+  },
+  "customDifficulty": "Custom Difficulty",
+  "@customDifficulty": {
+    "description": "GNOME Sudoku string: Custom Difficulty"
+  },
+  "unknownDifficulty": "BUG - UNKNOWN DIFFICULTY",
+  "@unknownDifficulty": {
+    "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings: Language"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Settings: Theme"
+  },
+  "languageAuto": "Automatic",
+  "@languageAuto": {
+    "description": "Settings: Automatic"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Settings: System"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Settings: Light"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Settings: Dark"
+  }
+}

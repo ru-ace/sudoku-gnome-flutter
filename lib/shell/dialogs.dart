@@ -8,6 +8,8 @@ import 'package:pdf/pdf.dart';
 // ignore: depend_on_referenced_packages
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
+import 'package:sudoku_port/l10n/l10n.dart';
+import 'package:sudoku_port/ui/localized_labels.dart';
 
 import '../core/backend.dart';
 import '../core/board.dart';
@@ -57,7 +59,7 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
   Widget build(BuildContext context) {
     final settings = widget.backend.settings;
     return AlertDialog(
-      title: const Text('Preferences'),
+      title: Text(strings(context).preferences),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -65,30 +67,112 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              _sectionHeader(context, 'General'),
+              _sectionHeader(context, strings(context).general),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(strings(context).language),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: DropdownButton<String>(
+                        key: const ValueKey('pref-language'),
+                        isExpanded: true,
+                        value:
+                            supportedLanguageTags().contains(settings.language)
+                            ? settings.language
+                            : 'auto',
+                        items: [
+                          DropdownMenuItem(
+                            value: 'auto',
+                            child: Text(strings(context).languageAuto),
+                          ),
+                          for (final tag in supportedLanguageTags())
+                            DropdownMenuItem(
+                              value: tag,
+                              child: Text(languageLabel(context, tag)),
+                            ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) {
+                            widget.backend.updateSettings(
+                              settings.copyWith(language: value),
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(strings(context).theme),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<AppTheme>(
+                        key: const ValueKey('pref-theme'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: AppTheme.system,
+                            label: Text(strings(context).themeSystem),
+                          ),
+                          ButtonSegment(
+                            value: AppTheme.light,
+                            label: Text(strings(context).themeLight),
+                          ),
+                          ButtonSegment(
+                            value: AppTheme.dark,
+                            label: Text(strings(context).themeDark),
+                          ),
+                        ],
+                        selected: {settings.theme},
+                        onSelectionChanged: (selection) {
+                          widget.backend.updateSettings(
+                            settings.copyWith(theme: selection.first),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SwitchListTile(
-                title: const Text('Timer and Highscores'),
+                title: Text(strings(context).timerAndHighscores),
                 value: settings.showTimer,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(showTimer: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Automatically Clean Earmarks'),
+                title: Text(strings(context).automaticallyCleanEarmarks),
                 value: settings.autocleanEarmarks,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(autocleanEarmarks: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Number Picker on Second Click'),
+                title: Text(strings(context).numberPickerSecondClick),
                 value: settings.numberPickerSecondClick,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(numberPickerSecondClick: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Show Earmark Possibilities'),
+                title: Text(strings(context).showEarmarkPossibilities),
                 value: settings.showPossibilities,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(showPossibilities: v),
@@ -102,25 +186,25 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('Zoom Level'),
+                    Text(strings(context).zoomLevel),
                     const SizedBox(height: 8),
                     SizedBox(
                       width: double.infinity,
                       child: SegmentedButton<ZoomLevel>(
                         key: const ValueKey('pref-zoom-level'),
                         showSelectedIcon: false,
-                        segments: const [
+                        segments: [
                           ButtonSegment(
                             value: ZoomLevel.small,
-                            label: Text('Small'),
+                            label: Text(strings(context).small),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.medium,
-                            label: Text('Medium'),
+                            label: Text(strings(context).medium),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.large,
-                            label: Text('Large'),
+                            label: Text(strings(context).large),
                           ),
                         ],
                         selected: {
@@ -139,46 +223,46 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                 ),
               ),
               const Divider(),
-              _sectionHeader(context, 'Warnings'),
+              _sectionHeader(context, strings(context).warnings),
               SwitchListTile(
-                title: const Text('Duplicate Warnings'),
+                title: Text(strings(context).duplicateWarnings),
                 value: settings.duplicateWarnings,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(duplicateWarnings: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Solution Warnings'),
+                title: Text(strings(context).solutionWarnings),
                 value: settings.solutionWarnings,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(solutionWarnings: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Earmark Warnings'),
+                title: Text(strings(context).earmarkWarnings),
                 value: settings.earmarkWarnings,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(earmarkWarnings: v),
                 ),
               ),
               const Divider(),
-              _sectionHeader(context, 'Highlighter'),
+              _sectionHeader(context, strings(context).highlighter),
               SwitchListTile(
-                title: const Text('Highlight Row and Column'),
+                title: Text(strings(context).highlightRowAndColumn),
                 value: settings.highlightRowColumn,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(highlightRowColumn: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Highlight Block'),
+                title: Text(strings(context).highlightBlock),
                 value: settings.highlightBlock,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(highlightBlock: v),
                 ),
               ),
               SwitchListTile(
-                title: const Text('Highlight Matching Numbers'),
+                title: Text(strings(context).highlightMatchingNumbers),
                 value: settings.highlightNumbers,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(highlightNumbers: v),
@@ -191,7 +275,7 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(strings(context).close),
         ),
       ],
     );
@@ -202,9 +286,8 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          color: Theme.of(context).colorScheme.primary,
-        ),
+        style: Theme.of(context).textTheme.titleSmall
+            ?.copyWith(color: Theme.of(context).colorScheme.primary),
       ),
     );
   }
@@ -215,8 +298,8 @@ Future<void> showSudokuShortcutsDialog(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Keyboard Shortcuts'),
-      content: const SizedBox(
+      title: Text(strings(context).keyboardShortcuts),
+      content: SizedBox(
         width: 440,
         child: SingleChildScrollView(
           child: Column(
@@ -224,46 +307,46 @@ Future<void> showSudokuShortcutsDialog(BuildContext context) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _ShortcutSection(
-                title: 'Game',
+                title: strings(context).game,
                 items: [
-                  ('Move', 'W / A / S / D or Arrow keys'),
-                  ('Earmarks', 'Ctrl + 1…9'),
-                  ('Clear Cell', '0 / Backspace / Delete'),
-                  ('Number Picker', 'Return / Space'),
-                  ('Earmark Picker', 'Ctrl + Return / Space'),
-                  ('Earmark Mode', 'E'),
-                  ('Pause', 'P'),
-                  ('Undo', 'U / Ctrl+Z'),
-                  ('Redo', 'R / Ctrl+Shift+Z'),
-                  ('New Game…', 'Ctrl+N'),
-                  ('Zoom In', 'Ctrl++'),
-                  ('Zoom Out', 'Ctrl+-'),
-                  ('Zoom Reset', 'Ctrl+0'),
+                  (strings(context).move, 'W / A / S / D or Arrow keys'),
+                  (strings(context).earmarks, 'Ctrl + 1…9'),
+                  (strings(context).clearCell, '0 / Backspace / Delete'),
+                  (strings(context).numberPicker, 'Return / Space'),
+                  (strings(context).earmarkPicker, 'Ctrl + Return / Space'),
+                  (strings(context).earmarkMode, 'E'),
+                  (strings(context).pause, 'P'),
+                  (strings(context).undo, 'U / Ctrl+Z'),
+                  (strings(context).redo, 'R / Ctrl+Shift+Z'),
+                  (strings(context).newGame, 'Ctrl+N'),
+                  (strings(context).zoomIn, 'Ctrl++'),
+                  (strings(context).zoomOut, 'Ctrl+-'),
+                  (strings(context).zoomReset, 'Ctrl+0'),
                 ],
               ),
               Divider(),
               _ShortcutSection(
-                title: 'Puzzle',
+                title: strings(context).puzzle,
                 items: [
-                  ('Reset', 'Ctrl+R'),
-                  ('Share', 'Ctrl+C'),
-                  ('Save As…', 'Ctrl+S'),
-                  ('Export…', 'Ctrl+E'),
-                  ('Print Generator', 'Ctrl+P'),
+                  (strings(context).reset, 'Ctrl+R'),
+                  (strings(context).share, 'Ctrl+C'),
+                  (strings(context).saveAs, 'Ctrl+S'),
+                  (strings(context).export, 'Ctrl+E'),
+                  (strings(context).printGenerator, 'Ctrl+P'),
                 ],
               ),
               Divider(),
               _ShortcutSection(
-                title: 'Window',
+                title: strings(context).window,
                 items: [
-                  ('Go Back', 'Alt+Left'),
-                  ('Preferences', 'Ctrl+,'),
-                  ('Keyboard Shortcuts', 'Ctrl+?'),
+                  (strings(context).goBack, 'Alt+Left'),
+                  (strings(context).preferences, 'Ctrl+,'),
+                  (strings(context).keyboardShortcuts, 'Ctrl+?'),
                   // `shortcuts-dialog.blp:130-133`, `:140-143`.
-                  ('Quit', 'Ctrl+Q'),
-                  ('Help', 'F1'),
-                  ('Menu', 'F10'),
-                  ('Fullscreen', 'F11 / F'),
+                  (strings(context).quit, 'Ctrl+Q'),
+                  (strings(context).help, 'F1'),
+                  (strings(context).menu, 'F10'),
+                  (strings(context).fullscreen, 'F11 / F'),
                 ],
               ),
             ],
@@ -273,7 +356,7 @@ Future<void> showSudokuShortcutsDialog(BuildContext context) {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(strings(context).close),
         ),
       ],
     ),
@@ -336,12 +419,12 @@ class _ShortcutSection extends StatelessWidget {
 Future<void> showSudokuAboutDialog(BuildContext context) {
   return showDialog<void>(
     context: context,
-    builder: (context) => const AboutDialog(
+    builder: (context) => AboutDialog(
       applicationName: 'Sudoku',
       applicationVersion: '0.1.0',
       applicationLegalese:
           'Port of GNOME Sudoku to Flutter/Dart.\n'
-          'Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later).',
+          '${strings(context).aboutText}',
     ),
   );
 }
@@ -351,21 +434,12 @@ Future<void> showSudokuHelpDialog(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Help'),
-      content: const SizedBox(
-        width: 400,
-        child: Text(
-          'Fill the 9×9 grid so that every row, column, and 3×3 block '
-          'contains the digits 1 to 9.\n\n'
-          '• Click a cell or press Enter/Space to open the number picker.\n'
-          '• Right-click or hold Ctrl to add earmarks (pencil marks).\n'
-          '• Press E to toggle Earmark Mode.',
-        ),
-      ),
+      title: Text(strings(context).help),
+      content: SizedBox(width: 400, child: Text(strings(context).helpIntro)),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(strings(context).close),
         ),
       ],
     ),
@@ -464,11 +538,18 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
       }
     }
 
+    // PDF-виджеты строятся без BuildContext — локализуем подписи заранее.
+    final difficultyLabels = [
+      for (final board in boards)
+        difficultyLabel(context, board.difficultyCategory),
+    ];
     final pdfDoc = pw.Document();
     final pages = (boards.length / _perPage).ceil();
     for (var pageIndex = 0; pageIndex < pages; pageIndex++) {
-      final pageBoards =
-          boards.skip(pageIndex * _perPage).take(_perPage).toList();
+      final pageBoards = boards
+          .skip(pageIndex * _perPage)
+          .take(_perPage)
+          .toList();
       pdfDoc.addPage(
         pw.Page(
           pageFormat: PdfPageFormat.a4,
@@ -477,7 +558,10 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
             children: [
               for (var i = 0; i < pageBoards.length; i++) ...[
                 if (i > 0) pw.SizedBox(height: 24),
-                _buildBoardTable(pageBoards[i]),
+                _buildBoardTable(
+                  pageBoards[i],
+                  difficultyLabels[pageIndex * _perPage + i],
+                ),
               ],
             ],
           ),
@@ -497,26 +581,34 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
   }
 
   /// 9×9 таблица с фиксированными цифрами пазла.
-  pw.Table _buildBoardTable(SudokuBoard board) {
+  pw.Widget _buildBoardTable(SudokuBoard board, String difficultyText) {
     final cells = board.fixedCells();
-    return pw.Table(
-      border: pw.TableBorder.all(width: 1),
-      columnWidths: {
-        for (var col = 0; col < 9; col++) col: const pw.FixedColumnWidth(22),
-      },
+    return pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        for (var row = 0; row < 9; row++)
-          pw.TableRow(
-            children: [
-              for (var col = 0; col < 9; col++)
-                pw.Center(
-                  child: pw.Text(
-                    cells[row][col]?.toString() ?? '',
-                    style: const pw.TextStyle(fontSize: 14),
-                  ),
-                ),
-            ],
-          ),
+        pw.Text(difficultyText, style: const pw.TextStyle(fontSize: 12)),
+        pw.SizedBox(height: 6),
+        pw.Table(
+          border: pw.TableBorder.all(width: 1),
+          columnWidths: {
+            for (var col = 0; col < 9; col++)
+              col: const pw.FixedColumnWidth(22),
+          },
+          children: [
+            for (var row = 0; row < 9; row++)
+              pw.TableRow(
+                children: [
+                  for (var col = 0; col < 9; col++)
+                    pw.Center(
+                      child: pw.Text(
+                        cells[row][col]?.toString() ?? '',
+                        style: const pw.TextStyle(fontSize: 14),
+                      ),
+                    ),
+                ],
+              ),
+          ],
+        ),
       ],
     );
   }
@@ -524,7 +616,7 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Print Multiple Puzzles'),
+      title: Text(strings(context).printMultiplePuzzles),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -534,7 +626,7 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Number of puzzles'),
+                  Text(strings(context).numberOfPuzzles),
                   DropdownButton<int>(
                     key: const ValueKey('print-count-dropdown'),
                     value: _count,
@@ -552,13 +644,15 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Puzzles per page'),
+                  Text(strings(context).puzzlesPerPage),
                   DropdownButton<int>(
                     key: const ValueKey('print-per-page-dropdown'),
                     value: _perPage,
                     // `print-generator-dialog.blp:41-46` — 1..4, step 1.
                     items: const [1, 2, 3, 4]
-                        .map((v) => DropdownMenuItem(value: v, child: Text('$v')))
+                        .map(
+                          (v) => DropdownMenuItem(value: v, child: Text('$v')),
+                        )
                         .toList(),
                     onChanged: (v) {
                       if (v != null) _changePerPage(v);
@@ -569,22 +663,23 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Difficulty'),
+                  Text(strings(context).difficulty),
                   DropdownButton<DifficultyCategory>(
                     value: _difficulty,
-                    items: const [
-                      DifficultyCategory.easy,
-                      DifficultyCategory.medium,
-                      DifficultyCategory.hard,
-                      DifficultyCategory.veryHard,
-                    ]
-                        .map(
-                          (d) => DropdownMenuItem(
-                            value: d,
-                            child: Text(d.displayName),
-                          ),
-                        )
-                        .toList(),
+                    items:
+                        const [
+                              DifficultyCategory.easy,
+                              DifficultyCategory.medium,
+                              DifficultyCategory.hard,
+                              DifficultyCategory.veryHard,
+                            ]
+                            .map(
+                              (d) => DropdownMenuItem(
+                                value: d,
+                                child: Text(shortDifficultyLabel(context, d)),
+                              ),
+                            )
+                            .toList(),
                     onChanged: (v) {
                       if (v != null) setState(() => _difficulty = v);
                     },
@@ -596,7 +691,7 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
               if (widget.backend.gameExists)
                 SwitchListTile(
                   key: const ValueKey('print-current-puzzle'),
-                  title: const Text('Print Current Puzzle'),
+                  title: Text(strings(context).printCurrentPuzzle),
                   value: _printCurrent,
                   onChanged: (v) => setState(() => _printCurrent = v),
                 ),
@@ -607,12 +702,12 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Close'),
+          child: Text(strings(context).close),
         ),
         FilledButton(
           key: const ValueKey('print-generator-print'),
           onPressed: _printPuzzles,
-          child: const Text('Print…'),
+          child: Text(strings(context).print),
         ),
       ],
     );
@@ -625,16 +720,14 @@ Future<String?> showOpenPuzzleDialog(BuildContext context) async {
   return showDialog<String>(
     context: context,
     builder: (context) => AlertDialog(
-      title: const Text('Open Puzzle'),
+      title: Text(strings(context).openPuzzle),
       content: SizedBox(
         width: 420,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Enter a path to a .skp / .save file or paste a puzzle string:',
-            ),
+            Text(strings(context).enterPath),
             const SizedBox(height: 12),
             TextField(
               key: const ValueKey('open-puzzle-input'),
@@ -652,7 +745,7 @@ Future<String?> showOpenPuzzleDialog(BuildContext context) async {
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(strings(context).cancel),
         ),
         FilledButton(
           key: const ValueKey('open-puzzle-confirm'),
@@ -673,7 +766,7 @@ Future<String?> showOpenPuzzleDialog(BuildContext context) async {
             }
             Navigator.of(context).pop(input);
           },
-          child: const Text('Start Game'),
+          child: Text(strings(context).startGame),
         ),
       ],
     ),
@@ -696,21 +789,21 @@ Future<String?> showSavePathDialog(
         child: TextField(
           key: const ValueKey('save-path-input'),
           controller: controller,
-          decoration: const InputDecoration(
-            border: OutlineInputBorder(),
-            labelText: 'File path',
+          decoration: InputDecoration(
+            border: const OutlineInputBorder(),
+            labelText: strings(context).filePath,
           ),
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: const Text('Cancel'),
+          child: Text(strings(context).cancel),
         ),
         FilledButton(
           key: const ValueKey('save-path-confirm'),
           onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-          child: const Text('Save'),
+          child: Text(strings(context).save),
         ),
       ],
     ),

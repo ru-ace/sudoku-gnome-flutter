@@ -1,0 +1,407 @@
+{
+  "@@locale": "fi",
+  "newGame": "Uusi peli...",
+  "@newGame": {
+    "description": "GNOME Sudoku string: New Game…"
+  },
+  "reset": "Nollaa",
+  "@reset": {
+    "description": "GNOME Sudoku string: Reset"
+  },
+  "share": "Jaa",
+  "@share": {
+    "description": "GNOME Sudoku string: Share"
+  },
+  "saveAs": "Tallenna nimellä...",
+  "@saveAs": {
+    "description": "GNOME Sudoku string: Save As…"
+  },
+  "export": "Vie...",
+  "@export": {
+    "description": "GNOME Sudoku string: Export…"
+  },
+  "printGenerator": "Tulosteen muodostaja",
+  "@printGenerator": {
+    "description": "GNOME Sudoku string: Print Generator"
+  },
+  "puzzle": "Pulma",
+  "@puzzle": {
+    "description": "GNOME Sudoku string: Puzzle"
+  },
+  "zoom": "Suurennus",
+  "@zoom": {
+    "description": "GNOME Sudoku string: Zoom"
+  },
+  "zoomOut": "Loitonna",
+  "@zoomOut": {
+    "description": "GNOME Sudoku string: Zoom Out"
+  },
+  "zoomIn": "Lähennä",
+  "@zoomIn": {
+    "description": "GNOME Sudoku string: Zoom In"
+  },
+  "leaveFullscreen": "Poistu koko näytön tilasta",
+  "@leaveFullscreen": {
+    "description": "GNOME Sudoku string: Leave Fullscreen"
+  },
+  "fullscreen": "Koko näyttö",
+  "@fullscreen": {
+    "description": "GNOME Sudoku string: Fullscreen"
+  },
+  "preferences": "Asetukset",
+  "@preferences": {
+    "description": "GNOME Sudoku string: Preferences"
+  },
+  "keyboardShortcuts": "Pikanäppäimet",
+  "@keyboardShortcuts": {
+    "description": "GNOME Sudoku string: Keyboard Shortcuts"
+  },
+  "help": "Ohje",
+  "@help": {
+    "description": "GNOME Sudoku string: Help"
+  },
+  "aboutSudoku": "Tietoja - Sudoku",
+  "@aboutSudoku": {
+    "description": "GNOME Sudoku string: About Sudoku"
+  },
+  "mainMenu": "Päävalikko",
+  "@mainMenu": {
+    "description": "GNOME Sudoku string: Main Menu"
+  },
+  "failedImport": "Pulman tuonti epäonnistui, kirjoita kelvollinen Sudoku-pulma",
+  "@failedImport": {
+    "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
+  },
+  "cancel": "Peru",
+  "@cancel": {
+    "description": "GNOME Sudoku string: Cancel"
+  },
+  "tryAgain": "Yritä uudelleen",
+  "@tryAgain": {
+    "description": "GNOME Sudoku string: Try Again"
+  },
+  "back": "Takaisin",
+  "@back": {
+    "description": "GNOME Sudoku string: Back"
+  },
+  "sudoku": "Sudoku",
+  "@sudoku": {
+    "description": "GNOME Sudoku string: Sudoku"
+  },
+  "selectDifficulty": "Valitse vaikeustaso",
+  "@selectDifficulty": {
+    "description": "GNOME Sudoku string: Select Difficulty"
+  },
+  "selectPuzzleDifficulty": "Valitse pulman vaikeustaso",
+  "@selectPuzzleDifficulty": {
+    "description": "GNOME Sudoku string: Select Puzzle Difficulty"
+  },
+  "custom": "Mukautettu",
+  "@custom": {
+    "description": "GNOME Sudoku string: Custom"
+  },
+  "easy": "Helppo",
+  "@easy": {
+    "description": "GNOME Sudoku string: Easy"
+  },
+  "medium": "Keskitaso",
+  "@medium": {
+    "description": "GNOME Sudoku string: Medium"
+  },
+  "hard": "Vaikea",
+  "@hard": {
+    "description": "GNOME Sudoku string: Hard"
+  },
+  "veryHard": "Hyvin vaikea",
+  "@veryHard": {
+    "description": "GNOME Sudoku string: Very Hard"
+  },
+  "open": "Avaa...",
+  "@open": {
+    "description": "GNOME Sudoku string: Open…"
+  },
+  "startSharedGame": "Käynnistä jaettu peli",
+  "@startSharedGame": {
+    "description": "GNOME Sudoku string: Start Shared Game"
+  },
+  "startGame": "Käynnistä peli",
+  "@startGame": {
+    "description": "GNOME Sudoku string: Start Game"
+  },
+  "general": "Yleiset",
+  "@general": {
+    "description": "GNOME Sudoku string: General"
+  },
+  "timerAndHighscores": "Ajastin ja huippupisteet",
+  "@timerAndHighscores": {
+    "description": "GNOME Sudoku string: Timer and Highscores"
+  },
+  "automaticallyCleanEarmarks": "Tyhjennä muistiinpanot automaattisesti",
+  "@automaticallyCleanEarmarks": {
+    "description": "GNOME Sudoku string: Automatically Clean Earmarks"
+  },
+  "numberPickerSecondClick": "Numerovalitsin toisella napsautuksella",
+  "@numberPickerSecondClick": {
+    "description": "GNOME Sudoku string: Number Picker on Second Click"
+  },
+  "showEarmarkPossibilities": "Näytä muistiinpanon mahdollisuudet",
+  "@showEarmarkPossibilities": {
+    "description": "GNOME Sudoku string: Show Earmark Possibilities"
+  },
+  "zoomLevel": "Suurennustaso",
+  "@zoomLevel": {
+    "description": "GNOME Sudoku string: Zoom Level"
+  },
+  "small": "Small",
+  "@small": {
+    "description": "GNOME Sudoku string: Small"
+  },
+  "large": "Large",
+  "@large": {
+    "description": "GNOME Sudoku string: Large"
+  },
+  "warnings": "Varoitukset",
+  "@warnings": {
+    "description": "GNOME Sudoku string: Warnings"
+  },
+  "duplicateWarnings": "Kaksoiskappaleiden varoitukset",
+  "@duplicateWarnings": {
+    "description": "GNOME Sudoku string: Duplicate Warnings"
+  },
+  "solutionWarnings": "Ratkaisuvaroitukset",
+  "@solutionWarnings": {
+    "description": "GNOME Sudoku string: Solution Warnings"
+  },
+  "earmarkWarnings": "Muistiinpanovaroitukset",
+  "@earmarkWarnings": {
+    "description": "GNOME Sudoku string: Earmark Warnings"
+  },
+  "highlighter": "Korostus",
+  "@highlighter": {
+    "description": "GNOME Sudoku string: Highlighter"
+  },
+  "highlightRowAndColumn": "Korosta rivi ja sarake",
+  "@highlightRowAndColumn": {
+    "description": "GNOME Sudoku string: Highlight Row and Column"
+  },
+  "highlightBlock": "Korosta lohko",
+  "@highlightBlock": {
+    "description": "GNOME Sudoku string: Highlight Block"
+  },
+  "highlightMatchingNumbers": "Korosta vastaavat numerot",
+  "@highlightMatchingNumbers": {
+    "description": "GNOME Sudoku string: Highlight Matching Numbers"
+  },
+  "close": "Sulje",
+  "@close": {
+    "description": "GNOME Sudoku string: Close"
+  },
+  "game": "Peli",
+  "@game": {
+    "description": "GNOME Sudoku string: Game"
+  },
+  "move": "Siirry",
+  "@move": {
+    "description": "GNOME Sudoku string: Move"
+  },
+  "earmarks": "Muistiinpanot",
+  "@earmarks": {
+    "description": "GNOME Sudoku string: Earmarks"
+  },
+  "clearCell": "Tyhjennä solu",
+  "@clearCell": {
+    "description": "GNOME Sudoku string: Clear Cell"
+  },
+  "numberPicker": "Numerovalitsin",
+  "@numberPicker": {
+    "description": "GNOME Sudoku string: Number Picker"
+  },
+  "earmarkPicker": "Muistiinpanovalitsin",
+  "@earmarkPicker": {
+    "description": "GNOME Sudoku string: Earmark Picker"
+  },
+  "earmarkMode": "Muistiinpanotila",
+  "@earmarkMode": {
+    "description": "GNOME Sudoku string: Earmark Mode"
+  },
+  "pause": "Keskeytä",
+  "@pause": {
+    "description": "GNOME Sudoku string: Pause"
+  },
+  "undo": "Kumoa",
+  "@undo": {
+    "description": "GNOME Sudoku string: Undo"
+  },
+  "redo": "Tee uudelleen",
+  "@redo": {
+    "description": "GNOME Sudoku string: Redo"
+  },
+  "zoomReset": "Nollaa suurennustaso",
+  "@zoomReset": {
+    "description": "GNOME Sudoku string: Zoom Reset"
+  },
+  "window": "Ikkuna",
+  "@window": {
+    "description": "GNOME Sudoku string: Window"
+  },
+  "goBack": "Takaisin",
+  "@goBack": {
+    "description": "GNOME Sudoku string: Go Back"
+  },
+  "quit": "Lopeta",
+  "@quit": {
+    "description": "GNOME Sudoku string: Quit"
+  },
+  "menu": "Valikko",
+  "@menu": {
+    "description": "GNOME Sudoku string: Menu"
+  },
+  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "@helpIntro": {
+    "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
+  },
+  "aboutText": "Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later).",
+  "@aboutText": {
+    "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
+  },
+  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "@printMultiplePuzzles": {
+    "description": "GNOME Sudoku string: Print Multiple Puzzles"
+  },
+  "numberOfPuzzles": "Number of puzzles",
+  "@numberOfPuzzles": {
+    "description": "GNOME Sudoku string: Number of puzzles"
+  },
+  "puzzlesPerPage": "Puzzles per page",
+  "@puzzlesPerPage": {
+    "description": "GNOME Sudoku string: Puzzles per page"
+  },
+  "difficulty": "Vaikeustaso",
+  "@difficulty": {
+    "description": "GNOME Sudoku string: Difficulty"
+  },
+  "printCurrentPuzzle": "Tulosta nykyinen pulma",
+  "@printCurrentPuzzle": {
+    "description": "GNOME Sudoku string: Print Current Puzzle"
+  },
+  "print": "Tulosta...",
+  "@print": {
+    "description": "GNOME Sudoku string: Print…"
+  },
+  "openPuzzle": "Open Puzzle",
+  "@openPuzzle": {
+    "description": "GNOME Sudoku string: Open Puzzle"
+  },
+  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "@enterPath": {
+    "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
+  },
+  "filePath": "File path",
+  "@filePath": {
+    "description": "GNOME Sudoku string: File path"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "GNOME Sudoku string: Save"
+  },
+  "puzzleCompleted": "Pulma ratkaistu!",
+  "@puzzleCompleted": {
+    "description": "GNOME Sudoku string: Puzzle Completed!"
+  },
+  "changeDifficulty": "Vaihda vaikeustasoa",
+  "@changeDifficulty": {
+    "description": "GNOME Sudoku string: Change Difficulty"
+  },
+  "playAgain": "Pelaa uudelleen",
+  "@playAgain": {
+    "description": "GNOME Sudoku string: Play Again"
+  },
+  "puzzleCopied": "Pulma kopioitu leikepöydälle",
+  "@puzzleCopied": {
+    "description": "GNOME Sudoku string: Puzzle copied to clipboard"
+  },
+  "saveGameAs": "Save Game As…",
+  "@saveGameAs": {
+    "description": "GNOME Sudoku string: Save Game As…"
+  },
+  "exportPuzzle": "Export Puzzle…",
+  "@exportPuzzle": {
+    "description": "GNOME Sudoku string: Export Puzzle…"
+  },
+  "paused": "Keskeytetty",
+  "@paused": {
+    "description": "GNOME Sudoku string: Paused"
+  },
+  "undoAction": "Kumoa toiminto",
+  "@undoAction": {
+    "description": "GNOME Sudoku string: Undo Action"
+  },
+  "redoAction": "Tee toiminto uudelleen",
+  "@redoAction": {
+    "description": "GNOME Sudoku string: Redo Action"
+  },
+  "play": "Pelaa",
+  "@play": {
+    "description": "GNOME Sudoku string: Play"
+  },
+  "clear": "Tyhjennä",
+  "@clear": {
+    "description": "GNOME Sudoku string: Clear"
+  },
+  "lock": "Lukitse",
+  "@lock": {
+    "description": "GNOME Sudoku string: Lock"
+  },
+  "unlock": "Unlock",
+  "@unlock": {
+    "description": "GNOME Sudoku string: Unlock"
+  },
+  "easyDifficulty": "Helppo vaikeustaso",
+  "@easyDifficulty": {
+    "description": "GNOME Sudoku string: Easy Difficulty"
+  },
+  "mediumDifficulty": "Keskinkertainen vaikeustaso",
+  "@mediumDifficulty": {
+    "description": "GNOME Sudoku string: Medium Difficulty"
+  },
+  "hardDifficulty": "Vaikea vaikeustaso",
+  "@hardDifficulty": {
+    "description": "GNOME Sudoku string: Hard Difficulty"
+  },
+  "veryHardDifficulty": "Erittäin vaikea vaikeustaso",
+  "@veryHardDifficulty": {
+    "description": "GNOME Sudoku string: Very Hard Difficulty"
+  },
+  "customDifficulty": "Custom Difficulty",
+  "@customDifficulty": {
+    "description": "GNOME Sudoku string: Custom Difficulty"
+  },
+  "unknownDifficulty": "BUG - UNKNOWN DIFFICULTY",
+  "@unknownDifficulty": {
+    "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings: Language"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Settings: Theme"
+  },
+  "languageAuto": "Automatic",
+  "@languageAuto": {
+    "description": "Settings: Automatic"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Settings: System"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Settings: Light"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Settings: Dark"
+  }
+}

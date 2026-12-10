@@ -1,0 +1,407 @@
+{
+  "@@locale": "eu",
+  "newGame": "Joko berria...",
+  "@newGame": {
+    "description": "GNOME Sudoku string: New Game…"
+  },
+  "reset": "Berrezarri",
+  "@reset": {
+    "description": "GNOME Sudoku string: Reset"
+  },
+  "share": "Partekatu",
+  "@share": {
+    "description": "GNOME Sudoku string: Share"
+  },
+  "saveAs": "Gorde honela...",
+  "@saveAs": {
+    "description": "GNOME Sudoku string: Save As…"
+  },
+  "export": "Esportatu...",
+  "@export": {
+    "description": "GNOME Sudoku string: Export…"
+  },
+  "printGenerator": "Inprimatze-sortzailea",
+  "@printGenerator": {
+    "description": "GNOME Sudoku string: Print Generator"
+  },
+  "puzzle": "Puzzlea",
+  "@puzzle": {
+    "description": "GNOME Sudoku string: Puzzle"
+  },
+  "zoom": "Zooma",
+  "@zoom": {
+    "description": "GNOME Sudoku string: Zoom"
+  },
+  "zoomOut": "Txikiagotu",
+  "@zoomOut": {
+    "description": "GNOME Sudoku string: Zoom Out"
+  },
+  "zoomIn": "Handiagotu",
+  "@zoomIn": {
+    "description": "GNOME Sudoku string: Zoom In"
+  },
+  "leaveFullscreen": "Irten pantaila osotik",
+  "@leaveFullscreen": {
+    "description": "GNOME Sudoku string: Leave Fullscreen"
+  },
+  "fullscreen": "Pantaila osoa",
+  "@fullscreen": {
+    "description": "GNOME Sudoku string: Fullscreen"
+  },
+  "preferences": "Hobespenak",
+  "@preferences": {
+    "description": "GNOME Sudoku string: Preferences"
+  },
+  "keyboardShortcuts": "Laster-teklak",
+  "@keyboardShortcuts": {
+    "description": "GNOME Sudoku string: Keyboard Shortcuts"
+  },
+  "help": "Laguntza",
+  "@help": {
+    "description": "GNOME Sudoku string: Help"
+  },
+  "aboutSudoku": "Sudoku jokoari buruz",
+  "@aboutSudoku": {
+    "description": "GNOME Sudoku string: About Sudoku"
+  },
+  "mainMenu": "Menu nagusia",
+  "@mainMenu": {
+    "description": "GNOME Sudoku string: Main Menu"
+  },
+  "failedImport": "Huts egin du puzzlea inportatzeak sartu baliozko Sudoku puzzle bat",
+  "@failedImport": {
+    "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
+  },
+  "cancel": "Utzi",
+  "@cancel": {
+    "description": "GNOME Sudoku string: Cancel"
+  },
+  "tryAgain": "Saiatu berriro",
+  "@tryAgain": {
+    "description": "GNOME Sudoku string: Try Again"
+  },
+  "back": "Atzera",
+  "@back": {
+    "description": "GNOME Sudoku string: Back"
+  },
+  "sudoku": "Sudoku",
+  "@sudoku": {
+    "description": "GNOME Sudoku string: Sudoku"
+  },
+  "selectDifficulty": "Hautatu zailtasuna",
+  "@selectDifficulty": {
+    "description": "GNOME Sudoku string: Select Difficulty"
+  },
+  "selectPuzzleDifficulty": "Hautatu puzzlearen zailtasuna",
+  "@selectPuzzleDifficulty": {
+    "description": "GNOME Sudoku string: Select Puzzle Difficulty"
+  },
+  "custom": "Pertsonalizatu",
+  "@custom": {
+    "description": "GNOME Sudoku string: Custom"
+  },
+  "easy": "Erraza",
+  "@easy": {
+    "description": "GNOME Sudoku string: Easy"
+  },
+  "medium": "Tartekoa",
+  "@medium": {
+    "description": "GNOME Sudoku string: Medium"
+  },
+  "hard": "Zaila",
+  "@hard": {
+    "description": "GNOME Sudoku string: Hard"
+  },
+  "veryHard": "Oso zaila",
+  "@veryHard": {
+    "description": "GNOME Sudoku string: Very Hard"
+  },
+  "open": "Ireki...",
+  "@open": {
+    "description": "GNOME Sudoku string: Open…"
+  },
+  "startSharedGame": "Hasi joko partekatua",
+  "@startSharedGame": {
+    "description": "GNOME Sudoku string: Start Shared Game"
+  },
+  "startGame": "Hasi jokoa",
+  "@startGame": {
+    "description": "GNOME Sudoku string: Start Game"
+  },
+  "general": "Orokorra",
+  "@general": {
+    "description": "GNOME Sudoku string: General"
+  },
+  "timerAndHighscores": "Tenporizadorea eta puntuazioak",
+  "@timerAndHighscores": {
+    "description": "GNOME Sudoku string: Timer and Highscores"
+  },
+  "automaticallyCleanEarmarks": "Automatikoki garbitu ohartxoak",
+  "@automaticallyCleanEarmarks": {
+    "description": "GNOME Sudoku string: Automatically Clean Earmarks"
+  },
+  "numberPickerSecondClick": "Zanbaki-aukeratzailea bigarren klik egitean",
+  "@numberPickerSecondClick": {
+    "description": "GNOME Sudoku string: Number Picker on Second Click"
+  },
+  "showEarmarkPossibilities": "Erakutsi ohartxoen aukerak",
+  "@showEarmarkPossibilities": {
+    "description": "GNOME Sudoku string: Show Earmark Possibilities"
+  },
+  "zoomLevel": "Zoomaren maila",
+  "@zoomLevel": {
+    "description": "GNOME Sudoku string: Zoom Level"
+  },
+  "small": "Small",
+  "@small": {
+    "description": "GNOME Sudoku string: Small"
+  },
+  "large": "Large",
+  "@large": {
+    "description": "GNOME Sudoku string: Large"
+  },
+  "warnings": "Abisuak",
+  "@warnings": {
+    "description": "GNOME Sudoku string: Warnings"
+  },
+  "duplicateWarnings": "Bikoiztuen abisuak",
+  "@duplicateWarnings": {
+    "description": "GNOME Sudoku string: Duplicate Warnings"
+  },
+  "solutionWarnings": "Ebazpen-abisuan",
+  "@solutionWarnings": {
+    "description": "GNOME Sudoku string: Solution Warnings"
+  },
+  "earmarkWarnings": "Ohartxo-abisuak",
+  "@earmarkWarnings": {
+    "description": "GNOME Sudoku string: Earmark Warnings"
+  },
+  "highlighter": "Nabarmentzea",
+  "@highlighter": {
+    "description": "GNOME Sudoku string: Highlighter"
+  },
+  "highlightRowAndColumn": "Nabarmendu errenkada eta zutabea",
+  "@highlightRowAndColumn": {
+    "description": "GNOME Sudoku string: Highlight Row and Column"
+  },
+  "highlightBlock": "Nabarmendu blokea",
+  "@highlightBlock": {
+    "description": "GNOME Sudoku string: Highlight Block"
+  },
+  "highlightMatchingNumbers": "Nabarmendu bat datozen zenbakiak",
+  "@highlightMatchingNumbers": {
+    "description": "GNOME Sudoku string: Highlight Matching Numbers"
+  },
+  "close": "Itxi",
+  "@close": {
+    "description": "GNOME Sudoku string: Close"
+  },
+  "game": "Jokoa",
+  "@game": {
+    "description": "GNOME Sudoku string: Game"
+  },
+  "move": "Mugitu",
+  "@move": {
+    "description": "GNOME Sudoku string: Move"
+  },
+  "earmarks": "Ohartxoak",
+  "@earmarks": {
+    "description": "GNOME Sudoku string: Earmarks"
+  },
+  "clearCell": "Garbitu gelaxka",
+  "@clearCell": {
+    "description": "GNOME Sudoku string: Clear Cell"
+  },
+  "numberPicker": "Zenbaki-aukeratzailea",
+  "@numberPicker": {
+    "description": "GNOME Sudoku string: Number Picker"
+  },
+  "earmarkPicker": "Ohartxo-aukeratzailea",
+  "@earmarkPicker": {
+    "description": "GNOME Sudoku string: Earmark Picker"
+  },
+  "earmarkMode": "Ohartxoen modua",
+  "@earmarkMode": {
+    "description": "GNOME Sudoku string: Earmark Mode"
+  },
+  "pause": "Pausatu",
+  "@pause": {
+    "description": "GNOME Sudoku string: Pause"
+  },
+  "undo": "Desegin",
+  "@undo": {
+    "description": "GNOME Sudoku string: Undo"
+  },
+  "redo": "Berregin",
+  "@redo": {
+    "description": "GNOME Sudoku string: Redo"
+  },
+  "zoomReset": "Berrezarri zooma",
+  "@zoomReset": {
+    "description": "GNOME Sudoku string: Zoom Reset"
+  },
+  "window": "Leihoa",
+  "@window": {
+    "description": "GNOME Sudoku string: Window"
+  },
+  "goBack": "Joan atzera",
+  "@goBack": {
+    "description": "GNOME Sudoku string: Go Back"
+  },
+  "quit": "Irten",
+  "@quit": {
+    "description": "GNOME Sudoku string: Quit"
+  },
+  "menu": "Menua",
+  "@menu": {
+    "description": "GNOME Sudoku string: Menu"
+  },
+  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "@helpIntro": {
+    "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
+  },
+  "aboutText": "Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later).",
+  "@aboutText": {
+    "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
+  },
+  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "@printMultiplePuzzles": {
+    "description": "GNOME Sudoku string: Print Multiple Puzzles"
+  },
+  "numberOfPuzzles": "Number of puzzles",
+  "@numberOfPuzzles": {
+    "description": "GNOME Sudoku string: Number of puzzles"
+  },
+  "puzzlesPerPage": "Puzzles per page",
+  "@puzzlesPerPage": {
+    "description": "GNOME Sudoku string: Puzzles per page"
+  },
+  "difficulty": "Zailtasuna",
+  "@difficulty": {
+    "description": "GNOME Sudoku string: Difficulty"
+  },
+  "printCurrentPuzzle": "Inprimatu uneko puzzlea",
+  "@printCurrentPuzzle": {
+    "description": "GNOME Sudoku string: Print Current Puzzle"
+  },
+  "print": "Inprimatu...",
+  "@print": {
+    "description": "GNOME Sudoku string: Print…"
+  },
+  "openPuzzle": "Open Puzzle",
+  "@openPuzzle": {
+    "description": "GNOME Sudoku string: Open Puzzle"
+  },
+  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "@enterPath": {
+    "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
+  },
+  "filePath": "File path",
+  "@filePath": {
+    "description": "GNOME Sudoku string: File path"
+  },
+  "save": "Save",
+  "@save": {
+    "description": "GNOME Sudoku string: Save"
+  },
+  "puzzleCompleted": "Puzzlea osatu da",
+  "@puzzleCompleted": {
+    "description": "GNOME Sudoku string: Puzzle Completed!"
+  },
+  "changeDifficulty": "Aldatu zailtasuna",
+  "@changeDifficulty": {
+    "description": "GNOME Sudoku string: Change Difficulty"
+  },
+  "playAgain": "Jokatu berriro",
+  "@playAgain": {
+    "description": "GNOME Sudoku string: Play Again"
+  },
+  "puzzleCopied": "Puzzlea arbelean kopiatu da",
+  "@puzzleCopied": {
+    "description": "GNOME Sudoku string: Puzzle copied to clipboard"
+  },
+  "saveGameAs": "Save Game As…",
+  "@saveGameAs": {
+    "description": "GNOME Sudoku string: Save Game As…"
+  },
+  "exportPuzzle": "Export Puzzle…",
+  "@exportPuzzle": {
+    "description": "GNOME Sudoku string: Export Puzzle…"
+  },
+  "paused": "Pausatuta",
+  "@paused": {
+    "description": "GNOME Sudoku string: Paused"
+  },
+  "undoAction": "Desegin ekintza",
+  "@undoAction": {
+    "description": "GNOME Sudoku string: Undo Action"
+  },
+  "redoAction": "Berregin ekintza",
+  "@redoAction": {
+    "description": "GNOME Sudoku string: Redo Action"
+  },
+  "play": "Jokatu",
+  "@play": {
+    "description": "GNOME Sudoku string: Play"
+  },
+  "clear": "Garbitu",
+  "@clear": {
+    "description": "GNOME Sudoku string: Clear"
+  },
+  "lock": "Blokeatu",
+  "@lock": {
+    "description": "GNOME Sudoku string: Lock"
+  },
+  "unlock": "Desblokeatu",
+  "@unlock": {
+    "description": "GNOME Sudoku string: Unlock"
+  },
+  "easyDifficulty": "Zailtasun erraza",
+  "@easyDifficulty": {
+    "description": "GNOME Sudoku string: Easy Difficulty"
+  },
+  "mediumDifficulty": "Tarteko zailtasuna",
+  "@mediumDifficulty": {
+    "description": "GNOME Sudoku string: Medium Difficulty"
+  },
+  "hardDifficulty": "Zailtasun zaila",
+  "@hardDifficulty": {
+    "description": "GNOME Sudoku string: Hard Difficulty"
+  },
+  "veryHardDifficulty": "Zailtasun oso zaila",
+  "@veryHardDifficulty": {
+    "description": "GNOME Sudoku string: Very Hard Difficulty"
+  },
+  "customDifficulty": "Custom Difficulty",
+  "@customDifficulty": {
+    "description": "GNOME Sudoku string: Custom Difficulty"
+  },
+  "unknownDifficulty": "BUG - UNKNOWN DIFFICULTY",
+  "@unknownDifficulty": {
+    "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Settings: Language"
+  },
+  "theme": "Theme",
+  "@theme": {
+    "description": "Settings: Theme"
+  },
+  "languageAuto": "Automatic",
+  "@languageAuto": {
+    "description": "Settings: Automatic"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Settings: System"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Settings: Light"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Settings: Dark"
+  }
+}

@@ -1,11 +1,15 @@
-// Чистый порт 11 связанных настроек GNOME Sudoku (backend.rs:145-155).
+// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс две
+// кроссплатформенные: язык интерфейса и тема приложения.
 // Хранение — собственный JSON на всех платформах, без GSettings.
 // Ключи JSON совпадают с именами ключей gschema для совместимости значений.
 // Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel,
-//   toJsonMap/toJson, SudokuSettings.fromJson, copyWith.
+//   language ('auto' или тег локали) + theme, toJsonMap/toJson, fromJson, copyWith.
 import 'dart:convert';
 
 import 'enums.dart';
+
+/// Тема приложения. `system` — следовать системной настройке.
+enum AppTheme { system, light, dark }
 
 class SudokuSettings {
   bool showTimer;
@@ -19,6 +23,8 @@ class SudokuSettings {
   bool highlightBlock;
   bool highlightNumbers;
   ZoomLevel zoomLevel;
+  String language;
+  AppTheme theme;
 
   SudokuSettings({
     this.showTimer = false,
@@ -32,6 +38,8 @@ class SudokuSettings {
     this.highlightBlock = false,
     this.highlightNumbers = false,
     this.zoomLevel = ZoomLevel.medium,
+    this.language = 'auto',
+    this.theme = AppTheme.system,
   });
 
   Map<String, dynamic> toJsonMap() => {
@@ -46,6 +54,8 @@ class SudokuSettings {
     'highlight-block': highlightBlock,
     'highlight-numbers': highlightNumbers,
     'zoom-level': _zoomToSchema(zoomLevel),
+    'language': language,
+    'theme': _themeToSchema(theme),
   };
 
   String toJson() => const JsonEncoder.withIndent('  ').convert(toJsonMap());
@@ -85,6 +95,14 @@ class SudokuSettings {
       zoomLevel: decoded['zoom-level'] is String
           ? _zoomFromSchema(decoded['zoom-level'] as String, defaults.zoomLevel)
           : defaults.zoomLevel,
+      language:
+          decoded['language'] is String &&
+              (decoded['language'] as String).isNotEmpty
+          ? decoded['language'] as String
+          : defaults.language,
+      theme: decoded['theme'] is String
+          ? _themeFromSchema(decoded['theme'] as String, defaults.theme)
+          : defaults.theme,
     );
   }
 
@@ -100,6 +118,8 @@ class SudokuSettings {
     bool? highlightBlock,
     bool? highlightNumbers,
     ZoomLevel? zoomLevel,
+    String? language,
+    AppTheme? theme,
   }) => SudokuSettings(
     showTimer: showTimer ?? this.showTimer,
     autocleanEarmarks: autocleanEarmarks ?? this.autocleanEarmarks,
@@ -113,6 +133,8 @@ class SudokuSettings {
     highlightBlock: highlightBlock ?? this.highlightBlock,
     highlightNumbers: highlightNumbers ?? this.highlightNumbers,
     zoomLevel: zoomLevel ?? this.zoomLevel,
+    language: language ?? this.language,
+    theme: theme ?? this.theme,
   );
 
   static String _zoomToSchema(ZoomLevel level) => switch (level) {
@@ -127,6 +149,20 @@ class SudokuSettings {
         'small' => ZoomLevel.small,
         'medium' => ZoomLevel.medium,
         'large' => ZoomLevel.large,
+        _ => fallback,
+      };
+
+  static String _themeToSchema(AppTheme theme) => switch (theme) {
+    AppTheme.system => 'system',
+    AppTheme.light => 'light',
+    AppTheme.dark => 'dark',
+  };
+
+  static AppTheme _themeFromSchema(String value, AppTheme fallback) =>
+      switch (value) {
+        'system' => AppTheme.system,
+        'light' => AppTheme.light,
+        'dark' => AppTheme.dark,
         _ => fallback,
       };
 }

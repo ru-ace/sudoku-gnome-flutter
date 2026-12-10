@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:sudoku_port/l10n/l10n.dart';
 
 import '../core/backend.dart';
 
@@ -58,39 +59,39 @@ class SudokuMenuButton extends StatelessWidget {
         MenuItemButton(
           onPressed: canNewGame ? onNewGame : null,
           trailingIcon: const Text('Ctrl+N', style: TextStyle(fontSize: 11)),
-          child: const Text('New Game…'),
+          child: Text(strings(context).newGame),
         ),
         SubmenuButton(
           menuChildren: [
             MenuItemButton(
               onPressed: (hasGame && canReset) ? onReset : null,
               trailingIcon: const Text('Ctrl+R', style: TextStyle(fontSize: 11)),
-              child: const Text('Reset'),
+              child: Text(strings(context).reset),
             ),
             const Divider(height: 8),
             MenuItemButton(
               onPressed: hasGame ? onShare : null,
               trailingIcon: const Text('Ctrl+C', style: TextStyle(fontSize: 11)),
-              child: const Text('Share'),
+              child: Text(strings(context).share),
             ),
             MenuItemButton(
               onPressed: hasGame ? onSaveAs : null,
               trailingIcon: const Text('Ctrl+S', style: TextStyle(fontSize: 11)),
-              child: const Text('Save As…'),
+              child: Text(strings(context).saveAs),
             ),
             MenuItemButton(
               onPressed: hasGame ? onExport : null,
               trailingIcon: const Text('Ctrl+E', style: TextStyle(fontSize: 11)),
-              child: const Text('Export…'),
+              child: Text(strings(context).export),
             ),
             const Divider(height: 8),
             MenuItemButton(
               onPressed: onPrintGenerator,
               trailingIcon: const Text('Ctrl+P', style: TextStyle(fontSize: 11)),
-              child: const Text('Print Generator'),
+              child: Text(strings(context).printGenerator),
             ),
           ],
-          child: const Text('Puzzle'),
+          child: Text(strings(context).puzzle),
         ),
         const Divider(height: 8),
         Padding(
@@ -98,20 +99,25 @@ class SudokuMenuButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('Zoom', style: TextStyle(fontSize: 13)),
+              Text(
+                strings(context).zoom,
+                style: const TextStyle(fontSize: 13),
+              ),
               const SizedBox(width: 12),
               IconButton(
-                tooltip: 'Zoom Out',
+                tooltip: strings(context).zoomOut,
                 icon: const Icon(Icons.zoom_out, size: 20),
                 onPressed: zoom.isFullyZoomedOut ? null : onZoomOut,
               ),
               IconButton(
-                tooltip: 'Zoom In',
+                tooltip: strings(context).zoomIn,
                 icon: const Icon(Icons.zoom_in, size: 20),
                 onPressed: zoom.isFullyZoomedIn ? null : onZoomIn,
               ),
               IconButton(
-                tooltip: isFullscreen ? 'Leave Fullscreen' : 'Fullscreen',
+                tooltip: isFullscreen
+                    ? strings(context).leaveFullscreen
+                    : strings(context).fullscreen,
                 icon: Icon(
                   isFullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
                   size: 20,
@@ -125,27 +131,27 @@ class SudokuMenuButton extends StatelessWidget {
         MenuItemButton(
           onPressed: onPreferences,
           trailingIcon: const Text('Ctrl+,', style: TextStyle(fontSize: 11)),
-          child: const Text('Preferences'),
+          child: Text(strings(context).preferences),
         ),
         MenuItemButton(
           onPressed: onShortcuts,
           trailingIcon: const Text('Ctrl+?', style: TextStyle(fontSize: 11)),
-          child: const Text('Keyboard Shortcuts'),
+          child: Text(strings(context).keyboardShortcuts),
         ),
         MenuItemButton(
           onPressed: onHelp,
           trailingIcon: const Text('F1', style: TextStyle(fontSize: 11)),
-          child: const Text('Help'),
+          child: Text(strings(context).help),
         ),
         MenuItemButton(
           onPressed: onAbout,
-          child: const Text('About Sudoku'),
+          child: Text(strings(context).aboutSudoku),
         ),
       ],
       builder: (context, controller, child) {
         return IconButton(
           key: const ValueKey('main-menu-button'),
-          tooltip: 'Main Menu',
+          tooltip: strings(context).mainMenu,
           icon: const Icon(Icons.menu),
           onPressed: () {
             if (controller.isOpen) {

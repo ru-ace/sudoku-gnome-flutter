@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:sudoku_port/l10n/l10n.dart';
 
 import '../core/backend.dart';
 import '../core/enums.dart';
@@ -159,7 +160,7 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
                 widget.backend.gameClearCell(widget.pos);
                 widget.onFinished();
               },
-              child: const Text('Clear'),
+              child: Text(strings(context).clear),
             ),
           ),
       ],
@@ -301,7 +302,7 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
                         if (!_locked) widget.onFinished();
                       }
                     : null,
-                child: const Text('Clear'),
+                child: Text(strings(context).clear),
               ),
             ),
             const SizedBox(width: 3),
@@ -309,7 +310,7 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
               width: 44,
               height: 34,
               child: Tooltip(
-                message: _locked ? 'Unlock' : 'Lock',
+                message: _locked ? strings(context).unlock : strings(context).lock,
                 child: IconButton.filledTonal(
                   key: const ValueKey('earmark-picker-lock'),
                   isSelected: _locked,

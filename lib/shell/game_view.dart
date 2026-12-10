@@ -4,11 +4,13 @@ import 'dart:io';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sudoku_port/l10n/l10n.dart';
 
 import '../core/backend.dart';
 import '../core/enums.dart';
 import '../core/game.dart';
 import '../core/settings.dart';
+import '../ui/localized_labels.dart';
 import '../ui/sudoku_grid.dart';
 import 'dialogs.dart';
 import 'json_file_storage.dart';
@@ -172,19 +174,23 @@ class SudokuGameViewState extends State<SudokuGameView> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: const Text('Puzzle Completed!'),
+        title: Text(strings(context).puzzleCompleted),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop('quit'),
-            child: const Text('Quit'),
+            child: Text(strings(context).quit),
           ),
           TextButton(
             onPressed: () => Navigator.of(context).pop('start-menu'),
-            child: Text(isCustom ? 'New Game…' : 'Change Difficulty'),
+            child: Text(
+              isCustom
+                  ? strings(context).newGame
+                  : strings(context).changeDifficulty,
+            ),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop('play-again'),
-            child: const Text('Play Again'),
+            child: Text(strings(context).playAgain),
           ),
         ],
       ),
@@ -207,9 +213,9 @@ class SudokuGameViewState extends State<SudokuGameView> {
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
-        const SnackBar(
-          content: Text('Puzzle copied to clipboard'),
-          duration: Duration(seconds: 3),
+        SnackBar(
+          content: Text(strings(context).puzzleCopied),
+          duration: const Duration(seconds: 3),
         ),
       );
   }
@@ -224,7 +230,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
         '$baseDir${Platform.pathSeparator}${widget.backend.gameSaveAsSuggestedName}';
     final path = await showSavePathDialog(
       context,
-      title: 'Save Game As…',
+      title: strings(context).saveGameAs,
       initialPath: initialPath,
     );
     if (path == null || path.isEmpty) return;
@@ -242,7 +248,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
     final initialPath = '$baseDir${Platform.pathSeparator}Sudoku puzzle.skp';
     final path = await showSavePathDialog(
       context,
-      title: 'Export Puzzle…',
+      title: strings(context).exportPuzzle,
       initialPath: initialPath,
     );
     if (path == null || path.isEmpty) return;
@@ -272,8 +278,9 @@ class SudokuGameViewState extends State<SudokuGameView> {
     final hasGame = widget.backend.gameExists;
     final showTimer = widget.backend.settings.showTimer;
     final paused = hasGame && widget.backend.gamePaused;
-    final difficultyLabel =
-        hasGame ? widget.backend.gameDifficulty.displayName : '';
+    final difficultySubtitle = hasGame
+        ? difficultyLabel(context, widget.backend.gameDifficulty)
+        : '';
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -313,10 +320,10 @@ class SudokuGameViewState extends State<SudokuGameView> {
               title: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text('Sudoku'),
-                  if (difficultyLabel.isNotEmpty)
+                  Text(strings(context).sudoku),
+                  if (difficultySubtitle.isNotEmpty)
                     Text(
-                      difficultyLabel,
+                      difficultySubtitle,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
@@ -360,7 +367,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
                     child: IgnorePointer(
                       child: Center(
                         child: Text(
-                          'Paused',
+                          strings(context).paused,
                           key: const ValueKey('paused-label'),
                           style: TextStyle(
                             fontSize: 48,
@@ -397,7 +404,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
   Widget _undoButton() {
     return IconButton(
       key: const ValueKey('undo-button'),
-      tooltip: 'Undo Action',
+      tooltip: strings(context).undoAction,
       icon: const Icon(Icons.undo),
       onPressed: _undoEnabled ? widget.backend.gameUndo : null,
     );
@@ -406,7 +413,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
   Widget _redoButton() {
     return IconButton(
       key: const ValueKey('redo-button'),
-      tooltip: 'Redo Action',
+      tooltip: strings(context).redoAction,
       icon: const Icon(Icons.redo),
       onPressed: _redoEnabled ? widget.backend.gameRedo : null,
     );
@@ -419,7 +426,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
     // активное состояние видно по заливке фона (checked), а не по смене глифа.
     return IconButton(
       key: const ValueKey('earmark-mode-button'),
-      tooltip: 'Earmark Mode',
+      tooltip: strings(context).earmarkMode,
       isSelected: active,
       icon: const Icon(Icons.edit_outlined),
       style: ButtonStyle(
@@ -443,7 +450,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
   Widget _pauseButton(bool paused) {
     return IconButton(
       key: const ValueKey('pause-button'),
-      tooltip: paused ? 'Play' : 'Pause',
+      tooltip: paused ? strings(context).play : strings(context).pause,
       icon: Icon(paused ? Icons.play_arrow : Icons.pause),
       onPressed: _pauseEnabled ? widget.backend.gameTogglePause : null,
     );

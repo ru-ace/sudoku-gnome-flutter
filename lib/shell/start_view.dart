@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sudoku_port/l10n/l10n.dart';
 
 import '../core/backend.dart';
 import '../core/enums.dart';
@@ -94,17 +95,15 @@ class _SudokuStartViewState extends State<SudokuStartView> {
       final retry = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text(
-            'Failed to import the puzzle, please enter a valid Sudoku puzzle',
-          ),
+          title: Text(strings(context).failedImport),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: Text(strings(context).cancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Try Again'),
+              child: Text(strings(context).tryAgain),
             ),
           ],
         ),
@@ -127,7 +126,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
         leading: widget.backend.gameExists
             ? IconButton(
                 key: const ValueKey('start-back-button'),
-                tooltip: 'Back',
+                tooltip: strings(context).back,
                 icon: const Icon(Icons.arrow_back),
                 onPressed: widget.onBack,
               )
@@ -135,9 +134,9 @@ class _SudokuStartViewState extends State<SudokuStartView> {
         title: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('Sudoku'),
+            Text(strings(context).sudoku),
             Text(
-              'Select Difficulty',
+              strings(context).selectDifficulty,
               style: theme.textTheme.bodySmall?.copyWith(
                 color: theme.colorScheme.onSurfaceVariant,
               ),
@@ -156,7 +155,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Select Puzzle Difficulty',
+                  strings(context).selectPuzzleDifficulty,
                   textAlign: TextAlign.center,
                   style: theme.textTheme.headlineSmall?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -167,7 +166,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                   margin: EdgeInsets.zero,
                   clipBehavior: Clip.antiAlias,
                   child: _buildDifficultyTile(
-                    title: 'Custom',
+                    title: strings(context).custom,
                     difficulty: DifficultyCategory.custom,
                     selected: selected,
                   ),
@@ -179,25 +178,25 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                   child: Column(
                     children: [
                       _buildDifficultyTile(
-                        title: 'Easy',
+                        title: strings(context).easy,
                         difficulty: DifficultyCategory.easy,
                         selected: selected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
-                        title: 'Medium',
+                        title: strings(context).medium,
                         difficulty: DifficultyCategory.medium,
                         selected: selected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
-                        title: 'Hard',
+                        title: strings(context).hard,
                         difficulty: DifficultyCategory.hard,
                         selected: selected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
-                        title: 'Very Hard',
+                        title: strings(context).veryHard,
                         difficulty: DifficultyCategory.veryHard,
                         selected: selected,
                       ),
@@ -215,7 +214,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                                   Expanded(
                                     child: OutlinedButton(
                                       onPressed: _handleOpenPuzzle,
-                                      child: const Text('Open…'),
+                                      child: Text(strings(context).open),
                                     ),
                                   ),
                                   const SizedBox(width: 12),
@@ -225,7 +224,9 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                                         'start-shared-button',
                                       ),
                                       onPressed: widget.onStartSharedGame,
-                                      child: const Text('Start Shared Game'),
+                                      child: Text(
+                                        strings(context).startSharedGame,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -241,7 +242,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                                     ),
                                   ),
                                   onPressed: _handleOpenPuzzle,
-                                  child: const Text('Open…'),
+                                  child: Text(strings(context).open),
                                 ),
                               ))
                       : Center(
@@ -265,7 +266,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                                       strokeWidth: 2,
                                     ),
                                   )
-                                : const Text('Start Game'),
+                                : Text(strings(context).startGame),
                           ),
                         ),
                 ),
