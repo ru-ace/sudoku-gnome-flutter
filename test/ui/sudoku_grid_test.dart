@@ -178,6 +178,46 @@ void main() {
       expect(find.byKey(const ValueKey('earmark-picker-lock')), findsNothing);
     });
 
+    testWidgets('popover position is stable on the first frame (no slide-in)', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+
+      Future<Offset> cardOrigin(ValueKey key) async {
+        final render = tester.renderObject<RenderBox>(find.byKey(key));
+        return render.localToGlobal(Offset.zero);
+      }
+
+      for (final entry in [
+        (cell: 'sudoku-cell-0-0', picker: 'value-picker', secondary: false),
+        (cell: 'sudoku-cell-8-8', picker: 'value-picker', secondary: false),
+        (cell: 'sudoku-cell-0-0', picker: 'earmark-picker', secondary: true),
+        (cell: 'sudoku-cell-8-8', picker: 'earmark-picker', secondary: true),
+      ]) {
+        final cellKey = ValueKey(entry.cell);
+        final pickerKey = ValueKey(entry.picker);
+        await tester.tap(
+          find.byKey(cellKey),
+          buttons: entry.secondary ? kSecondaryMouseButton : kPrimaryButton,
+        );
+        // Первый кадр после открытия: карточка уже должна быть на Place.
+        await tester.pump();
+        final first = await cardOrigin(pickerKey);
+        // Последующие кадры (включая анимации) не должны её сдвигать.
+        await tester.pumpAndSettle();
+        final settled = await cardOrigin(pickerKey);
+        expect(
+          settled,
+          first,
+          reason: 'поповер "$cellKey" "подъезжает" после первого кадра',
+        );
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+      }
+      expect(backend.gameExists, isTrue);
+    });
+
     testWidgets('selected flag is sticky across unselect (upstream quirk)', (
       tester,
     ) async {

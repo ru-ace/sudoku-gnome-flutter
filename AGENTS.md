@@ -13,3 +13,5 @@
 - Перед архитектурной работой и поиском читать `.ai-memory/index.md`; после проверенных изменений фиксировать факты через `@ai-memory-keeper`. Глобальные правила уже загружаются из `~/.config/opencode/AGENTS.md` — не дублировать их здесь.
 - Инструменты Dart/Flutter доступны через MCP `dart`; после правок Dart/Flutter подключиться к DTD (`dtd` → `listDtdUris`, затем `connect`) и выполнить hot reload или hot restart.
 - Проверка: `flutter analyze` и `flutter test`; сборка Linux — `flutter build linux`.
+- Скриншоты и визуальная проверка — **только через `flutter drive`** (`driver.screenshot()`). Не использовать Spectacle/Grim/xdotool и `integration_test` для снимков.
+- Все новые drive-тесты обязаны использовать статическое поле из `test_driver/known_puzzle.dart` и таргет `test_driver/app_known_puzzle.dart` (фиксированный пазл, `enableTimers: false`). Случайная генерация и произвольный seed в drive-тестах недопустимы: без таймера снимки одного состояния байт-идентичны, что позволяет ловить сдвиг кадра.

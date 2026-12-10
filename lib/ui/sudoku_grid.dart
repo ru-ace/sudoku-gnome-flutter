@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -80,18 +81,6 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   double _lastCellSize = 38;
   List<double> _cellLefts = List<double>.filled(9, 0);
   List<double> _cellTops = List<double>.filled(9, 0);
-
-  // Реальные размеры карточки поповера (после замеров) для точного
-  // позиционирования и стрелки. Храним отдельно для value/earmark пикеров.
-  final Map<PickerKind, double?> _measuredPopoverCardHeight = {
-    PickerKind.value: null,
-    PickerKind.earmark: null,
-  };
-  final Map<PickerKind, double?> _measuredPopoverCardWidth = {
-    PickerKind.value: null,
-    PickerKind.earmark: null,
-  };
-  final GlobalKey _popoverCardKey = GlobalKey();
 
   StreamSubscription<void>? _gameChangedSub;
   StreamSubscription<dynamic>? _settingsSub;
@@ -374,7 +363,6 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     }
     _pickerKind = null;
     _pickerPos = null;
-    _resetMeasuredPopoverSize(); // Сброс всех при полном закрытии
   }
 
   void _showPicker(Coord pos, {required bool wantsValue}) {
@@ -392,11 +380,6 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
       _closePicker();
       setState(() {});
       return;
-    }
-
-    // Если тип пикера меняется — сбрасываем замеры для нового типа (перезамерятся заново)
-    if (_pickerKind != null && _pickerKind != targetKind) {
-      _resetMeasuredPopoverSize(kind: targetKind);
     }
 
     _selectCell(pos, closePopover: false);
@@ -845,204 +828,301 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     final kind = _pickerKind;
     if (pos == null || kind == null) return const SizedBox.shrink();
 
-    // Используем LayoutBuilder чтобы получить ограничения экрана/окна
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        // Размеры карточки будут вычислены динамически через IntrinsicWidth/Height
-        // Picker-specific estimates: value picker ~150px, earmark picker (с Lock) ~200px+
-        const estimatedCardWidth = 156.0;
-        final estimatedCardHeight = kind == PickerKind.value ? 150.0 : 210.0;
-        const arrowSize = 12.0;
-        const gap = 0.0; // Стрелка касается ячейки (как GTK Popover)
+    const arrowSize = 12.0;
+    const gap = 0.0; // Стрелка касается ячейки (как GTK Popover)
 
-        final cellX = _cellLefts[pos.col] + 2.0;
-        final cellY = _cellTops[pos.row] + 2.0;
-        final cellCenterX = cellX + _lastCellSize / 2;
+    final cellX = _cellLefts[pos.col] + 2.0;
+    final cellY = _cellTops[pos.row] + 2.0;
+    final cellCenterX = cellX + _lastCellSize / 2;
+    // Высота сетки, а не окна: follower привязан к левому верхнему углу сетки.
+    final gridHeight = _cellTops.last + _lastCellSize;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final theme = Theme.of(context);
 
-        // Эффективные размеры: реальные (если уже замерены для текущего
-        // типа пикера) или оценки до первого рендера.
-        final double effectiveCardHeight =
-            _measuredPopoverCardHeight[kind] ?? estimatedCardHeight;
-        final double effectiveCardWidth =
-            _measuredPopoverCardWidth[kind] ?? estimatedCardWidth;
+    void close() {
+      _closePicker();
+      if (mounted) setState(() {});
+      _gridFocusNode.requestFocus();
+    }
 
-        // showAbove решается по эффективной высоте
-        final spaceBelow = constraints.maxHeight - (cellY + _lastCellSize);
-        final showAbove = spaceBelow < effectiveCardHeight + arrowSize + gap + 8;
+    // Апстрим `picker_popover.rs:121` (`autohide: false`): клики вне
+    // карточки НЕ перехватываются — они доходят до своих целей (другая клетка
+    // перемещает поповер, кнопки заголовка работают).
+    // Позиция считается ОДНИМ проходом в `_RenderPopoverFollowerLayout`:
+    // реальный размер карточки доступен в performLayout, поэтому попап
+    // не «подъезжает» после первого кадра.
+    return CompositedTransformFollower(
+      link: _gridLink,
+      showWhenUnlinked: false,
+      offset: Offset.zero,
+      child: _PopoverFollowerLayout(
+        cellCenterX: cellCenterX,
+        cellTop: cellY,
+        cellBottom: cellY + _lastCellSize,
+        gridWidth: _lastGridWidth,
+        gridHeight: gridHeight,
+        isRtl: isRtl,
+        arrowSize: arrowSize,
+        gap: gap,
+        fillColor: theme.colorScheme.surfaceContainerHigh,
+        borderColor: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+        child: _PickerCardContent(
+          backend: widget.backend,
+          pos: pos,
+          kind: kind,
+          onClose: close,
+          cardColor: theme.colorScheme.surfaceContainerHigh,
+          borderColor: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+        ),
+      ),
+    );
+  }
+}
 
-        // RTL: зеркалим горизонтальное положение карточки
-        final isRtl = Directionality.of(context) == TextDirection.rtl;
-        final double cardDx = isRtl
-            ? (_lastGridWidth - cellCenterX - effectiveCardWidth / 2).clamp(
-                0.0,
-                math.max(0.0, _lastGridWidth - effectiveCardWidth),
-              )
-            : (cellCenterX - effectiveCardWidth / 2).clamp(
-                0.0,
-                math.max(0.0, _lastGridWidth - effectiveCardWidth),
-              );
+/// Однопроходное позиционирование поповера: реальный размер карточки
+/// доступен внутри `performLayout`, поэтому позиция и стрелка рассчитываются
+/// за один кадр — без post-frame замера и повторного `setState`.
+class _PopoverFollowerLayout extends SingleChildRenderObjectWidget {
+  const _PopoverFollowerLayout({
+    required this.cellCenterX,
+    required this.cellTop,
+    required this.cellBottom,
+    required this.gridWidth,
+    required this.gridHeight,
+    required this.isRtl,
+    required this.arrowSize,
+    required this.gap,
+    required this.fillColor,
+    required this.borderColor,
+    required super.child,
+  });
 
-        // Позиция стрелки по X: центр ячейки относительно левого края карточки
-        final double arrowCenterX = cellCenterX - cardDx;
+  final double cellCenterX;
+  final double cellTop;
+  final double cellBottom;
+  final double gridWidth;
+  final double gridHeight;
+  final bool isRtl;
+  final double arrowSize;
+  final double gap;
+  final Color fillColor;
+  final Color borderColor;
 
-        // dy использует эффективную высоту
-        final double dy = showAbove
-            ? math.max(0.0, cellY - effectiveCardHeight - arrowSize - gap)
-            : cellY + _lastCellSize + gap;
+  @override
+  _RenderPopoverFollowerLayout createRenderObject(BuildContext context) {
+    return _RenderPopoverFollowerLayout(
+      cellCenterX: cellCenterX,
+      cellTop: cellTop,
+      cellBottom: cellBottom,
+      gridWidth: gridWidth,
+      gridHeight: gridHeight,
+      isRtl: isRtl,
+      arrowSize: arrowSize,
+      gap: gap,
+      fillColor: fillColor,
+      borderColor: borderColor,
+    );
+  }
 
-        // Замеряем реальные размеры ПОСЛЕ первого рендера.
-        if (_measuredPopoverCardHeight[kind] == null ||
-            _measuredPopoverCardWidth[kind] == null) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            _measurePopoverCardSize();
-          });
-        }
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant _RenderPopoverFollowerLayout renderObject,
+  ) {
+    renderObject
+      ..cellCenterX = cellCenterX
+      ..cellTop = cellTop
+      ..cellBottom = cellBottom
+      ..gridWidth = gridWidth
+      ..gridHeight = gridHeight
+      ..isRtl = isRtl
+      ..arrowSize = arrowSize
+      ..gap = gap
+      ..fillColor = fillColor
+      ..borderColor = borderColor;
+  }
+}
 
-        return Stack(
-          children: [
-            // Апстрим `picker_popover.rs:121` (`autohide: false`): клики вне
-            // карточки НЕ перехватываются — они доходят до своих целей
-            // (другая клетка перемещает поповер, кнопки заголовка работают),
-            // а закрытие происходит через `finished`/повторный запрос.
-            CompositedTransformFollower(
-              link: _gridLink,
-              showWhenUnlinked: false,
-              offset: Offset(cardDx, dy),
-              child: _PickerCardWithArrow(
-                backend: widget.backend,
-                pos: pos,
-                kind: kind,
-                showAbove: showAbove,
-                arrowCenterX: arrowCenterX,
-                cardWidth: effectiveCardWidth,
-                cardKey: _popoverCardKey, // Передаём ключ для замеров
-                onClose: () {
-                  _closePicker();
-                  if (mounted) setState(() {});
-                  _gridFocusNode.requestFocus();
-                },
-              ),
-            ),
-          ],
-        );
+class _RenderPopoverFollowerLayout extends RenderBox
+    with RenderObjectWithChildMixin<RenderBox> {
+  _RenderPopoverFollowerLayout({
+    required this._cellCenterX,
+    required this._cellTop,
+    required this._cellBottom,
+    required this._gridWidth,
+    required this._gridHeight,
+    required this._isRtl,
+    required this._arrowSize,
+    required this._gap,
+    required this._fillColor,
+    required this._borderColor,
+  });
+
+  double _cellCenterX;
+  double get cellCenterX => _cellCenterX;
+  set cellCenterX(double value) {
+    if (_cellCenterX == value) return;
+    _cellCenterX = value;
+    markNeedsLayout();
+  }
+
+  double _cellTop;
+  double get cellTop => _cellTop;
+  set cellTop(double value) {
+    if (_cellTop == value) return;
+    _cellTop = value;
+    markNeedsLayout();
+  }
+
+  double _cellBottom;
+  double get cellBottom => _cellBottom;
+  set cellBottom(double value) {
+    if (_cellBottom == value) return;
+    _cellBottom = value;
+    markNeedsLayout();
+  }
+
+  double _gridWidth;
+  double get gridWidth => _gridWidth;
+  set gridWidth(double value) {
+    if (_gridWidth == value) return;
+    _gridWidth = value;
+    markNeedsLayout();
+  }
+
+  double _gridHeight;
+  double get gridHeight => _gridHeight;
+  set gridHeight(double value) {
+    if (_gridHeight == value) return;
+    _gridHeight = value;
+    markNeedsLayout();
+  }
+
+  bool _isRtl;
+  bool get isRtl => _isRtl;
+  set isRtl(bool value) {
+    if (_isRtl == value) return;
+    _isRtl = value;
+    markNeedsLayout();
+  }
+
+  double _arrowSize;
+  double get arrowSize => _arrowSize;
+  set arrowSize(double value) {
+    if (_arrowSize == value) return;
+    _arrowSize = value;
+    markNeedsLayout();
+  }
+
+  double _gap;
+  double get gap => _gap;
+  set gap(double value) {
+    if (_gap == value) return;
+    _gap = value;
+    markNeedsLayout();
+  }
+
+  Color _fillColor;
+  Color get fillColor => _fillColor;
+  set fillColor(Color value) {
+    if (_fillColor == value) return;
+    _fillColor = value;
+    markNeedsPaint();
+  }
+
+  Color _borderColor;
+  Color get borderColor => _borderColor;
+  set borderColor(Color value) {
+    if (_borderColor == value) return;
+    _borderColor = value;
+    markNeedsPaint();
+  }
+
+  Offset _cardOffset = Offset.zero;
+  double _arrowLeft = 0;
+  double _arrowTop = 0;
+  bool _showAbove = false;
+
+  @override
+  void performLayout() {
+    final card = child;
+    if (card == null) {
+      size = constraints.smallest;
+      return;
+    }
+    card.layout(BoxConstraints.loose(constraints.biggest), parentUsesSize: true);
+    final cardWidth = card.size.width;
+    final cardHeight = card.size.height;
+
+    // Флип считается по реальной высоте карточки и высоте СЕТКИ.
+    final spaceBelow = _gridHeight - _cellBottom;
+    _showAbove = spaceBelow < cardHeight + _arrowSize + _gap + 8;
+
+    final rawDx = _isRtl
+        ? _gridWidth - _cellCenterX - cardWidth / 2
+        : _cellCenterX - cardWidth / 2;
+    final dx = rawDx
+        .clamp(0.0, math.max(0.0, _gridWidth - cardWidth))
+        .toDouble();
+    // Для нижнего поповера карточка отступает от клетки на высоту стрелки:
+    // тогда кончик стрелки (_arrowTop = dy - arrowSize) стоит точно на нижней
+    // границе клетки, а не внутри неё — симметрично верхнему варианту.
+    final dy = _showAbove
+        ? math.max(0.0, _cellTop - _gap - _arrowSize - cardHeight)
+        : _cellBottom + _gap + _arrowSize;
+    _cardOffset = Offset(dx, dy);
+
+    final arrowCenter = (_cellCenterX - dx)
+        .clamp(
+          _arrowSize,
+          math.max(_arrowSize, cardWidth - _arrowSize),
+        )
+        .toDouble();
+    _arrowLeft = dx + arrowCenter - _arrowSize;
+    _arrowTop = _showAbove ? dy + cardHeight : dy - _arrowSize;
+
+    // Занимаем всю доступную область оверлея: так hit-test карточки работает
+    // даже когда она смещена относительно начала координат follower'а.
+    size = constraints.constrain(
+      Size(
+        constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : cardWidth + _arrowSize * 2,
+        constraints.maxHeight.isFinite
+            ? constraints.maxHeight
+            : cardHeight + _arrowSize * 2,
+      ),
+    );
+    (card.parentData! as BoxParentData).offset = _cardOffset;
+  }
+
+  @override
+  bool hitTestChildren(BoxHitTestResult result, {required Offset position}) {
+    final card = child;
+    if (card == null) return false;
+    return result.addWithPaintOffset(
+      offset: _cardOffset,
+      position: position,
+      hitTest: (BoxHitTestResult result, Offset transformed) {
+        return card.hitTest(result, position: transformed);
       },
     );
   }
 
-  /// Замеряет реальные размеры карточки поповера после первого рендера.
-  void _measurePopoverCardSize() {
-    if (!mounted) return;
-    final context = _popoverCardKey.currentContext;
-    if (context == null || !context.mounted) return;
-    final renderBox = context.findRenderObject() as RenderBox?;
-    if (renderBox == null || !renderBox.hasSize) return;
-    final targetKind = _pickerKind;
-    if (targetKind == null) return;
-    final height = renderBox.size.height;
-    final width = renderBox.size.width;
-    // Всегда сохраняем измеренное значение (даже если оно совпало с оценкой):
-    // иначе build будет снова планировать замер и pumpAndSettle зациклится.
-    if (_measuredPopoverCardHeight[targetKind] == height &&
-        _measuredPopoverCardWidth[targetKind] == width) {
-      return;
-    }
-    if (!mounted) return;
-    setState(() {
-      _measuredPopoverCardHeight[targetKind] = height;
-      _measuredPopoverCardWidth[targetKind] = width;
-    });
-  }
-
-  /// Сбрасывает замеренные размеры (при смене пикера или закрытии).
-  void _resetMeasuredPopoverSize({PickerKind? kind}) {
-    if (kind != null) {
-      _measuredPopoverCardHeight[kind] = null;
-      _measuredPopoverCardWidth[kind] = null;
-    } else {
-      _measuredPopoverCardHeight.updateAll((_, _) => null);
-      _measuredPopoverCardWidth.updateAll((_, _) => null);
-    }
-  }
-}
-
-/// Внутренний виджет: карточка пикера со стрелкой, указывающей на ячейку.
-/// Аналог GTK Popover с автоматическим флипом и RTL-поддержкой.
-class _PickerCardWithArrow extends StatelessWidget {
-  final SudokuBackend backend;
-  final Coord pos;
-  final PickerKind kind;
-  final bool showAbove;
-  final double arrowCenterX; // Позиция центра стрелки относительно левого края карточки
-  final double cardWidth;
-  final VoidCallback onClose;
-  final Key? cardKey; // Для замеров реальных размеров карточки
-
-  const _PickerCardWithArrow({
-    required this.backend,
-    required this.pos,
-    required this.kind,
-    required this.showAbove,
-    required this.arrowCenterX,
-    required this.cardWidth,
-    required this.onClose,
-    this.cardKey,
-  });
-
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final cardColor = theme.colorScheme.surfaceContainerHigh;
-    final borderColor = theme.colorScheme.outlineVariant.withValues(alpha: 0.6);
-    const arrowSize = 12.0;
-
-    // Карточка — основной ребёнок (определяет intrinsic width Stack'а).
-    // Стрелка — Positioned поверх. Padding на карточке делает место под стрелку
-    // с той стороны, где она должна быть (у ячейки).
-    // Stack теперь имеет intrinsic width = ширине карточки.
-    // Позиция стрелки вычисляется от arrowCenterX (координата центра ячейки
-    // относительно левого края карточки). Clamp защищает от выхода за края.
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        // Карточка: первый child без Positioned = задаёт размер Stack
-        // showAbove=true (попап над ячейкой): ячейка СНИЗУ -> стрелка СНИЗУ -> padding bottom
-        // showAbove=false (попап под ячейкой): ячейка СВЕРХУ -> стрелка СВЕРХУ -> padding top
-        Padding(
-          padding: EdgeInsets.only(
-            top: showAbove ? 0 : arrowSize,
-            bottom: showAbove ? arrowSize : 0,
-          ),
-          child: _PickerCardContent(
-            backend: backend,
-            pos: pos,
-            kind: kind,
-            onClose: onClose,
-            cardColor: cardColor,
-            borderColor: borderColor,
-            cardKey: cardKey, // Передаём ключ для замеров
-          ),
-        ),
-        // Стрелка: Positioned в зазоре, созданном padding'ом карточки
-        // showAbove=true -> стрелка СНИЗУ (bottom: 0)
-        // showAbove=false -> стрелка СВЕРХУ (top: 0)
-        Positioned(
-          top: showAbove ? null : 0,
-          bottom: showAbove ? 0 : null,
-          left: (arrowCenterX - arrowSize).clamp(
-            0.0,
-            math.max(0.0, cardWidth - arrowSize * 2),
-          ),
-          child: CustomPaint(
-            size: const Size(arrowSize * 2, arrowSize),
-            painter: _ArrowPainter(
-              fillColor: cardColor,
-              borderColor: borderColor,
-              pointingUp: !showAbove, // showAbove=true -> стрелка ВНИЗ (pointingUp=false)
-            ),
-          ),
-        ),
-      ],
+  void paint(PaintingContext context, Offset offset) {
+    final card = child;
+    if (card != null) context.paintChild(card, offset + _cardOffset);
+    final canvas = context.canvas;
+    final painter = _ArrowPainter(
+      fillColor: _fillColor,
+      borderColor: _borderColor,
+      pointingUp: !_showAbove,
     );
+    canvas.save();
+    canvas.translate(offset.dx + _arrowLeft, offset.dy + _arrowTop);
+    painter.paint(canvas, Size(_arrowSize * 2, _arrowSize));
+    canvas.restore();
   }
 }
 
@@ -1054,7 +1134,6 @@ class _PickerCardContent extends StatelessWidget {
   final VoidCallback onClose;
   final Color cardColor;
   final Color borderColor;
-  final Key? cardKey; // Для замеров реальной высоты
 
   const _PickerCardContent({
     required this.backend,
@@ -1063,7 +1142,6 @@ class _PickerCardContent extends StatelessWidget {
     required this.onClose,
     required this.cardColor,
     required this.borderColor,
-    this.cardKey,
   });
 
   @override
@@ -1074,7 +1152,6 @@ class _PickerCardContent extends StatelessWidget {
       color: cardColor,
       child: IntrinsicWidth(
         child: Container(
-          key: cardKey, // Ключ для замеров
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
