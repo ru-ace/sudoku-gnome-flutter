@@ -443,5 +443,9 @@
   "accentSlate": "Серый",
   "@accentSlate": {
     "description": "Settings: Slate"
+  },
+  "accentAuto": "Как в системе",
+  "@accentAuto": {
+    "description": "Settings: accent follows system"
   }
 }

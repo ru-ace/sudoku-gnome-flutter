@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sudoku_port/core/backend.dart';
 import 'package:sudoku_port/core/enums.dart';
 import 'package:sudoku_port/ui/sudoku_grid.dart';
+import 'package:sudoku_port/ui/sudoku_theme.dart';
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
@@ -198,13 +199,13 @@ void main() {
       final inactive = tester.widget<FilledButton>(
         find.byKey(const ValueKey('earmark-picker-digit-2')),
       );
-      final scheme = Theme.of(
-        tester.element(find.byType(SudokuGridWidget)),
-      ).colorScheme;
+      final element = tester.element(find.byType(SudokuGridWidget));
+      final palette = SudokuBoardTheme.of(element);
 
       final activeBackground = active.style?.backgroundColor?.resolve({});
       final inactiveBackground = inactive.style?.backgroundColor?.resolve({});
-      expect(activeBackground, scheme.primary);
+      expect(activeBackground, palette.accentColor);
+      expect(inactiveBackground, palette.accentColor.withValues(alpha: 0.14));
       expect(activeBackground, isNot(inactiveBackground));
     });
 

@@ -403,5 +403,49 @@
   "themeDark": "Dark",
   "@themeDark": {
     "description": "Settings: Dark"
+  },
+  "accentAuto": "Follow system",
+  "@accentAuto": {
+    "description": "Settings: accent follows system"
+  },
+  "accent": "Accent color",
+  "@accent": {
+    "description": "Settings: accent"
+  },
+  "accentBlue": "Blue",
+  "@accentBlue": {
+    "description": "Settings: accentBlue"
+  },
+  "accentTeal": "Teal",
+  "@accentTeal": {
+    "description": "Settings: accentTeal"
+  },
+  "accentGreen": "Green",
+  "@accentGreen": {
+    "description": "Settings: accentGreen"
+  },
+  "accentYellow": "Yellow",
+  "@accentYellow": {
+    "description": "Settings: accentYellow"
+  },
+  "accentOrange": "Orange",
+  "@accentOrange": {
+    "description": "Settings: accentOrange"
+  },
+  "accentRed": "Red",
+  "@accentRed": {
+    "description": "Settings: accentRed"
+  },
+  "accentPink": "Pink",
+  "@accentPink": {
+    "description": "Settings: accentPink"
+  },
+  "accentPurple": "Purple",
+  "@accentPurple": {
+    "description": "Settings: accentPurple"
+  },
+  "accentSlate": "Slate",
+  "@accentSlate": {
+    "description": "Settings: accentSlate"
   }
 }

@@ -7,6 +7,7 @@ import 'core/settings.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'shell/json_file_storage.dart';
 import 'shell/sudoku_window.dart';
+import 'shell/system_accent.dart';
 import 'ui/localized_labels.dart';
 import 'ui/sudoku_theme.dart';
 
@@ -32,6 +33,8 @@ class SudokuApp extends StatefulWidget {
 
 class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
   StreamSubscription<SudokuSettings>? _settingsSub;
+  StreamSubscription<SudokuAccent>? _systemAccentSub;
+  SudokuAccent? _systemAccent;
 
   @override
   void initState() {
@@ -40,6 +43,18 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
     _settingsSub = widget.backend.settingsChanged.listen((_) {
       if (mounted) setState(() {});
     });
+    SystemAccent.instance.current().then((value) {
+      if (mounted) setState(() => _systemAccent = value);
+    });
+    _systemAccentSub = SystemAccent.instance.changes.listen(
+      (value) {
+        if (mounted && _systemAccent != value) {
+          setState(() => _systemAccent = value);
+        }
+      },
+      // В тестах/на других платформах канал может отсутствовать.
+      onError: (Object _) {},
+    );
   }
 
   @override
@@ -54,6 +69,7 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     _settingsSub?.cancel();
+    _systemAccentSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     widget.backend.dispose();
     super.dispose();
@@ -69,6 +85,7 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
       AppTheme.light => ThemeMode.light,
       AppTheme.dark => ThemeMode.dark,
     };
+    final accent = resolveAccent(settings.accent, _systemAccent);
     return MaterialApp(
       title: 'Sudoku',
       locale: locale,
@@ -81,9 +98,7 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
           seedColor: seed,
           brightness: Brightness.light,
         ),
-        extensions: <ThemeExtension<dynamic>>{
-          SudokuAccentTheme(settings.accent),
-        },
+        extensions: <ThemeExtension<dynamic>>{SudokuAccentTheme(accent)},
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
@@ -91,9 +106,7 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
           seedColor: seed,
           brightness: Brightness.dark,
         ),
-        extensions: <ThemeExtension<dynamic>>{
-          SudokuAccentTheme(settings.accent),
-        },
+        extensions: <ThemeExtension<dynamic>>{SudokuAccentTheme(accent)},
       ),
       themeMode: themeMode,
       home: SudokuWindow(

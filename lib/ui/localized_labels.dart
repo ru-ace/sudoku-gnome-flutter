@@ -33,6 +33,7 @@ String languageLabel(BuildContext context, String tag) =>
 String accentLabel(BuildContext context, SudokuAccent accent) {
   final l10n = strings(context);
   return switch (accent) {
+    SudokuAccent.auto => l10n.accentAuto,
     SudokuAccent.blue => l10n.accentBlue,
     SudokuAccent.teal => l10n.accentTeal,
     SudokuAccent.green => l10n.accentGreen,

@@ -855,6 +855,8 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     final gridHeight = _cellTops.last + _lastCellSize;
     final isRtl = Directionality.of(context) == TextDirection.rtl;
     final theme = Theme.of(context);
+    final boardPalette = SudokuBoardTheme.of(context);
+    final pickerBorder = boardPalette.accentColor.withValues(alpha: 0.6);
 
     void close() {
       _closePicker();
@@ -882,14 +884,14 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
         arrowSize: arrowSize,
         gap: gap,
         fillColor: theme.colorScheme.surfaceContainerHigh,
-        borderColor: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+        borderColor: pickerBorder,
         child: _PickerCardContent(
           backend: widget.backend,
           pos: pos,
           kind: kind,
           onClose: close,
           cardColor: theme.colorScheme.surfaceContainerHigh,
-          borderColor: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
+          borderColor: pickerBorder,
         ),
       ),
     );

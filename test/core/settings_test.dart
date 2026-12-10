@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sudoku_port/core/enums.dart';
 import 'package:sudoku_port/core/settings.dart';
+import 'package:sudoku_port/shell/system_accent.dart';
 
 void main() {
   test('defaults match org.gnome.Sudoku gschema', () {
@@ -20,7 +21,7 @@ void main() {
     expect(settings.zoomLevel, ZoomLevel.medium);
     expect(settings.language, 'auto');
     expect(settings.theme, AppTheme.system);
-    expect(settings.accent, SudokuAccent.blue);
+    expect(settings.accent, SudokuAccent.auto);
   });
 
   test('JSON round-trip preserves all 14 settings', () {
@@ -59,6 +60,22 @@ void main() {
     expect(restored.duplicateWarnings, isFalse);
     expect(restored.solutionWarnings, isTrue);
     expect(SudokuSettings.fromJson('{}').toJson(), SudokuSettings().toJson());
+  });
+
+  test('system accent names map to presets, auto resolves system value', () {
+    expect(parseSystemAccent('green'), SudokuAccent.green);
+    expect(parseSystemAccent('maia'), SudokuAccent.blue);
+    expect(parseSystemAccent('garbage'), SudokuAccent.blue);
+    expect(parseSystemAccent(null), SudokuAccent.blue);
+    expect(
+      resolveAccent(SudokuAccent.auto, SudokuAccent.red),
+      SudokuAccent.red,
+    );
+    expect(
+      resolveAccent(SudokuAccent.teal, SudokuAccent.red),
+      SudokuAccent.teal,
+    );
+    expect(resolveAccent(SudokuAccent.auto, null), SudokuAccent.blue);
   });
 
   test('copyWith changes only requested fields', () {

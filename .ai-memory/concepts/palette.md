@@ -1,10 +1,12 @@
 ---
-summary: "Палитра поля — порт origin/data/style.css: 9 OKLch-акцентов × 2 темы, формулы highlight/earmark (lib/ui/sudoku_theme.dart, color_utils.dart). Акцент — ThemeExtension SudokuAccentTheme в main.dart (fallback blue); из-за анимации темы widget-тесты зовут pumpAndSettle."
+summary: "Палитра поля — порт origin/data/style.css: 9 OKLch-акцентов × 2 темы (lib/ui/sudoku_theme.dart, color_utils.dart). SudokuAccentTheme в main.dart = resolveAccent(settings.accent, systemAccent): дефолт 'auto' → системный акцент, фолбэк blue; widget-тесты зовут pumpAndSettle."
 sources:
   - ../../origin/data/style.css
   - ../../origin/src/window.rs
   - ../../lib/ui/sudoku_theme.dart
   - ../../lib/ui/color_utils.dart
+  - ../../lib/shell/system_accent.dart
+  - ../../linux/runner/my_application.cc
 ---
 
 # Палитра игрового поля (акценты)
@@ -32,7 +34,9 @@ sources:
 - light нейтрали — литералы: cell #FFF, fixed #CCC, block/grid #333, cell sep #999; текст #242424 / #4F4F4F, error #C01C28; dark текст #F3F3F3 / #D0D0D0, error #FF7B72. `cornerRadius = 10`.
 
 ## Wiring и ограничения
-- `SudokuAccentTheme` (`ThemeExtension`) ставится на ОБА `ThemeData` (light и dark) в `lib/main.dart`; `SudokuBoardTheme.of` читает `theme.extension<SudokuAccentTheme>()?.accent ?? SudokuAccent.blue`. Нет расширения → fallback blue.
+- `SudokuAccentTheme` (`ThemeExtension`) ставится на ОБА `ThemeData` (light и dark) в `lib/main.dart` со значением `resolveAccent(settings.accent, systemAccent)`; `SudokuBoardTheme.of` читает `theme.extension<SudokuAccentTheme>()?.accent ?? SudokuAccent.blue`. Нет расширения → fallback blue.
+- Источник системного акцента: `lib/shell/system_accent.dart` — Linux `MethodChannel('sudoku_port/accent').getAccentColor` читает GSettings `org.gnome.desktop.interface accent-color`, `EventChannel('sudoku_port/accent_changed')` доставляет live-изменения (`changed::accent-color`) из `linux/runner/my_application.cc`. GTK3-runner — libadwaita `AdwStyleManager` недоступен, используется ключ GSettings (совпадает с 9 пресетами апстрима). `maia`/неизвестное/null → `blue`; не-Linux → `blue` + пустой stream.
+- `resolveAccent(selected, system)` в `lib/core/settings.dart`: `auto` → системное значение (или blue), явный пресет → он (см. [settings.md](settings.md)). `main.dart` подписывается на `SystemAccent.current()`/changes и обновляет extension; явный акцент пользователя перекрывает системный.
 - `lerp` у extension'а — snap (`t<0.5 → this`, иначе `other`), без плавной интерполяции.
 - `MaterialApp` анимирует смену темы: widget-тесты обязаны `pumpAndSettle` после переключения акцента, иначе новое состояние/снимок не успеет примениться.
 - Конверсия — чистый Dart без GTK: `color_utils.dart` (`oklch()` принимает угол в градусах), что позволяет повторить палитру CSS без зависимости от движка.

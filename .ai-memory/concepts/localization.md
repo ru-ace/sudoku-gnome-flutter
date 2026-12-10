@@ -1,5 +1,5 @@
 ---
-summary: "Flutter i18n порта: 92 ARB-локали из 93 origin/po (3 @-варианта пропущены), 111 ключей; strings(context) с English-фолбэком; l10n.yaml генерирует AppLocalizations. JSON-ключи, бренды, биндинги, ValueKeys, response ids не переводятся."
+summary: "Flutter i18n порта: 92 ARB-локали из 93 origin/po (3 @-варианта пропущены), 112 ключей; strings(context) с English-фолбэком; 17 временных ключей только en/ru (остальные 90 — английский). JSON-ключи, бренды, биндинги, ValueKeys, response ids не переводятся."
 sources:
   - ../../origin/po
   - ../../l10n.yaml
@@ -8,7 +8,7 @@ sources:
 ---
 
 ## Источник и генерация
-- 93 `origin/po/*.po` → 92 `lib/l10n/app_*.arb`; пропущены 3 `@`-каталога (`ca@valencia`, `en@shaw`, `sr@latin`). 111 ключей (95 + 6 ключей настроек + 10 акцентных `accent`/`accentBlue`…`accentSlate`). Добавлен базовый `zh` как фолбэк для `zh_CN/HK/TW`.
+- 93 `origin/po/*.po` → 92 `lib/l10n/app_*.arb`; пропущены 3 `@`-каталога (`ca@valencia`, `en@shaw`, `sr@latin`). 112 ключей (95 + 6 ключей настроек + 11 акцентных `accent`/`accentAuto`/`accentBlue`…`accentSlate`; `accentAuto` = EN "Follow system" / RU "Как в системе"). Добавлен базовый `zh` как фолбэк для `zh_CN/HK/TW`.
 - Каталоги апстрима местами устарели: непереведённые msgid'ы фолбэчат на английский; покрытие некоторых локалей низкое — ожидаемо, не баг.
 - `l10n.yaml`: `output-dir: lib/l10n/generated`, класс `AppLocalizations`; `flutter pub get` регенерирует каталог (он в `.gitignore`). Pubspec: `flutter_localizations` + `intl`, `generate: true`.
 
@@ -21,8 +21,8 @@ sources:
 ## Ограничение
 `DifficultyCategory.displayName`/`schemaName` остаются каноническим английским — это JSON-ключи, их не переводить. Не переводятся также бренды, клавиатурные биндинги, `ValueKey` и response ids. Правило репозитория (`AGENTS.md`): каждый новый пользовательский текст обязан попасть во все ARB-каталоги; добавлять ключ одновременно в `app_en.arb` и остальные `app_*.arb`, затем запускать `flutter gen-l10n`.
 
-## Временное исключение (16 ключей)
-Ключи `language`, `theme`, `languageAuto`, `themeSystem`, `themeLight`, `themeDark`, `accent`, `accentBlue`, `accentTeal`, `accentGreen`, `accentYellow`, `accentOrange`, `accentRed`, `accentPink`, `accentPurple`, `accentSlate` добавлены во все 92 ARB (для gen-l10n), но реально переведены только в `app_en.arb` и `app_ru.arb`; в остальных 90 — английский фолбэк. Это временное исключение по прямой команде пользователя (машинный перевод остановлен), хотя правило `AGENTS.md` требует переводить новые тексты на все локали. Не «исправлять» фолбэк без отдельной команды. См. [settings.md](settings.md), [palette.md](palette.md).
+## Временное исключение (17 ключей)
+Ключи `language`, `theme`, `languageAuto`, `themeSystem`, `themeLight`, `themeDark`, `accent`, `accentAuto`, `accentBlue`, `accentTeal`, `accentGreen`, `accentYellow`, `accentOrange`, `accentRed`, `accentPink`, `accentPurple`, `accentSlate` добавлены во все 92 ARB (для gen-l10n), но реально переведены только в `app_en.arb` и `app_ru.arb`; в остальных 90 — английский фолбэк. Каталог `ku` ранее не хватало 10 акцентных ключей — дополнено. Это временное исключение по прямой команде пользователя (машинный перевод остановлен), хотя правило `AGENTS.md` требует переводить новые тексты на все локали. Не «исправлять» фолбэк без отдельной команды. См. [settings.md](settings.md), [palette.md](palette.md).
 
 ## Проверка
-`test/l10n_test.dart` (русский + English-фолбэк); `flutter analyze` чисто, `flutter test` 74/74, linux-run с hot restart без runtime-ошибок.
+`test/l10n_test.dart` (русский + English-фолбэк); `flutter analyze` чисто, `flutter test` 77/77, `flutter build linux` успешна, linux-run с hot restart без runtime-ошибок.

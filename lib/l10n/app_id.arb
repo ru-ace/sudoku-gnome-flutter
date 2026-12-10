@@ -443,5 +443,9 @@
   "accentSlate": "Slate",
   "@accentSlate": {
     "description": "Settings: Slate"
+  },
+  "accentAuto": "Follow system",
+  "@accentAuto": {
+    "description": "Settings: accent follows system"
   }
 }

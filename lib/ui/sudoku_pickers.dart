@@ -5,9 +5,24 @@ import 'package:sudoku_port/l10n/l10n.dart';
 
 import '../core/backend.dart';
 import '../core/enums.dart';
+import 'sudoku_theme.dart';
 
 /// Режим всплывающего пикера для ячейки (`PopoverPickerState`).
 enum PickerKind { value, earmark }
+
+/// База кнопок пикера — тот же акцент, что и у поля, но с низкой
+/// прозрачностью. Выбранные элементы получают акцент без прозрачности.
+({Color background, Color foreground, BorderSide side}) _pickerButtonColors(
+  BuildContext context,
+) {
+  final scheme = Theme.of(context).colorScheme;
+  final accent = SudokuBoardTheme.of(context).accentColor;
+  return (
+    background: accent.withValues(alpha: 0.14),
+    foreground: scheme.onSurface,
+    side: BorderSide(color: accent.withValues(alpha: 0.35)),
+  );
+}
 
 /// Контейнер-поповер с переключением между пикером значений и пикером заметок.
 class SudokuPickerCard extends StatelessWidget {
@@ -27,6 +42,9 @@ class SudokuPickerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final border = SudokuBoardTheme.of(context).accentColor.withValues(
+      alpha: 0.6,
+    );
     return Material(
       elevation: 8,
       borderRadius: BorderRadius.circular(12),
@@ -36,9 +54,7 @@ class SudokuPickerCard extends StatelessWidget {
         padding: const EdgeInsets.all(6),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(12),
-          border: Border.all(
-            color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6),
-          ),
+          border: Border.all(color: border),
         ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 140),
@@ -129,6 +145,7 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
     final hasEarmarks = widget.backend.gameExists &&
         widget.backend.gameHasEarmarks(widget.pos);
     final showClear = hasValue || hasEarmarks;
+    final neutral = _pickerButtonColors(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -155,6 +172,9 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
               style: FilledButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 minimumSize: const Size(0, 34),
+                backgroundColor: neutral.background,
+                foregroundColor: neutral.foreground,
+                side: neutral.side,
               ),
               onPressed: () {
                 widget.backend.gameClearCell(widget.pos);
@@ -168,6 +188,7 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
   }
 
   Widget _buildDigitButton(int index) {
+    final neutral = _pickerButtonColors(context);
     return SizedBox(
       width: 44,
       height: 36,
@@ -176,6 +197,9 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
         style: FilledButton.styleFrom(
           padding: EdgeInsets.zero,
           minimumSize: const Size(44, 36),
+          backgroundColor: neutral.background,
+          foregroundColor: neutral.foreground,
+          side: neutral.side,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: () {
@@ -263,7 +287,8 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
     final hasEarmarks = widget.backend.gameExists &&
         widget.backend.gameHasEarmarks(widget.pos);
     final canClear = hasValue || hasEarmarks;
-    final theme = Theme.of(context);
+    final neutral = _pickerButtonColors(context);
+    final boardPalette = SudokuBoardTheme.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -295,6 +320,9 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
                 style: FilledButton.styleFrom(
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   minimumSize: const Size(0, 34),
+                  backgroundColor: neutral.background,
+                  foregroundColor: neutral.foreground,
+                  side: neutral.side,
                 ),
                 onPressed: canClear
                     ? () {
@@ -309,15 +337,24 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
             SizedBox(
               width: 44,
               height: 34,
-              child: Tooltip(
-                message: _locked ? strings(context).unlock : strings(context).lock,
+              // Tooltip внутри CompositedTransformFollower ломает layout
+              // RenderFollowerLayer в material_ui — используем Semantics.
+              child: Semantics(
+                label: _locked
+                    ? strings(context).unlock
+                    : strings(context).lock,
+                container: true,
                 child: IconButton.filledTonal(
                   key: const ValueKey('earmark-picker-lock'),
                   isSelected: _locked,
                   style: IconButton.styleFrom(
                     backgroundColor: _locked
-                        ? theme.colorScheme.primaryContainer
-                        : null,
+                        ? boardPalette.accentColor
+                        : neutral.background,
+                    foregroundColor: _locked
+                        ? boardPalette.highlightedEarmarkColor
+                        : neutral.foreground,
+                    side: neutral.side,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8),
                     ),
@@ -349,7 +386,8 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
   }) {
     final active = widget.backend.gameExists &&
         widget.backend.gameEarmark(widget.pos, index);
-    final theme = Theme.of(context);
+    final boardPalette = SudokuBoardTheme.of(context);
+    final neutral = _pickerButtonColors(context);
     return SizedBox(
       width: 44,
       height: 36,
@@ -358,11 +396,16 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
         style: FilledButton.styleFrom(
           padding: EdgeInsets.zero,
           minimumSize: const Size(44, 36),
-          // `primaryContainer` в светлой теме почти совпадает сфоном
-          // `FilledButton.tonal` (`secondaryContainer`), поэтому выбранная
-          // цифра была неразличима. `primary` даёт контраст в обеих темах.
-          backgroundColor: active ? theme.colorScheme.primary : null,
-          foregroundColor: active ? theme.colorScheme.onPrimary : null,
+          // Акцент поля (включая системный) должен быть виден и в пикере.
+          // `primaryContainer` в светлой теме почти совпадал с фоном
+          // `FilledButton.tonal`, поэтому берём цвета из палитры доски.
+          backgroundColor: active
+              ? boardPalette.accentColor
+              : neutral.background,
+          foregroundColor: active
+              ? boardPalette.highlightedEarmarkColor
+              : neutral.foreground,
+          side: neutral.side,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: enabled

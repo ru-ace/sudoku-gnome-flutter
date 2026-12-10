@@ -1,8 +1,68 @@
 #include "my_application.h"
 
 #include <flutter_linux/flutter_linux.h>
+#include <gio/gio.h>
 
 #include "flutter/generated_plugin_registrant.h"
+
+// Акцентный цвет GNOME читается из GSettings и передаётся в Dart через
+// MethodChannel/EventChannel. `AdwStyleManager` недоступен: Flutter для Linux
+// использует GTK3, но ключ org.gnome.desktop.interface accent-color Совпадает
+// с пресетами origin/src/window.rs.
+static GSettings* accent_settings = nullptr;
+static FlMethodChannel* accent_method = nullptr;
+static FlEventChannel* accent_events = nullptr;
+static gboolean accent_listening = FALSE;
+
+static gchar* read_system_accent() {
+  if (accent_settings == nullptr) {
+    accent_settings = g_settings_new("org.gnome.desktop.interface");
+  }
+  if (accent_settings == nullptr) {
+    return g_strdup("blue");
+  }
+  gchar* value = g_settings_get_string(accent_settings, "accent-color");
+  return value != nullptr ? value : g_strdup("blue");
+}
+
+static void accent_changed_cb(GSettings* settings, gchar* key,
+                              gpointer user_data) {
+  if (!accent_listening || accent_events == nullptr) {
+    return;
+  }
+  gchar* value = read_system_accent();
+  g_autoptr(FlValue) event = fl_value_new_string(value);
+  g_free(value);
+  g_autoptr(GError) error = nullptr;
+  if (!fl_event_channel_send(accent_events, event, nullptr, &error)) {
+    g_warning("Failed to send accent event: %s", error->message);
+  }
+}
+
+static void accent_method_cb(FlMethodChannel* channel, FlMethodCall* call,
+                             gpointer user_data) {
+  gchar* value = read_system_accent();
+  g_autoptr(FlValue) result = fl_value_new_string(value);
+  g_free(value);
+  g_autoptr(GError) error = nullptr;
+  if (!fl_method_call_respond_success(call, result, &error)) {
+    g_warning("Failed to respond accent: %s", error->message);
+  }
+}
+
+static FlMethodErrorResponse* accent_listen_cb(FlEventChannel* channel,
+                                               FlValue* args,
+                                               gpointer user_data) {
+  accent_listening = TRUE;
+  return nullptr;
+}
+
+static FlMethodErrorResponse* accent_cancel_cb(FlEventChannel* channel,
+                                               FlValue* args,
+                                               gpointer user_data) {
+  accent_listening = FALSE;
+  return nullptr;
+}
 
 struct _MyApplication {
   GtkApplication parent_instance;
@@ -55,6 +115,24 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
+
+  FlBinaryMessenger* messenger =
+      fl_engine_get_binary_messenger(fl_view_get_engine(view));
+  FlStandardMethodCodec* codec = fl_standard_method_codec_new();
+  accent_method = fl_method_channel_new(messenger, "sudoku_port/accent",
+                                        FL_METHOD_CODEC(codec));
+  fl_method_channel_set_method_call_handler(accent_method, accent_method_cb,
+                                            nullptr, nullptr);
+  accent_events = fl_event_channel_new(messenger, "sudoku_port/accent_changed",
+                                       FL_METHOD_CODEC(codec));
+  fl_event_channel_set_stream_handlers(accent_events, accent_listen_cb,
+                                       accent_cancel_cb, nullptr, nullptr);
+
+  accent_settings = g_settings_new("org.gnome.desktop.interface");
+  if (accent_settings != nullptr) {
+    g_signal_connect(accent_settings, "changed::accent-color",
+                     G_CALLBACK(accent_changed_cb), nullptr);
+  }
 
   gtk_widget_grab_focus(GTK_WIDGET(view));
 }

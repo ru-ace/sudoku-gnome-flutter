@@ -12,7 +12,9 @@ import 'enums.dart';
 enum AppTheme { system, light, dark }
 
 /// Акцентный цвет поля (`origin/src/window.rs:285-303`).
+/// `auto` — следовать системному акценту (Linux: GSettings).
 enum SudokuAccent {
+  auto,
   blue,
   teal,
   green,
@@ -23,6 +25,10 @@ enum SudokuAccent {
   purple,
   slate,
 }
+
+/// `auto` подставляет системный акцент; на других платформах — `blue`.
+SudokuAccent resolveAccent(SudokuAccent selected, SudokuAccent? system) =>
+    selected == SudokuAccent.auto ? (system ?? SudokuAccent.blue) : selected;
 
 class SudokuSettings {
   bool showTimer;
@@ -54,7 +60,7 @@ class SudokuSettings {
     this.zoomLevel = ZoomLevel.medium,
     this.language = 'auto',
     this.theme = AppTheme.system,
-    this.accent = SudokuAccent.blue,
+    this.accent = SudokuAccent.auto,
   });
 
   Map<String, dynamic> toJsonMap() => {
