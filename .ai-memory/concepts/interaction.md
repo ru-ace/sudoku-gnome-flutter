@@ -1,5 +1,5 @@
 ---
-summary: "Семантика ввода GNOME Sudoku: выбор, earmarks, autoclean, предупреждения, undo/redo, подсветка, завершение. Читать перед портом поля и обработчиков ввода."
+summary: "Семантика ввода GNOME Sudoku: выбор, earmarks, autoclean, долгий тап (тач/стилус), мышь/клавиатура, undo/redo, подсветка. Читать перед портом поля и обработчиков ввода."
 sources:
   - ../../origin/src/cell.rs
   - ../../origin/src/grid.rs
@@ -8,6 +8,7 @@ sources:
   - ../../origin/src/lib/game.rs
   - ../../origin/src/lib/board.rs
   - ../../lib/ui/sudoku_grid.dart
+  - ../../lib/ui/sudoku_cell.dart
 ---
 
 ## Выбор и навигация
@@ -18,6 +19,9 @@ sources:
 
 ## Клавиатура и мышь
 `1–9` — значение, `Ctrl+1..9` — earmark (`cell.rs:50-59`); `e` переключает режим (`cell.rs:232`), `p`, `Ctrl+R`, `u/Ctrl+Z`, `r/Ctrl+Shift+Z` (`game_view.rs:57-64`). ЛКМ/ПКМ с Ctrl открывают value/earmark picker (`cell.rs:212-222`); кнопки мыши 8/9 — undo/redo (`game_view.rs:173-198`).
+
+## Долгий тап (тач/стилус)
+`RawGestureDetector` в [sudoku_cell.dart](../../lib/ui/sudoku_cell.dart) даёт `LongPressGestureRecognizer` только для `PointerDeviceKind.touch/stylus` — мышь не реагирует, поведение мыши остаётся 1:1 с апстримом. `_handleLongPress` в [sudoku_grid.dart](../../lib/ui/sudoku_grid.dart) минует гейт второго клика/`doubleClickWanted`: на обычной клетке открывает пикер, инверсный текущему `earmarkMode` (earmark в value-режиме, value в earmark-режиме); на fixed-клетке только `_selectCell`. Это намеренное Android-отклонение от origin — у апстрима нет long-press контроллера.
 
 ## Ввод и состояние
 `game_set_value` игнорирует fixed-клетки и то же значение (`backend.rs:344-377`). При `autoclean_earmarks` цифра гасится в 21 соседней клетке и чистятся earmarks целевой (`game.rs:442-469`). Обычная вставка тоже чистит earmarks целевой. Earmarks допустимы только в пустых клетках (`backend.rs:379-390`); очистка удаляет значение, иначе earmarks (`backend.rs:344-359`). `is_complete` — пустой `broken` и 81 заполненная клетка (`board.rs:143-146`).

@@ -178,6 +178,93 @@ void main() {
       expect(find.byKey(const ValueKey('earmark-picker-lock')), findsNothing);
     });
 
+    testWidgets('long press opens picker inverse to earmark mode', (tester) async {
+      final controller = SudokuGridController();
+      final backend = await _pumpGrid(tester, controller: controller);
+      final cell = find.byKey(const ValueKey('sudoku-cell-0-0'));
+
+      // Обычный режим: долгое нажатие открывает earmark-пикер.
+      await tester.longPress(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+
+      controller.unselect();
+      await tester.pumpAndSettle();
+
+      // Earmark-режим: то же нажатие открывает value-пикер.
+      backend.setEarmarkMode(true);
+      await tester.pump();
+      await tester.longPress(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker')), findsOneWidget);
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+    });
+
+    testWidgets('long press bypasses second-click selection gating', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+      backend.updateSettings(
+        backend.settings.copyWith(numberPickerSecondClick: true),
+      );
+      await tester.pump();
+
+      final cell = find.byKey(const ValueKey('sudoku-cell-2-2'));
+      // Короткий тап по невыбранной клетке всё ещё только выбирает.
+      await tester.tap(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+
+      // А долгое нажатие сразу открывает инверсный пикер.
+      await tester.longPress(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+    });
+
+    testWidgets('long press is limited to touch and stylus', (tester) async {
+      final controller = SudokuGridController();
+      final backend = await _pumpGrid(tester, controller: controller);
+
+      // Стилус приравнен к касанию.
+      await tester.longPress(
+        find.byKey(const ValueKey('sudoku-cell-0-0')),
+        kind: PointerDeviceKind.stylus,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+      expect(backend.gameHasEarmarks(const Coord(0, 0)), isFalse);
+
+      controller.unselect();
+      await tester.pumpAndSettle();
+
+      // Мышь сохраняет поведение апстрима: инверсный пикер не открывается.
+      await tester.longPress(
+        find.byKey(const ValueKey('sudoku-cell-2-2')),
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+    });
+
+    testWidgets('long press on fixed cell selects without picker', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+
+      await tester.longPress(find.byKey(const ValueKey('sudoku-cell-0-1')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+
+      // Фокус выбора ушёл на (0,1): стрелка вправо → (0,2), цифра пишется туда.
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+      await tester.pump();
+      expect(backend.gameValue(const Coord(0, 2)), 0);
+    });
+
     testWidgets('popover position is stable on the first frame (no slide-in)', (
       tester,
     ) async {

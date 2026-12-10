@@ -430,6 +430,22 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     _showPicker(pos, wantsValue: controlPressed);
   }
 
+  /// Долгое нажатие на тач-экране/стилусе: аналог secondary-клика без Ctrl,
+  /// то есть пикер, инверсный текущему earmark-режиму. В отличие от
+  /// [_handleSecondaryTap], не требует предварительного выбора ячейки.
+  void _handleLongPress(Coord pos) {
+    if (_interactionLocked || !widget.backend.gameExists) return;
+    if (widget.backend.gamePaused) return;
+
+    if (widget.backend.gameFixed(pos)) {
+      // Редактировать нельзя — как в апстриме, только выбираем клетку.
+      _selectCell(pos);
+      return;
+    }
+    // wantsValue = false => wantsValue ^ earmarkMode инвертирует режим.
+    _showPicker(pos, wantsValue: false);
+  }
+
   KeyEventResult _handleKeyEvent(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
       return KeyEventResult.ignored;
@@ -819,6 +835,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
         earmarkHideAnimations: hideAnims,
         onPrimaryTap: (ctrl) => _handlePrimaryTap(pos, ctrl),
         onSecondaryTap: (ctrl) => _handleSecondaryTap(pos, ctrl),
+        onLongPress: () => _handleLongPress(pos),
       ),
     );
   }

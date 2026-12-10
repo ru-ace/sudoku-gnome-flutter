@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,6 +27,7 @@ class SudokuCellWidget extends StatefulWidget {
   final List<Animation<double>?> earmarkHideAnimations;
   final void Function(bool controlPressed) onPrimaryTap;
   final void Function(bool controlPressed) onSecondaryTap;
+  final VoidCallback onLongPress;
 
   const SudokuCellWidget({
     super.key,
@@ -48,6 +50,7 @@ class SudokuCellWidget extends StatefulWidget {
     required this.earmarkHideAnimations,
     required this.onPrimaryTap,
     required this.onSecondaryTap,
+    required this.onLongPress,
   });
 
   @override
@@ -129,11 +132,40 @@ class _SudokuCellWidgetState extends State<SudokuCellWidget>
     final radius = _cornerRadius(palette.cornerRadius - 2);
     final baseBg = _baseBackground(palette);
 
-    return GestureDetector(
+    return RawGestureDetector(
       key: ValueKey('sudoku-cell-${widget.pos.row}-${widget.pos.col}'),
       behavior: HitTestBehavior.opaque,
-      onTap: () => widget.onPrimaryTap(_isControlPressed()),
-      onSecondaryTap: () => widget.onSecondaryTap(_isControlPressed()),
+      gestures: <Type, GestureRecognizerFactory>{
+        TapGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<TapGestureRecognizer>(
+          () => TapGestureRecognizer(debugOwner: this),
+          (TapGestureRecognizer recognizer) {
+            recognizer
+              ..onTap = () {
+                widget.onPrimaryTap(_isControlPressed());
+              }
+              ..onSecondaryTap = () {
+                widget.onSecondaryTap(_isControlPressed());
+              };
+          },
+        ),
+        // Долгое нажатие — secondary-жест для тач-экрана и стилуса
+        // (инверсный текущему режиму пикер). На мыши поведение апстрима
+        // не меняется.
+        LongPressGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<LongPressGestureRecognizer>(
+          () => LongPressGestureRecognizer(
+            debugOwner: this,
+            supportedDevices: const {
+              PointerDeviceKind.touch,
+              PointerDeviceKind.stylus,
+            },
+          ),
+          (LongPressGestureRecognizer recognizer) {
+            recognizer.onLongPress = widget.onLongPress;
+          },
+        ),
+      },
       child: AnimatedBuilder(
         animation: _completedController,
         builder: (context, child) {
