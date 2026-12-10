@@ -35,6 +35,6 @@ sources:
 - `origin/src/menu_button.rs`, `menu-button.blp` → [lib/shell/sudoku_menu_button.dart](../../lib/shell/sudoku_menu_button.dart) (`SudokuMenuButton`)
 - `origin/src/start_view.rs`, `start-view.blp` → [lib/shell/start_view.dart](../../lib/shell/start_view.dart) (`SudokuStartView`)
 - `origin/src/game_view.rs`, `game-view.blp` → [lib/shell/game_view.dart](../../lib/shell/game_view.dart) (`SudokuGameView`)
-- `origin/src/preferences_dialog.rs`, `preferences-dialog.blp`, `shortcuts-dialog.blp`, `print_generator_dialog.rs` → [lib/shell/dialogs.dart](../../lib/shell/dialogs.dart)
+- `origin/src/preferences_dialog.rs`, `preferences-dialog.blp`, `shortcuts-dialog.blp`, `print_generator_dialog.rs` → [lib/shell/dialogs.dart](../../lib/shell/dialogs.dart) (печать через `printing`, см. [stack.md](../decisions/stack.md))
 - `origin/src/window.rs`, `window.blp` → [lib/shell/sudoku_window.dart](../../lib/shell/sudoku_window.dart) (`SudokuWindow`)
 - `origin/src/main.rs` → [lib/main.dart](../../lib/main.dart) (`SudokuApp`)

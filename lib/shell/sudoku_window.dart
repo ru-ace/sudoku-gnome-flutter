@@ -186,6 +186,26 @@ class _SudokuWindowState extends State<SudokuWindow> {
     }
   }
 
+  /// F10 открывает/закрывает главное меню (`shortcuts-dialog.blp:140-143`).
+  /// `SudokuMenuButton` инкапсулирует `MenuAnchor`, поэтому dispatch-им
+  /// нажатие уже существующей кнопки из поддерева окна, не меняя сам виджет.
+  /// GlobalKey здесь нельзя использовать: `menuButton` одновременно живёт в
+  /// двух ветвях `AnimatedSwitcher` во время перехода start/game view.
+  void _toggleMainMenu() {
+    if (!mounted) return;
+    void visit(Element element) {
+      final widget = element.widget;
+      if (widget is IconButton &&
+          widget.key == const ValueKey('main-menu-button')) {
+        widget.onPressed?.call();
+        return;
+      }
+      element.visitChildElements(visit);
+    }
+
+    visit(context as Element);
+  }
+
   KeyEventResult _handleGlobalKeyEvent(FocusNode node, KeyEvent event) {
     if (event is KeyDownEvent) {
       widget.backend.markKeyboardPressed();
@@ -216,6 +236,16 @@ class _SudokuWindowState extends State<SudokuWindow> {
       _runWithModalPause(
         () => showSudokuPrintGeneratorDialog(context, widget.backend),
       );
+      return KeyEventResult.handled;
+    }
+    // `shortcuts-dialog.blp:130-133` — Ctrl+Q выходит из приложения.
+    if (ctrl && key == LogicalKeyboardKey.keyQ) {
+      _quitApp();
+      return KeyEventResult.handled;
+    }
+    // `shortcuts-dialog.blp:140-143` — F10 открывает меню.
+    if (key == LogicalKeyboardKey.f10) {
+      _toggleMainMenu();
       return KeyEventResult.handled;
     }
     if (ctrl && key == LogicalKeyboardKey.keyN) {

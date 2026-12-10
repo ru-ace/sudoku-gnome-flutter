@@ -2,6 +2,12 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+// `pdf` приходит транзитивно через `printing` (pubspec не меняем).
+// ignore: depend_on_referenced_packages
+import 'package:pdf/pdf.dart';
+// ignore: depend_on_referenced_packages
+import 'package:pdf/widgets.dart' as pw;
+import 'package:printing/printing.dart';
 
 import '../core/backend.dart';
 import '../core/board.dart';
@@ -253,7 +259,10 @@ Future<void> showSudokuShortcutsDialog(BuildContext context) {
                   ('Go Back', 'Alt+Left'),
                   ('Preferences', 'Ctrl+,'),
                   ('Keyboard Shortcuts', 'Ctrl+?'),
+                  // `shortcuts-dialog.blp:130-133`, `:140-143`.
+                  ('Quit', 'Ctrl+Q'),
                   ('Help', 'F1'),
+                  ('Menu', 'F10'),
                   ('Fullscreen', 'F11 / F'),
                 ],
               ),
@@ -387,15 +396,129 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
   late int _count;
   late int _perPage;
   late DifficultyCategory _difficulty;
-  String? _outputText;
+  bool _printCurrent = false;
 
   @override
   void initState() {
     super.initState();
     final p = widget.backend.data.printData;
-    _count = p.numberOfPuzzles.round().clamp(1, 20);
+    // `print-generator-dialog.blp:28-46`: range 1..120 и 1..4.
+    _count = p.numberOfPuzzles.round().clamp(1, 120);
     _perPage = p.numberOfPuzzlesPerPage.round().clamp(1, 4);
     _difficulty = p.difficulty;
+  }
+
+  @override
+  void dispose() {
+    // Апстрим `dispose` (`print_generator_dialog.rs:139-146`) сохраняет опции.
+    widget.backend.setPrintOptions(
+      _count.toDouble(),
+      _perPage.toDouble(),
+      _difficulty,
+    );
+    super.dispose();
+  }
+
+  /// `print_generator_dialog.rs:123-136`: per-page задаёт step, page-increment
+  /// и lower для числа пазлов; значение snap-ится к кратно per-page.
+  void _changePerPage(int perPage) {
+    setState(() {
+      _perPage = perPage;
+      if (_count % perPage != 0) {
+        _count = (perPage - _count % perPage).clamp(perPage, 120);
+      }
+      if (_count % perPage != 0 || _count < perPage) {
+        _count = (_count ~/ perPage) * perPage;
+        if (_count < perPage) _count = perPage;
+      }
+    });
+  }
+
+  /// Апстрим `print_button_pressed` + `send_to_printer`
+  /// (`print_generator_dialog.rs:74-115`): текущий пазл (если включён) идёт
+  /// первым, остальные генерируются; доски сохраняются только после печати.
+  Future<void> _printPuzzles() async {
+    final boards = <SudokuBoard>[];
+    if (_printCurrent && widget.backend.gameExists) {
+      boards.add(widget.backend.game!.board);
+    }
+    final toGenerate = _count - boards.length;
+    if (toGenerate > 0) {
+      // Пул потоков апстрима (`backend.rs:625-643`) не воспроизводим.
+      final generator = SudokuBoardGenerator(
+        seed: DateTime.now().microsecondsSinceEpoch,
+      );
+      var generated = 0;
+      while (generated < toGenerate) {
+        generator.newPuzzle();
+        generator.solve();
+        if (generator.difficulty() != _difficulty) continue;
+        boards.add(
+          SudokuBoard.fromGenerated(
+            generator.getPuzzle(),
+            generator.getSolution(),
+            _difficulty,
+          ),
+        );
+        generated++;
+      }
+    }
+
+    final pdfDoc = pw.Document();
+    final pages = (boards.length / _perPage).ceil();
+    for (var pageIndex = 0; pageIndex < pages; pageIndex++) {
+      final pageBoards =
+          boards.skip(pageIndex * _perPage).take(_perPage).toList();
+      pdfDoc.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (context) => pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              for (var i = 0; i < pageBoards.length; i++) ...[
+                if (i > 0) pw.SizedBox(height: 24),
+                _buildBoardTable(pageBoards[i]),
+              ],
+            ],
+          ),
+        ),
+      );
+    }
+
+    // `false` = печать отменена: доски не сохраняются, как в апстриме.
+    final printed = await Printing.layoutPdf(
+      name: 'Sudoku puzzles',
+      onLayout: (_) async => pdfDoc.save(),
+    );
+    if (!printed || !mounted) return;
+    for (final board in boards) {
+      widget.backend.savePrintedBoard(board);
+    }
+  }
+
+  /// 9×9 таблица с фиксированными цифрами пазла.
+  pw.Table _buildBoardTable(SudokuBoard board) {
+    final cells = board.fixedCells();
+    return pw.Table(
+      border: pw.TableBorder.all(width: 1),
+      columnWidths: {
+        for (var col = 0; col < 9; col++) col: const pw.FixedColumnWidth(22),
+      },
+      children: [
+        for (var row = 0; row < 9; row++)
+          pw.TableRow(
+            children: [
+              for (var col = 0; col < 9; col++)
+                pw.Center(
+                  child: pw.Text(
+                    cells[row][col]?.toString() ?? '',
+                    style: const pw.TextStyle(fontSize: 14),
+                  ),
+                ),
+            ],
+          ),
+      ],
+    );
   }
 
   @override
@@ -413,9 +536,11 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
                 children: [
                   const Text('Number of puzzles'),
                   DropdownButton<int>(
+                    key: const ValueKey('print-count-dropdown'),
                     value: _count,
+                    // lower = perPage, step = perPage (`rs:123-136`).
                     items: [
-                      for (var i = 1; i <= 20; i++)
+                      for (var i = _perPage; i <= 120; i += _perPage)
                         DropdownMenuItem(value: i, child: Text('$i')),
                     ],
                     onChanged: (v) {
@@ -429,12 +554,14 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
                 children: [
                   const Text('Puzzles per page'),
                   DropdownButton<int>(
+                    key: const ValueKey('print-per-page-dropdown'),
                     value: _perPage,
-                    items: const [1, 2, 4]
+                    // `print-generator-dialog.blp:41-46` — 1..4, step 1.
+                    items: const [1, 2, 3, 4]
                         .map((v) => DropdownMenuItem(value: v, child: Text('$v')))
                         .toList(),
                     onChanged: (v) {
-                      if (v != null) setState(() => _perPage = v);
+                      if (v != null) _changePerPage(v);
                     },
                   ),
                 ],
@@ -464,28 +591,15 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
                   ),
                 ],
               ),
-              if (_outputText != null) ...[
-                const SizedBox(height: 12),
-                Container(
-                  constraints: const BoxConstraints(maxHeight: 200),
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: Theme.of(context).colorScheme.outlineVariant,
-                    ),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: SingleChildScrollView(
-                    child: SelectableText(
-                      _outputText!,
-                      style: const TextStyle(
-                        fontFamily: 'monospace',
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
+              // `print-generator-dialog.blp:63-67` — SwitchRow, виден только
+              // при наличии игры (`print_generator_dialog.rs:99`).
+              if (widget.backend.gameExists)
+                SwitchListTile(
+                  key: const ValueKey('print-current-puzzle'),
+                  title: const Text('Print Current Puzzle'),
+                  value: _printCurrent,
+                  onChanged: (v) => setState(() => _printCurrent = v),
                 ),
-              ],
             ],
           ),
         ),
@@ -496,34 +610,9 @@ class _PrintGeneratorDialogState extends State<_PrintGeneratorDialog> {
           child: const Text('Close'),
         ),
         FilledButton(
-          onPressed: () {
-            widget.backend.setPrintOptions(
-              _count.toDouble(),
-              _perPage.toDouble(),
-              _difficulty,
-            );
-            final buffer = StringBuffer();
-            final generator = SudokuBoardGenerator(
-              seed: DateTime.now().microsecondsSinceEpoch,
-            );
-            var generated = 0;
-            while (generated < _count) {
-              generator.newPuzzle();
-              generator.solve();
-              if (generator.difficulty() != _difficulty) continue;
-              final board = SudokuBoard.fromGenerated(
-                generator.getPuzzle(),
-                generator.getSolution(),
-                _difficulty,
-              );
-              widget.backend.savePrintedBoard(board);
-              generated++;
-              buffer.writeln('#$generated (${_difficulty.displayName})');
-              buffer.writeln(board.fixedToStringPretty());
-            }
-            setState(() => _outputText = buffer.toString());
-          },
-          child: const Text('Generate'),
+          key: const ValueKey('print-generator-print'),
+          onPressed: _printPuzzles,
+          child: const Text('Print…'),
         ),
       ],
     );

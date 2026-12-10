@@ -7,10 +7,11 @@ sources:
   - ../../origin/src/lib/backend.rs
   - ../../origin/src/lib/game.rs
   - ../../origin/src/lib/board.rs
+  - ../../lib/ui/sudoku_grid.dart
 ---
 
 ## Выбор и навигация
-Старт — центр (4,4) (`grid.rs:124-125`). Клик/фокус выбирает ячейку и закрывает поповер (`cell.rs:184-238`, `grid.rs:138-151`); Escape снимает подсветку (`grid.rs:753-761`). WASD и Tab с переходом через край (`grid.rs:59-64,490-539`).
+Старт — центр (4,4) (`grid.rs:124-125`). Клик/фокус выбирает ячейку и закрывает поповер (`cell.rs:184-238`, `grid.rs:138-151`); Escape снимает подсветку (`grid.rs:753-761`). WASD с переходом через край (`grid.rs:59-64,490-539`). Tab **не** ходит по клеткам: из grid фокус уходит в headerbar, при возврате — `grab_focus()` (`grid.rs:488-501,658-665`). Флаг `selected` у ячейки ставится при фокусе и не сбрасывается (`cell.rs:424-429,517-519`); в порте — `_everSelectedCells` в [sudoku_grid.dart](../../lib/ui/sudoku_grid.dart), используется в `_handlePrimaryTap`/`_handleSecondaryTap` вместо проверки `accented`.
 
 ## Клавиатура и мышь
 `1–9` — значение, `Ctrl+1..9` — earmark (`cell.rs:50-59`); `e` переключает режим (`cell.rs:232`), `p`, `Ctrl+R`, `u/Ctrl+Z`, `r/Ctrl+Shift+Z` (`game_view.rs:57-64`). ЛКМ/ПКМ с Ctrl открывают value/earmark picker (`cell.rs:212-222`); кнопки мыши 8/9 — undo/redo (`game_view.rs:173-198`).

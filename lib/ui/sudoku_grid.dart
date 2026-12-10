@@ -55,6 +55,11 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   PickerKind? _pickerKind;
   Coord? _pickerPos;
 
+  // Апстрим-quirk (origin/src/cell.rs:425-428, 517-519): `selected` выставляется
+  // в grab_focus() и НИКОГДА не сбрасывается — unselect() чистит только accented.
+  // Сетка переиспользуется при новой игре, поэтому множество не очищаем.
+  final Set<Coord> _everSelectedCells = <Coord>{};
+
   // Отслеживание завершения и анимации победной волны.
   final List<List<bool>> _completedCells = List.generate(
     9,
@@ -75,6 +80,18 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   double _lastCellSize = 38;
   List<double> _cellLefts = List<double>.filled(9, 0);
   List<double> _cellTops = List<double>.filled(9, 0);
+
+  // Реальные размеры карточки поповера (после замеров) для точного
+  // позиционирования и стрелки. Храним отдельно для value/earmark пикеров.
+  final Map<PickerKind, double?> _measuredPopoverCardHeight = {
+    PickerKind.value: null,
+    PickerKind.earmark: null,
+  };
+  final Map<PickerKind, double?> _measuredPopoverCardWidth = {
+    PickerKind.value: null,
+    PickerKind.earmark: null,
+  };
+  final GlobalKey _popoverCardKey = GlobalKey();
 
   StreamSubscription<void>? _gameChangedSub;
   StreamSubscription<dynamic>? _settingsSub;
@@ -310,14 +327,36 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   void grabFocus() {
     if (!mounted || _interactionLocked || !widget.backend.gameExists) return;
     if (widget.backend.gamePaused) return;
+    _markSelected(_selectedPos);
     _gridFocusNode.requestFocus();
     setState(() {
       _accented = widget.backend.keyboardPressedRecently;
     });
   }
 
+  /// `selected` в апстриме липкий: выставив его один раз, ячейка навсегда
+  /// считается посещённой (даже после unselect и новой игры).
+  void _markSelected(Coord pos) => _everSelectedCells.add(pos);
+
+  /// Возврат фокуса в сетку (Tab из headerbar) апстрим обрабатывает через
+  /// `grid.grab_focus()` → `selected_cell().select()/quiet_select()`
+  /// (origin/src/grid.rs:658-665, 494-500): selected=true в обоих случаях,
+  /// accented выставляется только при недавнем вводе с клавиатуры.
+  void _onFocusGained() {
+    if (!mounted) return;
+    _markSelected(_selectedPos);
+    if (_interactionLocked || !widget.backend.gameExists ||
+        widget.backend.gamePaused) {
+      return;
+    }
+    if (widget.backend.keyboardPressedRecently && !_accented) {
+      setState(() => _accented = true);
+    }
+  }
+
   void _selectCell(Coord pos, {bool closePopover = true}) {
     if (_interactionLocked) return;
+    _markSelected(pos);
     _gridFocusNode.requestFocus();
     final changed = _selectedPos != pos;
     if (changed && closePopover) {
@@ -335,6 +374,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     }
     _pickerKind = null;
     _pickerPos = null;
+    _resetMeasuredPopoverSize(); // Сброс всех при полном закрытии
   }
 
   void _showPicker(Coord pos, {required bool wantsValue}) {
@@ -352,6 +392,11 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
       _closePicker();
       setState(() {});
       return;
+    }
+
+    // Если тип пикера меняется — сбрасываем замеры для нового типа (перезамерятся заново)
+    if (_pickerKind != null && _pickerKind != targetKind) {
+      _resetMeasuredPopoverSize(kind: targetKind);
     }
 
     _selectCell(pos, closePopover: false);
@@ -373,7 +418,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     final doubleClickWanted =
         settings.numberPickerSecondClick ||
         (hasValue && settings.highlightNumbers);
-    final isCurrentlySelected = _accented && _selectedPos == pos;
+    final isCurrentlySelected = _everSelectedCells.contains(pos);
 
     if (widget.backend.gameFixed(pos) ||
         (!isCurrentlySelected && doubleClickWanted)) {
@@ -392,7 +437,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     final doubleClickWanted =
         settings.numberPickerSecondClick ||
         (hasValue && settings.highlightNumbers);
-    final isCurrentlySelected = _accented && _selectedPos == pos;
+    final isCurrentlySelected = _everSelectedCells.contains(pos);
 
     if (widget.backend.gameFixed(pos) ||
         (!isCurrentlySelected && doubleClickWanted)) {
@@ -552,7 +597,9 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
       focusNode: _gridFocusNode,
       onKeyEvent: _handleKeyEvent,
       onFocusChange: (hasFocus) {
-        if (!hasFocus && !_popoverController.isShowing) {
+        if (hasFocus) {
+          _onFocusGained();
+        } else if (!_popoverController.isShowing) {
           unselect();
         }
       },
@@ -709,22 +756,6 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
                 ),
               ),
             ],
-            // Оверлей паузы.
-            if (paused)
-              Positioned.fill(
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.75),
-                  alignment: Alignment.center,
-                  child: Text(
-                    'Paused',
-                    style: TextStyle(
-                      fontSize: (side * 0.125).clamp(18.0, 64.0),
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
           ],
         ),
       ),
@@ -814,52 +845,320 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     final kind = _pickerKind;
     if (pos == null || kind == null) return const SizedBox.shrink();
 
-    const cardWidth = 156.0;
-    const cardHeight = 176.0;
-    final cellX = _cellLefts[pos.col] + 2.0;
-    final cellY = _cellTops[pos.row] + 2.0;
+    // Используем LayoutBuilder чтобы получить ограничения экрана/окна
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Размеры карточки будут вычислены динамически через IntrinsicWidth/Height
+        // Picker-specific estimates: value picker ~150px, earmark picker (с Lock) ~200px+
+        const estimatedCardWidth = 156.0;
+        final estimatedCardHeight = kind == PickerKind.value ? 150.0 : 210.0;
+        const arrowSize = 12.0;
+        const gap = 0.0; // Стрелка касается ячейки (как GTK Popover)
 
-    final double dx = (cellX + _lastCellSize / 2 - cardWidth / 2)
-        .clamp(0.0, math.max(0.0, _lastGridWidth - cardWidth))
-        .toDouble();
-    final showAbove = pos.row >= 5;
-    final double dy = showAbove
-        ? math.max(0.0, cellY - cardHeight - 6)
-        : cellY + _lastCellSize + 6;
+        final cellX = _cellLefts[pos.col] + 2.0;
+        final cellY = _cellTops[pos.row] + 2.0;
+        final cellCenterX = cellX + _lastCellSize / 2;
 
+        // Эффективные размеры: реальные (если уже замерены для текущего
+        // типа пикера) или оценки до первого рендера.
+        final double effectiveCardHeight =
+            _measuredPopoverCardHeight[kind] ?? estimatedCardHeight;
+        final double effectiveCardWidth =
+            _measuredPopoverCardWidth[kind] ?? estimatedCardWidth;
+
+        // showAbove решается по эффективной высоте
+        final spaceBelow = constraints.maxHeight - (cellY + _lastCellSize);
+        final showAbove = spaceBelow < effectiveCardHeight + arrowSize + gap + 8;
+
+        // RTL: зеркалим горизонтальное положение карточки
+        final isRtl = Directionality.of(context) == TextDirection.rtl;
+        final double cardDx = isRtl
+            ? (_lastGridWidth - cellCenterX - effectiveCardWidth / 2).clamp(
+                0.0,
+                math.max(0.0, _lastGridWidth - effectiveCardWidth),
+              )
+            : (cellCenterX - effectiveCardWidth / 2).clamp(
+                0.0,
+                math.max(0.0, _lastGridWidth - effectiveCardWidth),
+              );
+
+        // Позиция стрелки по X: центр ячейки относительно левого края карточки
+        final double arrowCenterX = cellCenterX - cardDx;
+
+        // dy использует эффективную высоту
+        final double dy = showAbove
+            ? math.max(0.0, cellY - effectiveCardHeight - arrowSize - gap)
+            : cellY + _lastCellSize + gap;
+
+        // Замеряем реальные размеры ПОСЛЕ первого рендера.
+        if (_measuredPopoverCardHeight[kind] == null ||
+            _measuredPopoverCardWidth[kind] == null) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _measurePopoverCardSize();
+          });
+        }
+
+        return Stack(
+          children: [
+            // Апстрим `picker_popover.rs:121` (`autohide: false`): клики вне
+            // карточки НЕ перехватываются — они доходят до своих целей
+            // (другая клетка перемещает поповер, кнопки заголовка работают),
+            // а закрытие происходит через `finished`/повторный запрос.
+            CompositedTransformFollower(
+              link: _gridLink,
+              showWhenUnlinked: false,
+              offset: Offset(cardDx, dy),
+              child: _PickerCardWithArrow(
+                backend: widget.backend,
+                pos: pos,
+                kind: kind,
+                showAbove: showAbove,
+                arrowCenterX: arrowCenterX,
+                cardWidth: effectiveCardWidth,
+                cardKey: _popoverCardKey, // Передаём ключ для замеров
+                onClose: () {
+                  _closePicker();
+                  if (mounted) setState(() {});
+                  _gridFocusNode.requestFocus();
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Замеряет реальные размеры карточки поповера после первого рендера.
+  void _measurePopoverCardSize() {
+    if (!mounted) return;
+    final context = _popoverCardKey.currentContext;
+    if (context == null || !context.mounted) return;
+    final renderBox = context.findRenderObject() as RenderBox?;
+    if (renderBox == null || !renderBox.hasSize) return;
+    final targetKind = _pickerKind;
+    if (targetKind == null) return;
+    final height = renderBox.size.height;
+    final width = renderBox.size.width;
+    // Всегда сохраняем измеренное значение (даже если оно совпало с оценкой):
+    // иначе build будет снова планировать замер и pumpAndSettle зациклится.
+    if (_measuredPopoverCardHeight[targetKind] == height &&
+        _measuredPopoverCardWidth[targetKind] == width) {
+      return;
+    }
+    if (!mounted) return;
+    setState(() {
+      _measuredPopoverCardHeight[targetKind] = height;
+      _measuredPopoverCardWidth[targetKind] = width;
+    });
+  }
+
+  /// Сбрасывает замеренные размеры (при смене пикера или закрытии).
+  void _resetMeasuredPopoverSize({PickerKind? kind}) {
+    if (kind != null) {
+      _measuredPopoverCardHeight[kind] = null;
+      _measuredPopoverCardWidth[kind] = null;
+    } else {
+      _measuredPopoverCardHeight.updateAll((_, _) => null);
+      _measuredPopoverCardWidth.updateAll((_, _) => null);
+    }
+  }
+}
+
+/// Внутренний виджет: карточка пикера со стрелкой, указывающей на ячейку.
+/// Аналог GTK Popover с автоматическим флипом и RTL-поддержкой.
+class _PickerCardWithArrow extends StatelessWidget {
+  final SudokuBackend backend;
+  final Coord pos;
+  final PickerKind kind;
+  final bool showAbove;
+  final double arrowCenterX; // Позиция центра стрелки относительно левого края карточки
+  final double cardWidth;
+  final VoidCallback onClose;
+  final Key? cardKey; // Для замеров реальных размеров карточки
+
+  const _PickerCardWithArrow({
+    required this.backend,
+    required this.pos,
+    required this.kind,
+    required this.showAbove,
+    required this.arrowCenterX,
+    required this.cardWidth,
+    required this.onClose,
+    this.cardKey,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cardColor = theme.colorScheme.surfaceContainerHigh;
+    final borderColor = theme.colorScheme.outlineVariant.withValues(alpha: 0.6);
+    const arrowSize = 12.0;
+
+    // Карточка — основной ребёнок (определяет intrinsic width Stack'а).
+    // Стрелка — Positioned поверх. Padding на карточке делает место под стрелку
+    // с той стороны, где она должна быть (у ячейки).
+    // Stack теперь имеет intrinsic width = ширине карточки.
+    // Позиция стрелки вычисляется от arrowCenterX (координата центра ячейки
+    // относительно левого края карточки). Clamp защищает от выхода за края.
     return Stack(
+      clipBehavior: Clip.none,
       children: [
-        // Клик вне карточки закрывает поповер (не перехватывая весь UI жёстко,
-        // но отменяя поповер при клике в свободное пространство).
-        Positioned.fill(
-          child: GestureDetector(
-            behavior: HitTestBehavior.translucent,
-            onTap: () {
-              _closePicker();
-              setState(() {});
-            },
-            onSecondaryTap: () {
-              _closePicker();
-              setState(() {});
-            },
+        // Карточка: первый child без Positioned = задаёт размер Stack
+        // showAbove=true (попап над ячейкой): ячейка СНИЗУ -> стрелка СНИЗУ -> padding bottom
+        // showAbove=false (попап под ячейкой): ячейка СВЕРХУ -> стрелка СВЕРХУ -> padding top
+        Padding(
+          padding: EdgeInsets.only(
+            top: showAbove ? 0 : arrowSize,
+            bottom: showAbove ? arrowSize : 0,
           ),
-        ),
-        CompositedTransformFollower(
-          link: _gridLink,
-          showWhenUnlinked: false,
-          offset: Offset(dx, dy),
-          child: SudokuPickerCard(
-            backend: widget.backend,
+          child: _PickerCardContent(
+            backend: backend,
             pos: pos,
             kind: kind,
-            onClose: () {
-              _closePicker();
-              if (mounted) setState(() {});
-              _gridFocusNode.requestFocus();
-            },
+            onClose: onClose,
+            cardColor: cardColor,
+            borderColor: borderColor,
+            cardKey: cardKey, // Передаём ключ для замеров
+          ),
+        ),
+        // Стрелка: Positioned в зазоре, созданном padding'ом карточки
+        // showAbove=true -> стрелка СНИЗУ (bottom: 0)
+        // showAbove=false -> стрелка СВЕРХУ (top: 0)
+        Positioned(
+          top: showAbove ? null : 0,
+          bottom: showAbove ? 0 : null,
+          left: (arrowCenterX - arrowSize).clamp(
+            0.0,
+            math.max(0.0, cardWidth - arrowSize * 2),
+          ),
+          child: CustomPaint(
+            size: const Size(arrowSize * 2, arrowSize),
+            painter: _ArrowPainter(
+              fillColor: cardColor,
+              borderColor: borderColor,
+              pointingUp: !showAbove, // showAbove=true -> стрелка ВНИЗ (pointingUp=false)
+            ),
           ),
         ),
       ],
     );
+  }
+}
+
+/// Содержимое карточки пикера (без стрелки) — обёрнуто в IntrinsicWidth для динамического размера.
+class _PickerCardContent extends StatelessWidget {
+  final SudokuBackend backend;
+  final Coord pos;
+  final PickerKind kind;
+  final VoidCallback onClose;
+  final Color cardColor;
+  final Color borderColor;
+  final Key? cardKey; // Для замеров реальной высоты
+
+  const _PickerCardContent({
+    required this.backend,
+    required this.pos,
+    required this.kind,
+    required this.onClose,
+    required this.cardColor,
+    required this.borderColor,
+    this.cardKey,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      elevation: 8,
+      borderRadius: BorderRadius.circular(12),
+      color: cardColor,
+      child: IntrinsicWidth(
+        child: Container(
+          key: cardKey, // Ключ для замеров
+          padding: const EdgeInsets.all(6),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: borderColor),
+          ),
+          child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 140),
+              child: kind == PickerKind.value
+                  ? SudokuValuePicker(
+                      key: const ValueKey('value-picker'),
+                      backend: backend,
+                      pos: pos,
+                      onFinished: onClose,
+                    )
+                  : SudokuEarmarkPicker(
+                      key: const ValueKey('earmark-picker'),
+                      backend: backend,
+                      pos: pos,
+                      onFinished: onClose,
+                    ),
+            ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Рисование треугольной стрелки поповера (заливка + обводка в одном проходе).
+class _ArrowPainter extends CustomPainter {
+  final Color fillColor;
+  final Color borderColor;
+  final bool pointingUp; // true = вершина вверх (стрелка смотрит вверх)
+
+  const _ArrowPainter({
+    required this.fillColor,
+    required this.borderColor,
+    required this.pointingUp,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path();
+    final w = size.width;
+    final h = size.height;
+    final cx = w / 2;
+    const borderInset = 0.75; // половина толщины обводки (1.5 / 2)
+    final top = borderInset;
+    final bottom = h - borderInset;
+    final left = borderInset;
+    final right = w - borderInset;
+
+    if (pointingUp) {
+      // Вершина вверх, основание внизу
+      path.moveTo(cx, top);
+      path.lineTo(right, bottom);
+      path.lineTo(left, bottom);
+    } else {
+      // Вершина вниз, основание сверху
+      path.moveTo(cx, bottom);
+      path.lineTo(right, top);
+      path.lineTo(left, top);
+    }
+    path.close();
+
+    // Заливка
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill
+      ..isAntiAlias = true;
+    canvas.drawPath(path, fillPaint);
+
+    // Обводка
+    final borderPaint = Paint()
+      ..color = borderColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5
+      ..isAntiAlias = true;
+    canvas.drawPath(path, borderPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ArrowPainter oldDelegate) {
+    return oldDelegate.fillColor != fillColor ||
+        oldDelegate.borderColor != borderColor ||
+        oldDelegate.pointingUp != pointingUp;
   }
 }

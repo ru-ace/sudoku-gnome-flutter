@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sudoku_port/core/backend.dart';
@@ -7,6 +8,7 @@ import 'package:sudoku_port/core/board.dart';
 import 'package:sudoku_port/core/enums.dart';
 import 'package:sudoku_port/main.dart';
 import 'package:sudoku_port/shell/json_file_storage.dart';
+import 'package:sudoku_port/shell/sudoku_window.dart';
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
@@ -161,6 +163,142 @@ void main() {
       // Включённый таймер отображает часы и кнопку паузы на GameView.
       expect(find.byKey(const ValueKey('clock-label')), findsOneWidget);
       expect(find.byKey(const ValueKey('pause-button')), findsOneWidget);
+    });
+
+    testWidgets('Ctrl+Q quits through the window exit callback', (tester) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      var quitCount = 0;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SudokuWindow(
+            backend: backend,
+            enableClipboardCheck: false,
+            onQuit: () => quitCount++,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      FocusScope.of(
+        tester.element(find.byKey(const ValueKey('main-menu-button'))),
+      ).requestFocus();
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      final handled = await tester.sendKeyEvent(LogicalKeyboardKey.keyQ);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+
+      // `shortcuts-dialog.blp:130-133`: Ctrl+Q — Quit.
+      expect(handled, isTrue);
+      expect(quitCount, 1);
+    });
+
+    testWidgets('F10 opens the main menu without changing the menu widget', (
+      tester,
+    ) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      await tester.pumpWidget(
+        SudokuApp(backend: backend, enableClipboardCheck: false),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('New Game…'), findsNothing);
+      // Фокус должен быть внутри FocusScope окна, иначе onKeyEvent не вызван.
+      FocusScope.of(
+        tester.element(find.byKey(const ValueKey('main-menu-button'))),
+      ).requestFocus();
+      await tester.pump();
+      // `shortcuts-dialog.blp:140-143`: F10 — Menu.
+      final handled = await tester.sendKeyEvent(LogicalKeyboardKey.f10);
+      await tester.pumpAndSettle();
+      expect(handled, isTrue);
+      expect(find.text('New Game…'), findsOneWidget);
+    });
+
+    testWidgets('Print Generator exposes full ranges and current-puzzle switch', (
+      tester,
+    ) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+
+      await tester.pumpWidget(
+        SudokuApp(backend: backend, enableClipboardCheck: false),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('main-menu-button')));
+      await tester.pumpAndSettle();
+      // Пункт Print Generator лежит в подменю Puzzle (`menu-button.blp`).
+      await tester.tap(find.text('Puzzle'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Print Generator'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Print Multiple Puzzles'), findsOneWidget);
+      expect(find.text('Print…'), findsOneWidget);
+      expect(find.text('Generate'), findsNothing);
+      expect(
+        find.byKey(const ValueKey('print-generator-print')),
+        findsOneWidget,
+      );
+
+      DropdownButton<int> countDropdown() => tester.widget<DropdownButton<int>>(
+        find.byKey(const ValueKey('print-count-dropdown')),
+      );
+      DropdownButton<int> perPageDropdown() =>
+          tester.widget<DropdownButton<int>>(
+            find.byKey(const ValueKey('print-per-page-dropdown')),
+          );
+
+      // `print-generator-dialog.blp:28-46`: 1..120 и 1..4.
+      expect(countDropdown().items, hasLength(120));
+      expect(countDropdown().items!.first.value, 1);
+      expect(countDropdown().items!.last.value, 120);
+      expect(
+        perPageDropdown().items!.map((e) => e.value),
+        orderedEquals([1, 2, 3, 4]),
+      );
+
+      // `print_generator_dialog.rs:99`: SwitchRow виден только при игре.
+      final switchTile = tester.widget<SwitchListTile>(
+        find.byKey(const ValueKey('print-current-puzzle')),
+      );
+      expect(switchTile.value, isFalse);
+
+      // per-page задаёт lower/step для числа пазлов (`rs:123-136`).
+      await tester.tap(find.byKey(const ValueKey('print-per-page-dropdown')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(DropdownMenuItem<int>),
+          matching: find.text('4'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(perPageDropdown().value, 4);
+      expect(countDropdown().items, hasLength(30));
+      expect(countDropdown().items!.first.value, 4);
+      expect(countDropdown().value, 4);
+
+      // `rs:139-146`: disposed-диалог сохраняет опции.
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+      expect(backend.data.printData.numberOfPuzzlesPerPage, 4.0);
+      expect(backend.data.printData.numberOfPuzzles, 4.0);
     });
 
     testWidgets('GameView preserves undo quirk initially then updates on action', (

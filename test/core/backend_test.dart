@@ -125,6 +125,30 @@ void main() {
       expect(backend.gameAscii, ascii);
     });
 
+    test('checkClipboard keeps shared game clock running (1:1 with upstream)', () {
+      final backend = SudokuBackend(nextSeed: () => 1, enableTimers: false);
+      addTearDown(backend.dispose);
+
+      final ascii = SudokuBoard.fromQqwing(_samplePuzzle).fixedToAscii();
+
+      expect(backend.checkClipboard(ascii), isTrue);
+      final pending = backend.tgame;
+      expect(pending, isNotNull);
+      // sudoku_game::new_from_ascii -> new_from_fn сразу вызывает start_clock,
+      // поэтому после чтения буфера игра НЕ остановлена (детерминированно:
+      // без real-time sleep — через публичный API таймера).
+      expect(pending!.timer, isNotNull);
+      expect(pending.isPaused, isFalse);
+
+      // tgame_start только переносит игру и не перезапускает таймер.
+      backend.startSharedGame();
+      final started = backend.game;
+      expect(started, isNotNull);
+      expect(started!.timer, isNotNull);
+      expect(started.isPaused, isFalse);
+      expect(identical(started, pending), isTrue);
+    });
+
     test('saveHighscore and saveCompleted update data and archive', () {
       final storage = MemorySudokuStorage();
       final backend = SudokuBackend(

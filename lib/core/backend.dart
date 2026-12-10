@@ -312,7 +312,9 @@ class SudokuBackend {
         solutionResolver: resolveSolution,
         shuffle: _playOrderShuffle,
       );
-      candidate.stopClock();
+      // Апстрим: new_from_ascii -> new_from_fn уже вызывает start_clock()
+      // (game.rs:229-240). tgame_start только переносит игру, не перезапуская
+      // таймер (backend.rs:616-622), поэтому часы идут с момента чтения буфера.
       _tgame?.dispose();
       _tgame = candidate;
       _tgameChanged.add(null);
@@ -327,7 +329,8 @@ class SudokuBackend {
     if (pending == null) return;
     _tgame = null;
     _tgameChanged.add(null);
-    pending.startClock();
+    // Апстрим tgame_start (backend.rs:616-622) только переносит игру:
+    // таймер уже запущен конструктором SudokuGame, повторный старт не нужен.
     _replaceGame(pending);
   }
 

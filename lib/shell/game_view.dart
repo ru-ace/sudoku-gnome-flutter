@@ -332,23 +332,46 @@ class SudokuGameViewState extends State<SudokuGameView> {
                 widget.menuButton,
               ],
             ),
-            body: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: () {
-                if (hasGame && !widget.backend.gamePaused) {
-                  widget.gridController.unselect();
-                }
-              },
-              onSecondaryTap: () {
-                if (hasGame && !widget.backend.gamePaused) {
-                  widget.gridController.unselect();
-                }
-              },
-              child: SudokuGridWidget(
-                backend: widget.backend,
-                controller: widget.gridController,
-                onCompletedAnimationFinished: showCompletedDialog,
-              ),
+            body: Stack(
+              children: [
+                GestureDetector(
+                  behavior: HitTestBehavior.translucent,
+                  onTap: () {
+                    if (hasGame && !widget.backend.gamePaused) {
+                      widget.gridController.unselect();
+                    }
+                  },
+                  onSecondaryTap: () {
+                    if (hasGame && !widget.backend.gamePaused) {
+                      widget.gridController.unselect();
+                    }
+                  },
+                  child: SudokuGridWidget(
+                    backend: widget.backend,
+                    controller: widget.gridController,
+                    onCompletedAnimationFinished: showCompletedDialog,
+                  ),
+                ),
+                // `game-view.blp:5-7` + `game_view.rs:574-588`: label «Paused»
+                // как overlay на grid. IgnorePointer не перехватывает ввод,
+                // headerbar остаётся доступным (overlay только в body).
+                if (paused)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: Center(
+                        child: Text(
+                          'Paused',
+                          key: const ValueKey('paused-label'),
+                          style: TextStyle(
+                            fontSize: 48,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
             bottomNavigationBar: portrait
                 ? BottomAppBar(
@@ -391,11 +414,26 @@ class SudokuGameViewState extends State<SudokuGameView> {
 
   Widget _earmarkModeButton() {
     final active = widget.backend.earmarkMode;
+    final theme = Theme.of(context);
+    // Апстрим: `ToggleButton` с одной иконкой карандаша (`game-view.blp:37-42`),
+    // активное состояние видно по заливке фона (checked), а не по смене глифа.
     return IconButton(
       key: const ValueKey('earmark-mode-button'),
       tooltip: 'Earmark Mode',
       isSelected: active,
-      icon: Icon(active ? Icons.edit : Icons.edit_outlined),
+      icon: const Icon(Icons.edit_outlined),
+      style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith((states) {
+          return states.contains(WidgetState.selected)
+              ? theme.colorScheme.primary
+              : null;
+        }),
+        foregroundColor: WidgetStateProperty.resolveWith((states) {
+          return states.contains(WidgetState.selected)
+              ? theme.colorScheme.onPrimary
+              : null;
+        }),
+      ),
       onPressed: () {
         widget.backend.setEarmarkMode(!active);
       },

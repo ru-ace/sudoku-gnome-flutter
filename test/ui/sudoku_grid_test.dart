@@ -178,12 +178,60 @@ void main() {
       expect(find.byKey(const ValueKey('earmark-picker-lock')), findsNothing);
     });
 
-    testWidgets('paused state hides board under Paused overlay', (tester) async {
+    testWidgets('selected flag is sticky across unselect (upstream quirk)', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+      backend.updateSettings(
+        backend.settings.copyWith(numberPickerSecondClick: true),
+      );
+      await tester.pump();
+
+      final cell = find.byKey(const ValueKey('sudoku-cell-0-0'));
+      // Первый клик по ещё не посещённой клетке только выделяет её.
+      await tester.tap(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker-digit-1')), findsNothing);
+
+      // Escape снимает accented, но апстрим-флаг `selected` остаётся.
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+
+      // Повторный клик сразу открывает пикер, как в cell.rs:184-196.
+      await tester.tap(cell);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker-digit-1')), findsOneWidget);
+    });
+
+    testWidgets('Tab does not wrap selection; focus return keeps cell', (
+      tester,
+    ) async {
+      final controller = SudokuGridController();
+      final backend = await _pumpGrid(tester, controller: controller);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      // Возврат фокуса в grid (Tab из headerbar) не меняет выбранную клетку.
+      controller.grabFocus();
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+      await tester.pump();
+      expect(backend.gameValue(const Coord(4, 4)), 6);
+    });
+
+    testWidgets('paused state blocks grid input without local Paused label', (
+      tester,
+    ) async {
       final backend = await _pumpGrid(tester);
       backend.gameTogglePause();
       await tester.pump();
 
-      expect(find.text('Paused'), findsOneWidget);
+      // Label «Paused» рисуется shell-ом (game-view.blp:5-7), не сеткой.
+      expect(find.text('Paused'), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit7);
+      await tester.pump();
+      expect(backend.gameValue(const Coord(4, 4)), isNull);
     });
   });
 }

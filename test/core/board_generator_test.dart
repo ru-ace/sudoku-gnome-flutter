@@ -16,7 +16,7 @@ const List<({String path, DifficultyCategory difficulty})> _corpora = [
   (path: 'origin/test/qqwing-expert', difficulty: DifficultyCategory.veryHard),
 ];
 
-const int _corpusLines = 100;
+const int _corpusLines = 10000;
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
@@ -52,22 +52,6 @@ void main() {
       }, timeout: const Timeout(Duration(minutes: 5)));
     }
 
-    test(
-      'полный корпус (10000 строк) — отключён',
-      () {
-        for (final corpus in _corpora) {
-          final lines = File(corpus.path).readAsLinesSync();
-          final generator = SudokuBoardGenerator(seed: 7);
-          for (final line in lines) {
-            generator.setPuzzleQqwingString(line);
-            generator.solveUnique();
-            expect(generator.difficulty(), corpus.difficulty);
-          }
-        }
-      },
-      skip: 'полный прогон 4x10000 слишком долгий',
-      timeout: const Timeout(Duration(minutes: 30)),
-    );
   });
 
   group('генератор', () {
