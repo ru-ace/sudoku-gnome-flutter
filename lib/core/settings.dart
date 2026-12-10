@@ -1,15 +1,28 @@
-// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс две
-// кроссплатформенные: язык интерфейса и тема приложения.
+// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс три
+// кроссплатформенные: язык интерфейса, тема и акцентный цвет поля.
 // Хранение — собственный JSON на всех платформах, без GSettings.
 // Ключи JSON совпадают с именами ключей gschema для совместимости значений.
-// Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel,
-//   language ('auto' или тег локали) + theme, toJsonMap/toJson, fromJson, copyWith.
+// Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel + language
+//   + theme + accent; toJsonMap/toJson, fromJson, copyWith.
 import 'dart:convert';
 
 import 'enums.dart';
 
 /// Тема приложения. `system` — следовать системной настройке.
 enum AppTheme { system, light, dark }
+
+/// Акцентный цвет поля (`origin/src/window.rs:285-303`).
+enum SudokuAccent {
+  blue,
+  teal,
+  green,
+  yellow,
+  orange,
+  red,
+  pink,
+  purple,
+  slate,
+}
 
 class SudokuSettings {
   bool showTimer;
@@ -25,6 +38,7 @@ class SudokuSettings {
   ZoomLevel zoomLevel;
   String language;
   AppTheme theme;
+  SudokuAccent accent;
 
   SudokuSettings({
     this.showTimer = false,
@@ -40,6 +54,7 @@ class SudokuSettings {
     this.zoomLevel = ZoomLevel.medium,
     this.language = 'auto',
     this.theme = AppTheme.system,
+    this.accent = SudokuAccent.blue,
   });
 
   Map<String, dynamic> toJsonMap() => {
@@ -56,6 +71,7 @@ class SudokuSettings {
     'zoom-level': _zoomToSchema(zoomLevel),
     'language': language,
     'theme': _themeToSchema(theme),
+    'accent': accent.name,
   };
 
   String toJson() => const JsonEncoder.withIndent('  ').convert(toJsonMap());
@@ -103,6 +119,12 @@ class SudokuSettings {
       theme: decoded['theme'] is String
           ? _themeFromSchema(decoded['theme'] as String, defaults.theme)
           : defaults.theme,
+      accent: decoded['accent'] is String
+          ? SudokuAccent.values.firstWhere(
+              (value) => value.name == decoded['accent'],
+              orElse: () => defaults.accent,
+            )
+          : defaults.accent,
     );
   }
 
@@ -120,6 +142,7 @@ class SudokuSettings {
     ZoomLevel? zoomLevel,
     String? language,
     AppTheme? theme,
+    SudokuAccent? accent,
   }) => SudokuSettings(
     showTimer: showTimer ?? this.showTimer,
     autocleanEarmarks: autocleanEarmarks ?? this.autocleanEarmarks,
@@ -135,6 +158,7 @@ class SudokuSettings {
     zoomLevel: zoomLevel ?? this.zoomLevel,
     language: language ?? this.language,
     theme: theme ?? this.theme,
+    accent: accent ?? this.accent,
   );
 
   static String _zoomToSchema(ZoomLevel level) => switch (level) {

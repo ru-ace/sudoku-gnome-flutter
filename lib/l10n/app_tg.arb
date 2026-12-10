@@ -380,28 +380,68 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Забон",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Мавзӯъ",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Автоматӣ",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Система",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Нур",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Торик",
   "@themeDark": {
     "description": "Settings: Dark"
+  },
+  "accent": "Accent color",
+  "@accent": {
+    "description": "Settings: Accent color"
+  },
+  "accentBlue": "Blue",
+  "@accentBlue": {
+    "description": "Settings: Blue"
+  },
+  "accentTeal": "Teal",
+  "@accentTeal": {
+    "description": "Settings: Teal"
+  },
+  "accentGreen": "Green",
+  "@accentGreen": {
+    "description": "Settings: Green"
+  },
+  "accentYellow": "Yellow",
+  "@accentYellow": {
+    "description": "Settings: Yellow"
+  },
+  "accentOrange": "Orange",
+  "@accentOrange": {
+    "description": "Settings: Orange"
+  },
+  "accentRed": "Red",
+  "@accentRed": {
+    "description": "Settings: Red"
+  },
+  "accentPink": "Pink",
+  "@accentPink": {
+    "description": "Settings: Pink"
+  },
+  "accentPurple": "Purple",
+  "@accentPurple": {
+    "description": "Settings: Purple"
+  },
+  "accentSlate": "Slate",
+  "@accentSlate": {
+    "description": "Settings: Slate"
   }
 }

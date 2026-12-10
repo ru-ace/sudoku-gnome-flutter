@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../core/enums.dart';
+import '../core/settings.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../l10n/l10n.dart';
 
@@ -28,6 +29,21 @@ List<String> supportedLanguageTags() {
 
 String languageLabel(BuildContext context, String tag) =>
     tag == 'auto' ? strings(context).languageAuto : tag;
+
+String accentLabel(BuildContext context, SudokuAccent accent) {
+  final l10n = strings(context);
+  return switch (accent) {
+    SudokuAccent.blue => l10n.accentBlue,
+    SudokuAccent.teal => l10n.accentTeal,
+    SudokuAccent.green => l10n.accentGreen,
+    SudokuAccent.yellow => l10n.accentYellow,
+    SudokuAccent.orange => l10n.accentOrange,
+    SudokuAccent.red => l10n.accentRed,
+    SudokuAccent.pink => l10n.accentPink,
+    SudokuAccent.purple => l10n.accentPurple,
+    SudokuAccent.slate => l10n.accentSlate,
+  };
+}
 
 /// Короткие подписи сложности для стартового экрана и диалога печати.
 String shortDifficultyLabel(

@@ -8,6 +8,7 @@ import 'l10n/generated/app_localizations.dart';
 import 'shell/json_file_storage.dart';
 import 'shell/sudoku_window.dart';
 import 'ui/localized_labels.dart';
+import 'ui/sudoku_theme.dart';
 
 void main() {
   final backend = SudokuBackend(storage: JsonFileSudokuStorage());
@@ -80,6 +81,9 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
           seedColor: seed,
           brightness: Brightness.light,
         ),
+        extensions: <ThemeExtension<dynamic>>{
+          SudokuAccentTheme(settings.accent),
+        },
       ),
       darkTheme: ThemeData(
         useMaterial3: true,
@@ -87,6 +91,9 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
           seedColor: seed,
           brightness: Brightness.dark,
         ),
+        extensions: <ThemeExtension<dynamic>>{
+          SudokuAccentTheme(settings.accent),
+        },
       ),
       themeMode: themeMode,
       home: SudokuWindow(

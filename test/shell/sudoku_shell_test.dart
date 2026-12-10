@@ -120,7 +120,7 @@ void main() {
     });
 
     testWidgets(
-      'Preferences dialog shows all 13 settings including zoom-level',
+      'Preferences dialog shows all 14 settings including zoom-level',
       (tester) async {
         final storage = MemorySudokuStorage();
         final backend = SudokuBackend(
@@ -145,6 +145,8 @@ void main() {
         expect(find.byKey(const ValueKey('pref-theme')), findsOneWidget);
         expect(find.text('Automatic'), findsOneWidget);
         expect(find.text('System'), findsOneWidget);
+        expect(find.byKey(const ValueKey('pref-accent')), findsOneWidget);
+        expect(find.text('Accent color'), findsOneWidget);
         expect(find.text('Timer and Highscores'), findsOneWidget);
         expect(find.text('Automatically Clean Earmarks'), findsOneWidget);
         expect(find.text('Number Picker on Second Click'), findsOneWidget);

@@ -1,0 +1,40 @@
+---
+summary: "Палитра поля — порт origin/data/style.css: 9 OKLch-акцентов × 2 темы, формулы highlight/earmark (lib/ui/sudoku_theme.dart, color_utils.dart). Акцент — ThemeExtension SudokuAccentTheme в main.dart (fallback blue); из-за анимации темы widget-тесты зовут pumpAndSettle."
+sources:
+  - ../../origin/data/style.css
+  - ../../origin/src/window.rs
+  - ../../lib/ui/sudoku_theme.dart
+  - ../../lib/ui/color_utils.dart
+---
+
+# Палитра игрового поля (акценты)
+
+Источник истины — `origin/data/style.css` (light `:root` и dark `@media`, `style.css:8-18/66-82`). Порт — `SudokuBoardTheme.of` в `lib/ui/sudoku_theme.dart`; конверсия OKLab/OKLch↔sRGB (CSS Color 4) — `lib/ui/color_utils.dart`. Список из 9 акцентов совпадает с `origin/src/window.rs:285-303` (enum `SudokuAccent` в `lib/core/settings.dart`). Точные hex'ы зафиксированы в `test/ui/sudoku_theme_test.dart`.
+
+## 9 акцентов — `oklch(L C H)`
+| accent | light (style.css:10-18) | dark (style.css:68-76) |
+|---|---|---|
+| blue | 0.92 0.25 270 | 0.35 0.10 230 |
+| teal | 0.92 0.10 205 | 0.35 0.10 205 |
+| green | 0.92 0.25 145 | 0.35 0.10 145 |
+| yellow | 0.92 0.25 100 | 0.35 0.10 100 |
+| orange | 0.92 0.25 60 | 0.35 0.10 60 |
+| red | 0.92 0.25 20 | 0.35 0.10 30 |
+| pink | 0.92 0.20 5 | 0.35 0.10 345 |
+| purple | 0.92 0.25 300 | 0.35 0.10 310 |
+| slate | 0.88 0.03 250 | 0.35 0.03 250 |
+
+## Производные цвета (формулы из style.css)
+- `cell-highlight-color`: light `oklch(l−0.02, c·0.25, h)`, dark `oklch(l, c·0.25, h)`.
+- `cell-highlight-color-extra`: light `oklch(l−0.07, c, h)`, dark `oklch(0.32, c·0.7, h)`.
+- highlighted earmark: `oklab(from accent L a b)` — те же a/b акцента, `L=0.5` (light) / `0.85` (dark); через `oklabWithLightness`.
+- dark нейтрали: cell `oklch(0.39,0,0)`, fixed `oklch(0.32,0,0)`, block/grid separator `oklch(0.56,0,0)`, cell separator `oklch(0.47,0,0)`.
+- light нейтрали — литералы: cell #FFF, fixed #CCC, block/grid #333, cell sep #999; текст #242424 / #4F4F4F, error #C01C28; dark текст #F3F3F3 / #D0D0D0, error #FF7B72. `cornerRadius = 10`.
+
+## Wiring и ограничения
+- `SudokuAccentTheme` (`ThemeExtension`) ставится на ОБА `ThemeData` (light и dark) в `lib/main.dart`; `SudokuBoardTheme.of` читает `theme.extension<SudokuAccentTheme>()?.accent ?? SudokuAccent.blue`. Нет расширения → fallback blue.
+- `lerp` у extension'а — snap (`t<0.5 → this`, иначе `other`), без плавной интерполяции.
+- `MaterialApp` анимирует смену темы: widget-тесты обязаны `pumpAndSettle` после переключения акцента, иначе новое состояние/снимок не успеет примениться.
+- Конверсия — чистый Dart без GTK: `color_utils.dart` (`oklch()` принимает угол в градусах), что позволяет повторить палитру CSS без зависимости от движка.
+
+Связи: [settings.md](settings.md), [localization.md](localization.md).

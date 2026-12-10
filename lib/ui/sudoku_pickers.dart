@@ -358,10 +358,11 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
         style: FilledButton.styleFrom(
           padding: EdgeInsets.zero,
           minimumSize: const Size(44, 36),
-          backgroundColor:
-              active ? theme.colorScheme.primaryContainer : null,
-          foregroundColor:
-              active ? theme.colorScheme.onPrimaryContainer : null,
+          // `primaryContainer` в светлой теме почти совпадает сфоном
+          // `FilledButton.tonal` (`secondaryContainer`), поэтому выбранная
+          // цифра была неразличима. `primary` даёт контраст в обеих темах.
+          backgroundColor: active ? theme.colorScheme.primary : null,
+          foregroundColor: active ? theme.colorScheme.onPrimary : null,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         onPressed: enabled

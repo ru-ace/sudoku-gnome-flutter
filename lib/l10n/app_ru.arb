@@ -388,20 +388,60 @@
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Автоматически",
+  "languageAuto": "Автоматический",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "Системная",
+  "themeSystem": "Система",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Светлая",
+  "themeLight": "Свет",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Тёмная",
+  "themeDark": "Темный",
   "@themeDark": {
     "description": "Settings: Dark"
+  },
+  "accent": "Акцентный цвет",
+  "@accent": {
+    "description": "Settings: Accent color"
+  },
+  "accentBlue": "Синий",
+  "@accentBlue": {
+    "description": "Settings: Blue"
+  },
+  "accentTeal": "Бирюзовый",
+  "@accentTeal": {
+    "description": "Settings: Teal"
+  },
+  "accentGreen": "Зелёный",
+  "@accentGreen": {
+    "description": "Settings: Green"
+  },
+  "accentYellow": "Жёлтый",
+  "@accentYellow": {
+    "description": "Settings: Yellow"
+  },
+  "accentOrange": "Оранжевый",
+  "@accentOrange": {
+    "description": "Settings: Orange"
+  },
+  "accentRed": "Красный",
+  "@accentRed": {
+    "description": "Settings: Red"
+  },
+  "accentPink": "Розовый",
+  "@accentPink": {
+    "description": "Settings: Pink"
+  },
+  "accentPurple": "Фиолетовый",
+  "@accentPurple": {
+    "description": "Settings: Purple"
+  },
+  "accentSlate": "Серый",
+  "@accentSlate": {
+    "description": "Settings: Slate"
   }
 }

@@ -11,11 +11,11 @@ sources:
 2. `origin/` — read-only submodule апстрима; логика и UI-структура берутся оттуда.
 3. Поведение ядра и поля — 1:1. Апстрим-баги переносятся как есть, исправляются только по отдельной команде (см. [upstream-quirks.md](upstream-quirks.md)).
 4. Генератор — дословный порт QQwing-алгоритма и `fastrand`; детерминизм на уровне `new_puzzle(seed, difficulty)`, пул потоков не воспроизводится. Эталон — `origin/test/qqwing-*`.
-5. Все 11 апстрим-настроек, включая `zoom-level`, находятся на экране настроек; хранятся в собственном JSON на всех платформах, без GSettings (кросплатформенность важнее системной интеграции). Плюс две кроссплатформенные — `language`/`theme` (см. [concepts/settings.md](../concepts/settings.md)).
+5. Все 11 апстрим-настроек, включая `zoom-level`, находятся на экране настроек; хранятся в собственном JSON на всех платформах, без GSettings (кросплатформенность важнее системной интеграции). Плюс три кроссплатформенные — `language`/`theme`/`accent` (14 полей всего; см. [concepts/settings.md](../concepts/settings.md)). Палитра акцента — дословный порт `origin/data/style.css` в OKLch ([concepts/palette.md](../concepts/palette.md)).
 6. Структура заголовка, меню и настроек — 1:1 с `.blp`; pixel-perfect отменён, шрифты и отступы подгоняются после рабочего прототипа.
 7. Слои: `core` (чистый Dart) → `ui` (поле и ввод) → `shell` (платформенные заголовок, меню, настройки).
 8. Проверка: golden-тесты на `qqwing-*` и тесты переходов состояния.
 9. Портирование начинается только по отдельной команде пользователя.
 10. Точка остановки: после шага 6 (Linux shell). Пользователь тестирует рабочий порт и вносит коррективы; шаг 7 (Android) начинается только после его подтверждения.
 
-Локализация UI и ограничения на перевод (JSON-ключи, бренды, биндинги не переводятся): [concepts/localization.md](../concepts/localization.md). Модель и wiring настроек: [concepts/settings.md](../concepts/settings.md).
+Локализация UI и ограничения на перевод (JSON-ключи, бренды, биндинги не переводятся): [concepts/localization.md](../concepts/localization.md). Модель и wiring настроек: [concepts/settings.md](../concepts/settings.md). Палитра и акцент: [concepts/palette.md](../concepts/palette.md).

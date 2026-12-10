@@ -178,6 +178,36 @@ void main() {
       expect(find.byKey(const ValueKey('earmark-picker-lock')), findsNothing);
     });
 
+    testWidgets('selected earmark digit is visually distinct in light theme', (
+      tester,
+    ) async {
+      await _pumpGrid(tester);
+      await tester.tap(
+        find.byKey(const ValueKey('sudoku-cell-0-0')),
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('earmark-picker-lock')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('earmark-picker-digit-1')));
+      await tester.pump();
+
+      final active = tester.widget<FilledButton>(
+        find.byKey(const ValueKey('earmark-picker-digit-1')),
+      );
+      final inactive = tester.widget<FilledButton>(
+        find.byKey(const ValueKey('earmark-picker-digit-2')),
+      );
+      final scheme = Theme.of(
+        tester.element(find.byType(SudokuGridWidget)),
+      ).colorScheme;
+
+      final activeBackground = active.style?.backgroundColor?.resolve({});
+      final inactiveBackground = inactive.style?.backgroundColor?.resolve({});
+      expect(activeBackground, scheme.primary);
+      expect(activeBackground, isNot(inactiveBackground));
+    });
+
     testWidgets('long press opens picker inverse to earmark mode', (tester) async {
       final controller = SudokuGridController();
       final backend = await _pumpGrid(tester, controller: controller);

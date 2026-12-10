@@ -150,6 +150,41 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                   ],
                 ),
               ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(strings(context).accent),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: DropdownButton<SudokuAccent>(
+                        key: const ValueKey('pref-accent'),
+                        isExpanded: true,
+                        value: settings.accent,
+                        items: [
+                          for (final value in SudokuAccent.values)
+                            DropdownMenuItem(
+                              value: value,
+                              child: Text(accentLabel(context, value)),
+                            ),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) {
+                            widget.backend.updateSettings(
+                              settings.copyWith(accent: value),
+                            );
+                          }
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
               SwitchListTile(
                 title: Text(strings(context).timerAndHighscores),
                 value: settings.showTimer,
