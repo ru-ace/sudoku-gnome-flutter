@@ -411,7 +411,11 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
         onPressed: enabled
             ? () {
                 widget.backend.gameToggleEarmark(widget.pos, index);
-                if (!_locked) widget.onFinished();
+                // Настройка влияет только на автозакрытие при выборе цифры.
+                if (!_locked &&
+                    !widget.backend.settings.keepEarmarkPickerOpen) {
+                  widget.onFinished();
+                }
               }
             : null,
         child: Text(

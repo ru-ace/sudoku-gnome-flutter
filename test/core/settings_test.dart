@@ -18,13 +18,14 @@ void main() {
     expect(settings.highlightRowColumn, isFalse);
     expect(settings.highlightBlock, isFalse);
     expect(settings.highlightNumbers, isFalse);
+    expect(settings.keepEarmarkPickerOpen, isFalse);
     expect(settings.zoomLevel, ZoomLevel.medium);
     expect(settings.language, 'auto');
     expect(settings.theme, AppTheme.system);
     expect(settings.accent, SudokuAccent.auto);
   });
 
-  test('JSON round-trip preserves all 14 settings', () {
+  test('JSON round-trip preserves all 15 settings', () {
     final settings = SudokuSettings(
       showTimer: true,
       autocleanEarmarks: true,
@@ -36,6 +37,7 @@ void main() {
       highlightRowColumn: true,
       highlightBlock: true,
       highlightNumbers: true,
+      keepEarmarkPickerOpen: true,
       zoomLevel: ZoomLevel.large,
       language: 'ru',
       theme: AppTheme.dark,
@@ -43,7 +45,8 @@ void main() {
     );
     final json = settings.toJson();
     final decoded = jsonDecode(json) as Map<String, dynamic>;
-    expect(decoded.length, 14);
+    expect(decoded.length, 15);
+    expect(decoded['keep-earmark-picker-open'], isTrue);
     expect(decoded['zoom-level'], 'large');
     expect(decoded['language'], 'ru');
     expect(decoded['theme'], 'dark');
@@ -59,6 +62,7 @@ void main() {
     expect(restored.zoomLevel, ZoomLevel.medium);
     expect(restored.duplicateWarnings, isFalse);
     expect(restored.solutionWarnings, isTrue);
+    expect(restored.keepEarmarkPickerOpen, isFalse);
     expect(SudokuSettings.fromJson('{}').toJson(), SudokuSettings().toJson());
   });
 

@@ -21,8 +21,8 @@ sources:
 ## Ограничение
 `DifficultyCategory.displayName`/`schemaName` остаются каноническим английским — это JSON-ключи, их не переводить. Не переводятся также бренды, клавиатурные биндинги, `ValueKey` и response ids. Правило репозитория (`AGENTS.md`): каждый новый пользовательский текст обязан попасть во все ARB-каталоги; добавлять ключ одновременно в `app_en.arb` и остальные `app_*.arb`, затем запускать `flutter gen-l10n`.
 
-## Временное исключение (17 ключей)
-Ключи `language`, `theme`, `languageAuto`, `themeSystem`, `themeLight`, `themeDark`, `accent`, `accentAuto`, `accentBlue`, `accentTeal`, `accentGreen`, `accentYellow`, `accentOrange`, `accentRed`, `accentPink`, `accentPurple`, `accentSlate` добавлены во все 92 ARB (для gen-l10n), но реально переведены только в `app_en.arb` и `app_ru.arb`; в остальных 90 — английский фолбэк. Каталог `ku` ранее не хватало 10 акцентных ключей — дополнено. Это временное исключение по прямой команде пользователя (машинный перевод остановлен), хотя правило `AGENTS.md` требует переводить новые тексты на все локали. Не «исправлять» фолбэк без отдельной команды. См. [settings.md](settings.md), [palette.md](palette.md).
+## Временное исключение (18 ключей)
+Ключи `language`, `theme`, `languageAuto`, `themeSystem`, `themeLight`, `themeDark`, `accent`, `accentAuto`, `accentBlue`, `accentTeal`, `accentGreen`, `accentYellow`, `accentOrange`, `accentRed`, `accentPink`, `accentPurple`, `accentSlate`, `keepEarmarkPickerOpen` добавлены во все 92 ARB (для gen-l10n), но реально переведены только в `app_en.arb` и `app_ru.arb`; в остальных 90 — английский фолбэк. Каталог `ku` ранее не хватало 10 акцентных ключей — дополнено. Это временное исключение по прямой команде пользователя (машинный перевод остановлен), хотя правило `AGENTS.md` требует переводить новые тексты на все локали. Не «исправлять» фолбэк без отдельной команды. См. [settings.md](settings.md), [palette.md](palette.md).
 
 ## Проверка
-`test/l10n_test.dart` (русский + English-фолбэк); `flutter analyze` чисто, `flutter test` 77/77, `flutter build linux` успешна, linux-run с hot restart без runtime-ошибок.
+`test/l10n_test.dart` (русский + English-фолбэк); `flutter analyze` чисто, `flutter test` 78/78, `flutter build linux` успешна, linux-run с hot restart без runtime-ошибок.

@@ -1,8 +1,9 @@
-// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс три
-// кроссплатформенные: язык интерфейса, тема и акцентный цвет поля.
+// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс четыре
+// кроссплатформенные: язык интерфейса, тема, акцентный цвет поля и поведение
+// пикера заметок при выборе цифры.
 // Хранение — собственный JSON на всех платформах, без GSettings.
-// Ключи JSON совпадают с именами ключей gschema для совместимости значений.
-// Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel + language
+// Ключи апстрим-настроек совпадают с именами ключей gschema для совместимости.
+// Публичный API: SudokuSettings — 11 bool-переключателей + zoomLevel + language
 //   + theme + accent; toJsonMap/toJson, fromJson, copyWith.
 import 'dart:convert';
 
@@ -41,6 +42,10 @@ class SudokuSettings {
   bool highlightRowColumn;
   bool highlightBlock;
   bool highlightNumbers;
+
+  /// `false` (как в origin) — пикер заметок закрывается при выборе цифры;
+  /// `true` — остаётся открытым.
+  bool keepEarmarkPickerOpen;
   ZoomLevel zoomLevel;
   String language;
   AppTheme theme;
@@ -57,6 +62,7 @@ class SudokuSettings {
     this.highlightRowColumn = false,
     this.highlightBlock = false,
     this.highlightNumbers = false,
+    this.keepEarmarkPickerOpen = false,
     this.zoomLevel = ZoomLevel.medium,
     this.language = 'auto',
     this.theme = AppTheme.system,
@@ -74,6 +80,7 @@ class SudokuSettings {
     'highlight-row-column': highlightRowColumn,
     'highlight-block': highlightBlock,
     'highlight-numbers': highlightNumbers,
+    'keep-earmark-picker-open': keepEarmarkPickerOpen,
     'zoom-level': _zoomToSchema(zoomLevel),
     'language': language,
     'theme': _themeToSchema(theme),
@@ -114,6 +121,10 @@ class SudokuSettings {
       ),
       highlightBlock: boolOr('highlight-block', defaults.highlightBlock),
       highlightNumbers: boolOr('highlight-numbers', defaults.highlightNumbers),
+      keepEarmarkPickerOpen: boolOr(
+        'keep-earmark-picker-open',
+        defaults.keepEarmarkPickerOpen,
+      ),
       zoomLevel: decoded['zoom-level'] is String
           ? _zoomFromSchema(decoded['zoom-level'] as String, defaults.zoomLevel)
           : defaults.zoomLevel,
@@ -145,6 +156,7 @@ class SudokuSettings {
     bool? highlightRowColumn,
     bool? highlightBlock,
     bool? highlightNumbers,
+    bool? keepEarmarkPickerOpen,
     ZoomLevel? zoomLevel,
     String? language,
     AppTheme? theme,
@@ -161,6 +173,7 @@ class SudokuSettings {
     highlightRowColumn: highlightRowColumn ?? this.highlightRowColumn,
     highlightBlock: highlightBlock ?? this.highlightBlock,
     highlightNumbers: highlightNumbers ?? this.highlightNumbers,
+    keepEarmarkPickerOpen: keepEarmarkPickerOpen ?? this.keepEarmarkPickerOpen,
     zoomLevel: zoomLevel ?? this.zoomLevel,
     language: language ?? this.language,
     theme: theme ?? this.theme,
