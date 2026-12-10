@@ -11,6 +11,11 @@ class SystemAccent {
 
   static final SystemAccent instance = SystemAccent._();
 
+  SudokuAccent _value = SudokuAccent.blue;
+
+  /// Последнее известное системное значение — синхронный доступ для UI.
+  SudokuAccent get value => _value;
+
   static const MethodChannel _method = MethodChannel('sudoku_port/accent');
   static const EventChannel _events = EventChannel(
     'sudoku_port/accent_changed',
@@ -18,24 +23,29 @@ class SystemAccent {
 
   Future<SudokuAccent> current() async {
     if (defaultTargetPlatform != TargetPlatform.linux) {
-      return SudokuAccent.blue;
+      return _value;
     }
     try {
       final value = await _method.invokeMethod<String>('getAccentColor');
-      return parseSystemAccent(value);
+      _value = parseSystemAccent(value);
     } on Object {
-      return SudokuAccent.blue;
+      _value = SudokuAccent.blue;
     }
+    return _value;
   }
 
   Stream<SudokuAccent> get changes {
     if (defaultTargetPlatform != TargetPlatform.linux) {
       return const Stream<SudokuAccent>.empty();
     }
-    return _events
-        .receiveBroadcastStream()
-        .map((event) => parseSystemAccent(event as String?))
-        .handleError((_) => SudokuAccent.blue);
+    return _events.receiveBroadcastStream().map((event) {
+      final value = parseSystemAccent(event as String?);
+      _value = value;
+      return value;
+    }).handleError((_) {
+      _value = SudokuAccent.blue;
+      return SudokuAccent.blue;
+    });
   }
 }
 

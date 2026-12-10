@@ -10,12 +10,14 @@ import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
 import 'package:sudoku_port/l10n/l10n.dart';
 import 'package:sudoku_port/ui/localized_labels.dart';
+import 'package:sudoku_port/ui/sudoku_theme.dart';
 
 import '../core/backend.dart';
 import '../core/board.dart';
 import '../core/board_generator.dart';
 import '../core/enums.dart';
 import '../core/settings.dart';
+import 'system_accent.dart';
 
 /// Диалог настроек (`origin/src/blueprints/preferences-dialog.blp` + `zoom-level`).
 Future<void> showSudokuPreferencesDialog(
@@ -40,6 +42,7 @@ class _SudokuPreferencesDialog extends StatefulWidget {
 
 class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
   StreamSubscription<SudokuSettings>? _sub;
+  StreamSubscription<SudokuAccent>? _systemAccentSub;
 
   @override
   void initState() {
@@ -47,11 +50,16 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
     _sub = widget.backend.settingsChanged.listen((_) {
       if (mounted) setState(() {});
     });
+    // Свотч «как в системе» должен обновляться вместе с системным акцентом.
+    _systemAccentSub = SystemAccent.instance.changes.listen((_) {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
   void dispose() {
     _sub?.cancel();
+    _systemAccentSub?.cancel();
     super.dispose();
   }
 
@@ -160,27 +168,18 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                   children: [
                     Text(strings(context).accent),
                     const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: DropdownButton<SudokuAccent>(
-                        key: const ValueKey('pref-accent'),
-                        isExpanded: true,
-                        value: settings.accent,
-                        items: [
-                          for (final value in SudokuAccent.values)
-                            DropdownMenuItem(
-                              value: value,
-                              child: Text(accentLabel(context, value)),
-                            ),
-                        ],
-                        onChanged: (value) {
-                          if (value != null) {
-                            widget.backend.updateSettings(
-                              settings.copyWith(accent: value),
-                            );
-                          }
-                        },
-                      ),
+                    GridView.count(
+                      key: const ValueKey('pref-accent'),
+                      crossAxisCount: 5,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
+                      childAspectRatio: 1.2,
+                      children: [
+                        for (final value in SudokuAccent.values)
+                          _accentCell(context, settings, value),
+                      ],
                     ),
                   ],
                 ),
@@ -320,6 +319,70 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
           child: Text(strings(context).close),
         ),
       ],
+    );
+  }
+
+  Widget _accentCell(
+    BuildContext context,
+    SudokuSettings settings,
+    SudokuAccent accent,
+  ) {
+    final label = accentLabel(context, accent);
+    final selected = settings.accent == accent;
+    final theme = Theme.of(context);
+    final swatchAccent = accent == SudokuAccent.auto
+        ? SystemAccent.instance.value
+        : accent;
+    final swatch = accentSwatchColor(swatchAccent, theme.brightness);
+    final ink = theme.colorScheme.onSurface;
+    return Tooltip(
+      message: label,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: label,
+        child: InkWell(
+          key: ValueKey('pref-accent-${accent.name}'),
+          onTap: () => widget.backend.updateSettings(
+            settings.copyWith(accent: accent),
+          ),
+          borderRadius: BorderRadius.circular(8),
+          child: Center(
+            child: Container(
+              width: 42,
+              height: 42,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: selected
+                    ? Border.all(color: ink.withValues(alpha: 0.8), width: 3)
+                    : null,
+              ),
+              child: Center(
+                child: Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: swatch,
+                  ),
+                  child: accent == SudokuAccent.auto
+                      ? Center(
+                          child: Text(
+                            'A',
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        )
+                      : null,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 

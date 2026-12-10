@@ -72,4 +72,20 @@ void main() {
     expect(green.accentColor, isNot(blue.accentColor));
     expect(green.highlightDigitColor, isNot(blue.highlightDigitColor));
   });
+
+  test('accentSwatchColor follows the board palette per brightness', () {
+    expect(
+      accentSwatchColor(SudokuAccent.blue, Brightness.light).toARGB32(),
+      0xFFA6D4FF,
+    );
+    expect(
+      accentSwatchColor(SudokuAccent.blue, Brightness.dark).toARGB32(),
+      0xFF004264,
+    );
+    // `auto` не является пресетом: вызывающая сторона должна разрешить его.
+    expect(
+      accentSwatchColor(SudokuAccent.auto, Brightness.light),
+      accentSwatchColor(SudokuAccent.blue, Brightness.light),
+    );
+  });
 }

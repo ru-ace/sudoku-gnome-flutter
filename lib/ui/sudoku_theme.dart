@@ -109,6 +109,14 @@ class SudokuBoardTheme {
   }
 }
 
+/// Цвет свотча акцента для заданной темы. `auto` должен быть разрешён
+/// вызывающей стороной — например, через `SystemAccent.instance.value`.
+Color accentSwatchColor(SudokuAccent accent, Brightness brightness) {
+  final palette = brightness == Brightness.dark ? _darkAccents : _lightAccents;
+  final base = palette[accent] ?? palette[SudokuAccent.blue]!;
+  return oklch(base.l, base.c, base.h);
+}
+
 /// `oklch(L C H)` для каждого акцента: светлая тема (`style.css:10-18`).
 const Map<SudokuAccent, ({double l, double c, double h})> _lightAccents = {
   SudokuAccent.blue: (l: 0.92, c: 0.25, h: 270),

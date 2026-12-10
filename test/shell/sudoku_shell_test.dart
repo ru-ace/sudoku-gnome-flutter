@@ -147,6 +147,20 @@ void main() {
         expect(find.text('System'), findsOneWidget);
         expect(find.byKey(const ValueKey('pref-accent')), findsOneWidget);
         expect(find.text('Accent color'), findsOneWidget);
+        // 10 ячеек: «как в системе» и 9 пресетов, 5 колонок × 2 строки.
+        expect(find.byKey(const ValueKey('pref-accent-auto')), findsOneWidget);
+        expect(find.byKey(const ValueKey('pref-accent-blue')), findsOneWidget);
+        expect(find.byKey(const ValueKey('pref-accent-slate')), findsOneWidget);
+        final autoCell = find.byKey(const ValueKey('pref-accent-auto'));
+        expect(
+          tester.widget<Semantics>(
+            find.ancestor(
+              of: autoCell,
+              matching: find.byType(Semantics),
+            ).first,
+          ).properties.selected,
+          isTrue,
+        );
         expect(find.text('Timer and Highscores'), findsOneWidget);
         expect(find.text('Automatically Clean Earmarks'), findsOneWidget);
         expect(find.text('Number Picker on Second Click'), findsOneWidget);
@@ -173,10 +187,17 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Keep Earmark Picker Open'));
         await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('pref-accent-blue')),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('pref-accent-blue')));
+        await tester.pumpAndSettle();
 
         expect(backend.settings.zoomLevel, ZoomLevel.large);
         expect(backend.settings.showTimer, isTrue);
         expect(backend.settings.keepEarmarkPickerOpen, isTrue);
+        expect(backend.settings.accent, SudokuAccent.blue);
 
         // Тема переключается сегментированной кнопкой.
         await tester.ensureVisible(find.byKey(const ValueKey('pref-theme')));

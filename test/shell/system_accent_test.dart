@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sudoku_port/core/backend.dart';
 import 'package:sudoku_port/core/settings.dart';
 import 'package:sudoku_port/main.dart';
+import 'package:sudoku_port/shell/system_accent.dart';
 import 'package:sudoku_port/ui/sudoku_theme.dart';
 
 void main() {
@@ -50,10 +51,12 @@ void main() {
             .accent;
 
     expect(accentAtStartView(), SudokuAccent.blue);
+    expect(SystemAccent.instance.value, SudokuAccent.blue);
 
     sink.success('green');
     await tester.pumpAndSettle();
     expect(accentAtStartView(), SudokuAccent.green);
+    expect(SystemAccent.instance.value, SudokuAccent.green);
 
     sink.success('maia');
     await tester.pumpAndSettle();

@@ -40,5 +40,6 @@ sources:
 - `lerp` у extension'а — snap (`t<0.5 → this`, иначе `other`), без плавной интерполяции.
 - `MaterialApp` анимирует смену темы: widget-тесты обязаны `pumpAndSettle` после переключения акцента, иначе новое состояние/снимок не успеет примениться.
 - Конверсия — чистый Dart без GTK: `color_utils.dart` (`oklch()` принимает угол в градусах), что позволяет повторить палитру CSS без зависимости от движка.
+- Публичный хелпер `accentSwatchColor(SudokuAccent, Brightness)` (`lib/ui/sudoku_theme.dart`) — цвет круглого свотча в диалоге настроек; переиспользует `_lightAccents`/`_darkAccents` и `oklch`. Для `auto` фолбэчится на blue — вызывающая сторона обязана разрешить `auto` заранее через `resolveAccent` (как делает диалог). Тест — `test/ui/sudoku_theme_test.dart`.
 
 Связи: [settings.md](settings.md), [localization.md](localization.md).
