@@ -112,6 +112,17 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
    DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
    COMPONENT Runtime)
 
+# Application icon and desktop entry, sourced from origin/data/application-icons.
+install(FILES "${PROJECT_SOURCE_DIR}/runner/res/org.gnome.Sudoku.svg"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/apps"
+  COMPONENT Runtime)
+install(FILES "${PROJECT_SOURCE_DIR}/runner/res/org.gnome.Sudoku-symbolic.svg"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/symbolic/apps"
+  COMPONENT Runtime)
+install(FILES "${PROJECT_SOURCE_DIR}/runner/org.gnome.sudoku_port.desktop"
+  DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications"
+  COMPONENT Runtime)
+
 # Fully re-copy the assets directory on each build to avoid having stale files
 # from a previous install.
 set(FLUTTER_ASSET_DIR_NAME "flutter_assets")
