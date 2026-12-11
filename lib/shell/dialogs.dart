@@ -206,13 +206,6 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                 ),
               ),
               SwitchListTile(
-                title: Text(strings(context).keepEarmarkPickerOpen),
-                value: settings.keepEarmarkPickerOpen,
-                onChanged: (v) => widget.backend.updateSettings(
-                  settings.copyWith(keepEarmarkPickerOpen: v),
-                ),
-              ),
-              SwitchListTile(
                 title: Text(strings(context).showEarmarkPossibilities),
                 value: settings.showPossibilities,
                 onChanged: (v) => widget.backend.updateSettings(

@@ -144,10 +144,6 @@
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "keepEarmarkPickerOpen": "Не закрывать пикер меток",
-  "@keepEarmarkPickerOpen": {
-    "description": "Settings: Keep Earmark Picker Open"
-  },
   "showEarmarkPossibilities": "Показывать отмеченные варианты",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"

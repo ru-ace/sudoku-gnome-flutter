@@ -179,36 +179,6 @@ void main() {
       expect(find.byKey(const ValueKey('earmark-picker-lock')), findsNothing);
     });
 
-    testWidgets('keepEarmarkPickerOpen keeps picker open on digit tap', (
-      tester,
-    ) async {
-      final backend = await _pumpGrid(tester);
-      const cell = ValueKey('sudoku-cell-0-0');
-      const digit = ValueKey('earmark-picker-digit-1');
-
-      // По умолчанию (как в origin) выбор цифры закрывает пикер заметок.
-      await tester.tap(find.byKey(cell), buttons: kSecondaryMouseButton);
-      await tester.pumpAndSettle();
-      expect(find.byKey(digit), findsOneWidget);
-      await tester.tap(find.byKey(digit));
-      await tester.pumpAndSettle();
-      expect(find.byKey(digit), findsNothing);
-      expect(backend.gameEarmark(const Coord(0, 0), 0), isTrue);
-
-      // С включённой настройкой пикер остаётся открытым.
-      backend.updateSettings(
-        backend.settings.copyWith(keepEarmarkPickerOpen: true),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(cell), buttons: kSecondaryMouseButton);
-      await tester.pumpAndSettle();
-      expect(find.byKey(digit), findsOneWidget);
-      await tester.tap(find.byKey(digit));
-      await tester.pumpAndSettle();
-      expect(find.byKey(digit), findsOneWidget);
-      expect(backend.gameEarmark(const Coord(0, 0), 0), isFalse);
-    });
-
     testWidgets('selected earmark digit is visually distinct in light theme', (
       tester,
     ) async {

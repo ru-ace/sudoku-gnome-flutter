@@ -120,7 +120,7 @@ void main() {
     });
 
     testWidgets(
-      'Preferences dialog shows all 15 settings including zoom-level',
+      'Preferences dialog shows all 14 settings including zoom-level',
       (tester) async {
         final storage = MemorySudokuStorage();
         final backend = SudokuBackend(
@@ -164,7 +164,6 @@ void main() {
         expect(find.text('Timer and Highscores'), findsOneWidget);
         expect(find.text('Automatically Clean Earmarks'), findsOneWidget);
         expect(find.text('Number Picker on Second Click'), findsOneWidget);
-        expect(find.text('Keep Earmark Picker Open'), findsOneWidget);
         expect(find.text('Show Earmark Possibilities'), findsOneWidget);
         expect(find.text('Zoom Level'), findsOneWidget);
         expect(find.text('Duplicate Warnings'), findsOneWidget);
@@ -183,10 +182,6 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('Timer and Highscores'));
         await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Keep Earmark Picker Open'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text('Keep Earmark Picker Open'));
-        await tester.pumpAndSettle();
         await tester.ensureVisible(
           find.byKey(const ValueKey('pref-accent-blue')),
         );
@@ -196,7 +191,6 @@ void main() {
 
         expect(backend.settings.zoomLevel, ZoomLevel.large);
         expect(backend.settings.showTimer, isTrue);
-        expect(backend.settings.keepEarmarkPickerOpen, isTrue);
         expect(backend.settings.accent, SudokuAccent.blue);
 
         // Тема переключается сегментированной кнопкой.
