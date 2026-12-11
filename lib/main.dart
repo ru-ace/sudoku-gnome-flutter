@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/backend.dart';
 import 'core/settings.dart';
+import 'l10n/fallback_delegates.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'shell/context_menu.dart';
 import 'shell/storage.dart';
@@ -94,7 +95,10 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
     return MaterialApp(
       title: 'Sudoku',
       locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: <LocalizationsDelegate<dynamic>>[
+        ...AppLocalizations.localizationsDelegates,
+        ...fallbackLocalizationsDelegates,
+      ],
       supportedLocales: AppLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: ThemeData(

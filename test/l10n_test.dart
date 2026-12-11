@@ -6,6 +6,7 @@ import 'package:sudoku_port/l10n/generated/app_localizations.dart';
 import 'package:sudoku_port/l10n/l10n.dart';
 import 'package:sudoku_port/main.dart';
 import 'package:sudoku_port/shell/sudoku_window.dart';
+import 'package:sudoku_port/ui/localized_labels.dart';
 
 Widget _probe() {
   return Builder(
@@ -51,6 +52,48 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Начать игру'), findsWidgets);
+  });
+
+  testWidgets('xh locale survives missing global MaterialLocalizations', (
+    tester,
+  ) async {
+    final backend = SudokuBackend(
+      storage: MemorySudokuStorage(),
+      nextSeed: () => 42,
+      enableTimers: false,
+    );
+    addTearDown(backend.dispose);
+    backend.updateSettings(backend.settings.copyWith(language: 'xh'));
+
+    await tester.pumpWidget(
+      SudokuApp(backend: backend, enableClipboardCheck: false),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Select Puzzle Difficulty'), findsOneWidget);
+  });
+
+  testWidgets('every supported language builds without localization errors', (
+    tester,
+  ) async {
+    final backend = SudokuBackend(
+      storage: MemorySudokuStorage(),
+      nextSeed: () => 42,
+      enableTimers: false,
+    );
+    addTearDown(backend.dispose);
+
+    await tester.pumpWidget(
+      SudokuApp(backend: backend, enableClipboardCheck: false),
+    );
+    await tester.pump();
+
+    for (final tag in supportedLanguageTags()) {
+      backend.updateSettings(backend.settings.copyWith(language: tag));
+      await tester.pump();
+      expect(tester.takeException(), isNull, reason: tag);
+    }
   });
 
   testWidgets('theme setting applies dark mode', (tester) async {
