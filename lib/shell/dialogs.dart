@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 // `pdf` приходит транзитивно через `printing` (pubspec не меняем).
@@ -17,6 +16,7 @@ import '../core/board.dart';
 import '../core/board_generator.dart';
 import '../core/enums.dart';
 import '../core/settings.dart';
+import 'platform_files.dart';
 import 'system_accent.dart';
 
 /// Диалог настроек (`origin/src/blueprints/preferences-dialog.blp` + `zoom-level`).
@@ -30,17 +30,42 @@ Future<void> showSudokuPreferencesDialog(
   );
 }
 
-class _SudokuPreferencesDialog extends StatefulWidget {
+class _SudokuPreferencesDialog extends StatelessWidget {
   final SudokuBackend backend;
 
   const _SudokuPreferencesDialog({required this.backend});
 
   @override
-  State<_SudokuPreferencesDialog> createState() =>
-      _SudokuPreferencesDialogState();
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(strings(context).preferences),
+      content: SizedBox(
+        width: 420,
+        child: SingleChildScrollView(
+          child: SudokuPreferencesBody(backend: backend),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(strings(context).close),
+        ),
+      ],
+    );
+  }
 }
 
-class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
+/// Общее тело настроек для диалога (DesktopShell) и экрана (MobileShell).
+class SudokuPreferencesBody extends StatefulWidget {
+  final SudokuBackend backend;
+
+  const SudokuPreferencesBody({super.key, required this.backend});
+
+  @override
+  State<SudokuPreferencesBody> createState() => SudokuPreferencesBodyState();
+}
+
+class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
   StreamSubscription<SudokuSettings>? _sub;
   StreamSubscription<SudokuAccent>? _systemAccentSub;
 
@@ -66,12 +91,7 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
   @override
   Widget build(BuildContext context) {
     final settings = widget.backend.settings;
-    return AlertDialog(
-      title: Text(strings(context).preferences),
-      content: SizedBox(
-        width: 420,
-        child: SingleChildScrollView(
-          child: Column(
+    return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -303,15 +323,6 @@ class _SudokuPreferencesDialogState extends State<_SudokuPreferencesDialog> {
                 ),
               ),
             ],
-          ),
-        ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(strings(context).close),
-        ),
-      ],
     );
   }
 
@@ -853,14 +864,10 @@ Future<String?> showOpenPuzzleDialog(BuildContext context) async {
               Navigator.of(context).pop();
               return;
             }
-            final file = File(input);
-            if (file.existsSync()) {
-              try {
-                Navigator.of(context).pop(file.readAsStringSync());
-                return;
-              } catch (_) {
-                // Отдаём исходную строку для валидации/ошибки.
-              }
+            final fileContent = readTextFileSync(input);
+            if (fileContent != null) {
+              Navigator.of(context).pop(fileContent);
+              return;
             }
             Navigator.of(context).pop(input);
           },

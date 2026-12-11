@@ -386,4 +386,100 @@ void main() {
       },
     );
   });
+
+  group('Mobile shell', () {
+    testWidgets('tab bar replaces menu and start view uses reset', (
+      tester,
+    ) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+
+      await tester.pumpWidget(
+        SudokuApp(
+          backend: backend,
+          mobileShell: true,
+          enableClipboardCheck: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      for (final key in [
+        'undo-button',
+        'redo-button',
+        'earmark-mode-button',
+        'mobile-new-game-button',
+        'mobile-settings-button',
+      ]) {
+        expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
+      }
+      expect(find.byKey(const ValueKey('main-menu-button')), findsNothing);
+
+      const expectedOrder = [
+        'mobile-new-game-button',
+        'mobile-settings-button',
+        'earmark-mode-button',
+        'undo-button',
+        'redo-button',
+      ];
+      final actualOrder = tester
+          .widgetList<IconButton>(find.byType(IconButton))
+          .map((button) => button.key)
+          .where(
+            (key) =>
+                key is ValueKey<String> && expectedOrder.contains(key.value),
+          )
+          .map((key) => (key as ValueKey<String>).value)
+          .toList();
+      expect(actualOrder, expectedOrder);
+
+      await tester.tap(find.byKey(const ValueKey('mobile-new-game-button')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('difficulty-reset')), findsOneWidget);
+      expect(find.byKey(const ValueKey('difficulty-custom')), findsNothing);
+      expect(find.byKey(const ValueKey('open-puzzle-button')), findsNothing);
+      expect(find.byKey(const ValueKey('start-game-button')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('difficulty-reset')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('undo-button')), findsOneWidget);
+    });
+
+    testWidgets('settings screen pauses the clock and resumes on pop', (
+      tester,
+    ) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+      );
+      addTearDown(backend.dispose);
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+      expect(backend.gamePaused, isFalse);
+
+      await tester.pumpWidget(
+        SudokuApp(
+          backend: backend,
+          mobileShell: true,
+          enableClipboardCheck: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('mobile-settings-button')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Preferences'), findsOneWidget);
+      expect(find.byKey(const ValueKey('pref-zoom-level')), findsOneWidget);
+      expect(backend.gamePaused, isTrue);
+
+      tester.state<NavigatorState>(find.byType(Navigator)).pop();
+      await tester.pumpAndSettle();
+      expect(backend.gamePaused, isFalse);
+    });
+  });
 }

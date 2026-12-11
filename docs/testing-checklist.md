@@ -1,0 +1,97 @@
+# Тестирование порта
+
+Разделение ответственности: агент гоняет автоматизируемые и воспроизводимые
+проверки, пользователь — визуал, UX и поведение в реальном браузере/на устройстве.
+
+## Локальный запуск без деплоя
+
+**Для разработки (hot reload, DTD):**
+```bash
+flutter run -d chrome
+```
+Требует включённой web-поддержки Flutter (`flutter devices` должен показывать
+`Chrome`). Если её нет: `flutter config --enable-web`.
+
+**Для проверки PWA (релиз, сервис-воркер, install):**
+```bash
+flutter build web --release
+dhttpd --path build/web --port 8089
+# или: python3 -m http.server 8000 -d build/web
+```
+Открыть `http://localhost:8089`. `file://.../index.html` не работает — нужен HTTP.
+`localhost` — безопасный контекст, поэтому service worker и install-промпт
+работают без HTTPS. Если раздаёте из подпапки: `flutter build web --release --base-href=/<путь>/`.
+
+После пересборки дhttpd может отдать закэшированный `main.dart.js`: обновите
+страницу с обходом кэша или откройте другой порт. Правки web агент завершает
+пересборкой, поднятым dhttpd и открытой вкладкой Chrome (правило в `AGENTS.md`).
+
+## Гейт агента (каждое изменение)
+
+```bash
+flutter analyze
+flutter test
+flutter build linux
+flutter build web --release
+```
+
+Что должно быть покрыто тестами:
+
+- `core`: golden-корпус `origin/test/qqwing-*` и детерминизм `new_puzzle(seed, difficulty)`;
+- ввод, pencil-режим, undo/redo, включая апстрим-квайрк `game_can_undo`;
+- `SharedPreferencesSudokuStorage`: round-trip всех ключей;
+- `MobileShell`: тапбар без меню, reset вместо custom, пауза на экране настроек;
+- zoom остаётся доступен на экране настроек.
+
+Проверка артефакта `build/web`: `manifest.json`, `icons/Icon-{192,512}.png`,
+`icons/Icon-maskable-{192,512}.png`, `flutter_service_worker.js`,
+`theme-color` в `index.html`.
+
+## Известные ограничения web
+
+- `dart:isolate` (`Isolate.run` → `RawReceivePort`) не работает в dart2js.
+  Генерация вынесена в `lib/shell/board_isolate.dart`: на нативных таргетах
+  isolate, в браузере прямой вызов `SudokuBoardGenerator.generateBoard`.
+- 64-битные литералы отклоняются dart2js: состояние `fastrand` — `BigInt`,
+  sentinel'ы в `board_generator` — `0x3fffffff`. Обычная сборка web работает
+  без `--wasm`.
+- Браузерное контекстное меню подавлено через `BrowserContextMenu.disableContextMenu()`
+  (`lib/shell/context_menu.dart` с conditional import; на нативных таргетах no-op).
+  Иначе правый клик и долгое нажатие открывали меню браузера вместо инверсного пикера.
+- Браузерные шорткаты (`Ctrl+N/R/P/S`, `Alt+Left`, `F11`) оставлены без изменений
+  по решению пользователя; браузер может их перехватывать.
+- `flutter_driver` на web: в текущем окружении Flutter не видит устройство
+  `chrome`, поэтому `flutter drive -d chrome` недоступен. Визуальная проверка
+  web остаётся за пользователем; для диагностики агент использует консоль
+  браузера и accessibility-дерево (без скриншотов).
+
+## Скриншоты и drive
+
+Правило проекта: снимки только через `flutter drive` (`driver.screenshot()`),
+новые drive-тесты — с статическим пазлом из `test_driver/known_puzzle.dart`
+и таргетом `test_driver/app_known_puzzle.dart` (`enableTimers: false`).
+
+Базовый прогон на Linux:
+```bash
+flutter drive --target=test_driver/app_known_puzzle.dart -d linux
+```
+
+## Ручной чеклист пользователя
+
+| Среда | Проверить |
+|---|---|
+| Linux | игра 1:1 с апстримом, pencil/undo/redo, все 14 настроек, печать, сохранение при выходе |
+| PWA, desktop Chrome | install-иконка → standalone, иконка и цвет, offline после первого визита, обновление после редеплоя, широкое окно показывает `MobileShell` |
+| PWA, Android | install, maskable-иконка, тапбар не перекрывает поле, системная Back на экране настроек, пауза/снятие паузы |
+| iOS Safari | Add to Home Screen, status bar, safe area |
+| Android-таргет | отдельный гейт после подтверждения пользователя |
+
+## Статус
+
+- Web-флоу проверен в Chrome через `dhttpd`: стартовый экран → генерация →
+  тапбар → экран настроек → `New Game → Reset` → возврат в игру, ошибок в
+  консоли нет.
+- `flutter analyze` — 0 замечаний; `flutter test` — 81/81; сборки Linux и Web — ok.
+- В Chrome через dhttpd дополнительно проверено: `contextmenu` подавляется
+  (`defaultPrevented=true`), правый клик по клетке открывает пикер, ошибок в
+  консоли нет.

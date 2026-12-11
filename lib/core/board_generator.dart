@@ -25,8 +25,10 @@ import 'board.dart'
 import 'enums.dart' show Coord, DifficultyCategory;
 import 'fastrand.dart' show FastrandRng, toU64;
 
-/// Апстрим `usize::MAX` — sentinel в `clear_pair()` для row-/col-actions.
-const int usizeMax = 0xffffffffffffffff;
+/// Sentinel в `clear_pair()` для row-/col-actions (апстрим `usize::MAX`).
+/// Точное значение несущественно: оно только сравнивается с индексами поля,
+/// поэтому взято в пределах точности JS-чисел для совместимости с dart2js.
+const int usizeMax = 0x3fffffff;
 
 /// Апстрим `SudokuGeneratorCell`: значение пазла, решение текста и
 /// impossibilities[9] (Some(round) = раунд, на котором вариант отпал).
@@ -1147,7 +1149,8 @@ class SudokuBoardGenerator {
   Coord findCellWithFewestPossibilities() {
     // usize::MAX в Rust — положительное u64; знаковый Dart int для него был бы
     // -1, поэтому используем достаточно большое положительное значение.
-    var minPossibilities = 0x3fffffffffffffff;
+    // Sentinel: любое значение больше 9 абсолютно одинаково для сравнения.
+    var minPossibilities = 0x3fffffff;
     var bestPosition = Coord(0, 0);
     for (var row = 0; row < 9; row++) {
       // Апстрим: метка 'a висит на цикле по col, не по row.

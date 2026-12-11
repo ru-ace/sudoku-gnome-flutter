@@ -40,8 +40,11 @@ sources:
 ## 6. Linux shell
 Заголовок, меню, действия, шорткаты, экран завершения и новый уровень сложности — по структуре `.blp`. Первый рабочий таргет.
 
+## 6a. Web (PWA)
+Отдельный этап после Linux, до Android: MobileShell, conditional imports вместо `dart:io`, PWA-манифест и иконки, BigInt в `fastrand` для dart2js. Подробности — [../concepts/web-target.md](../concepts/web-target.md).
+
 ## 7. Android
-Добавить платформу, адаптивный shell под мобильный экран, touch-эквиваленты пикеров/pencil/undo/redo. `core` и `ui` не меняются.
+Добавить платформу, адаптивный shell под мобильный экран (MobileShell), touch-эквиваленты пикеров/pencil/undo/redo. `core` и `ui` не меняются.
 
 ## 8. Остальные платформы
 macOS/Windows (десктопный shell) и iOS (мобильный shell) по той же схеме.

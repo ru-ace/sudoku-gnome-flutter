@@ -24,6 +24,11 @@ class JsonFileSudokuStorage implements SudokuStorage {
     }
   }
 
+  /// Базовый каталог данных без подкаталога `saved` — используется
+  /// платформенной прослойкой как начальный путь в диалоге сохранения.
+  static String defaultDataDirectoryPath() =>
+      _resolveDefaultDataDir().path;
+
   static Directory _resolveDefaultDataDir() {
     final env = Platform.environment;
     final sep = Platform.pathSeparator;

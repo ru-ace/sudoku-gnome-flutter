@@ -1,38 +1,33 @@
 import 'dart:async';
-import 'dart:isolate';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/backend.dart';
 import '../core/board.dart';
-import '../core/board_generator.dart';
 import '../core/enums.dart';
 import '../ui/sudoku_grid.dart';
+import 'board_isolate.dart';
 import 'dialogs.dart';
 import 'game_view.dart';
+import 'settings_screen.dart';
+import 'shell_mode.dart';
 import 'start_view.dart';
 import 'sudoku_menu_button.dart';
-
-/// Изолированная генерация пазла без захвата контекста `State`.
-Future<({List<List<int?>> puzzle, List<List<int>> solution})>
-_generateBoardInIsolate(DifficultyCategory difficulty, int seed) {
-  return Isolate.run(
-    () => SudokuBoardGenerator.generateBoard(difficulty, seed: seed),
-  );
-}
 
 /// Главное окно приложения (`origin/src/blueprints/window.blp` + `origin/src/window.rs`).
 class SudokuWindow extends StatefulWidget {
   final SudokuBackend backend;
   final bool enableClipboardCheck;
   final VoidCallback? onQuit;
+  final bool? mobileShell;
 
   const SudokuWindow({
     super.key,
     required this.backend,
     this.enableClipboardCheck = true,
     this.onQuit,
+    this.mobileShell,
   });
 
   @override
@@ -113,12 +108,13 @@ class _SudokuWindowState extends State<SudokuWindow> {
     setState(() => _isGenerating = true);
     try {
       final selected = widget.backend.selectedDifficulty;
-      final difficulty = (selected == DifficultyCategory.custom ||
+      final difficulty =
+          (selected == DifficultyCategory.custom ||
               selected == DifficultyCategory.unknown)
           ? DifficultyCategory.easy
           : selected;
       final seed = DateTime.now().microsecondsSinceEpoch;
-      final generated = await _generateBoardInIsolate(difficulty, seed);
+      final generated = await generateBoardInBackground(difficulty, seed);
       if (!mounted) return;
       final board = SudokuBoard.fromGenerated(
         generated.puzzle,
@@ -155,7 +151,8 @@ class _SudokuWindowState extends State<SudokuWindow> {
   }
 
   Future<void> _runWithModalPause(Future<void> Function() showModal) async {
-    final shouldPause = !_showingStartView &&
+    final shouldPause =
+        !_showingStartView &&
         widget.backend.gameExists &&
         !widget.backend.gamePaused &&
         !widget.backend.gameCompleted;
@@ -249,7 +246,8 @@ class _SudokuWindowState extends State<SudokuWindow> {
       return KeyEventResult.handled;
     }
     if (ctrl && key == LogicalKeyboardKey.keyN) {
-      final paused = !_showingStartView &&
+      final paused =
+          !_showingStartView &&
           widget.backend.gameExists &&
           widget.backend.gamePaused;
       if (!paused) _openNewGameView();
@@ -391,7 +389,8 @@ class _SudokuWindowState extends State<SudokuWindow> {
 
   @override
   Widget build(BuildContext context) {
-    final menuButton = _buildMenuButton();
+    final mobile = widget.mobileShell ?? useMobileShell;
+    final menuButton = mobile ? const SizedBox.shrink() : _buildMenuButton();
     return FocusScope(
       onKeyEvent: _handleGlobalKeyEvent,
       child: AnimatedSwitcher(
@@ -406,6 +405,7 @@ class _SudokuWindowState extends State<SudokuWindow> {
                 onStartGeneratedGame: _startGeneratedGame,
                 onStartSharedGame: widget.backend.startSharedGame,
                 enableClipboardCheck: widget.enableClipboardCheck,
+                mobileShell: mobile,
               )
             : SudokuGameView(
                 key: _gameViewKey,
@@ -415,6 +415,10 @@ class _SudokuWindowState extends State<SudokuWindow> {
                 onNewGame: _openNewGameView,
                 onPlayAgain: _startGeneratedGame,
                 onQuit: _quitApp,
+                onSettings: () => _runWithModalPause(
+                  () => showSudokuPreferencesScreen(context, widget.backend),
+                ),
+                mobileShell: mobile,
               ),
       ),
     );

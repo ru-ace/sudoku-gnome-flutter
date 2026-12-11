@@ -38,3 +38,10 @@ sources:
 - `origin/src/preferences_dialog.rs`, `preferences-dialog.blp`, `shortcuts-dialog.blp`, `print_generator_dialog.rs` → [lib/shell/dialogs.dart](../../lib/shell/dialogs.dart) (печать через `printing`, см. [stack.md](../decisions/stack.md))
 - `origin/src/window.rs`, `window.blp` → [lib/shell/sudoku_window.dart](../../lib/shell/sudoku_window.dart) (`SudokuWindow`)
 - `origin/src/main.rs` → [lib/main.dart](../../lib/main.dart) (`SudokuApp`)
+
+### Web/мобильный shell (без прямого аналога в апстриме)
+- `lib/shell/shell_mode.dart` + `shell_mode_{io,web}.dart` — выбор `DesktopShell`/`MobileShell`.
+- `lib/shell/storage.dart` + `storage_{io,web}.dart`, `platform_files*.dart` — conditional imports вместо `dart:io`.
+- `lib/shell/settings_screen.dart` — полноэкранные настройки `MobileShell`; `start_view.dart` — мобильный `reset` вместо `custom`.
+- `web/manifest.json`, `web/index.html`, `web/icons/` — PWA-обвязка.
+Контракты и ограничения — [../concepts/web-target.md](../concepts/web-target.md).

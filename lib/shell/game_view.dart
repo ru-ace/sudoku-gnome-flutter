@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +12,7 @@ import '../core/settings.dart';
 import '../ui/localized_labels.dart';
 import '../ui/sudoku_grid.dart';
 import 'dialogs.dart';
-import 'json_file_storage.dart';
+import 'platform_files.dart';
 
 /// Игровой экран (`origin/src/blueprints/game-view.blp` + `origin/src/game_view.rs`).
 class SudokuGameView extends StatefulWidget {
@@ -23,6 +22,8 @@ class SudokuGameView extends StatefulWidget {
   final VoidCallback onNewGame;
   final VoidCallback onPlayAgain;
   final VoidCallback onQuit;
+  final VoidCallback onSettings;
+  final bool mobileShell;
 
   const SudokuGameView({
     super.key,
@@ -32,6 +33,8 @@ class SudokuGameView extends StatefulWidget {
     required this.onNewGame,
     required this.onPlayAgain,
     required this.onQuit,
+    required this.onSettings,
+    this.mobileShell = false,
   });
 
   @override
@@ -222,12 +225,9 @@ class SudokuGameViewState extends State<SudokuGameView> {
 
   Future<void> saveGameAs() async {
     if (!widget.backend.gameExists) return;
-    final storage = widget.backend.storage;
-    final baseDir = storage is JsonFileSudokuStorage
-        ? storage.savedDir.path
-        : Directory.current.path;
+    final baseDir = defaultSaveDirectory;
     final initialPath =
-        '$baseDir${Platform.pathSeparator}${widget.backend.gameSaveAsSuggestedName}';
+        '$baseDir/${widget.backend.gameSaveAsSuggestedName}';
     final path = await showSavePathDialog(
       context,
       title: strings(context).saveGameAs,
@@ -237,24 +237,20 @@ class SudokuGameViewState extends State<SudokuGameView> {
     final json = widget.backend.game!.board.toJson(
       widget.backend.settings.showTimer ? widget.backend.gameTimePlayed : -1.0,
     );
-    File(path)
-      ..parent.createSync(recursive: true)
-      ..writeAsStringSync(json);
+    writeTextFileSync(path, json);
   }
 
   Future<void> exportPuzzle() async {
     if (!widget.backend.gameExists) return;
-    final baseDir = Directory.current.path;
-    final initialPath = '$baseDir${Platform.pathSeparator}Sudoku puzzle.skp';
+    final baseDir = defaultSaveDirectory;
+    final initialPath = '$baseDir/Sudoku puzzle.skp';
     final path = await showSavePathDialog(
       context,
       title: strings(context).exportPuzzle,
       initialPath: initialPath,
     );
     if (path == null || path.isEmpty) return;
-    File(path)
-      ..parent.createSync(recursive: true)
-      ..writeAsStringSync(widget.backend.gameExportPretty);
+    writeTextFileSync(path, widget.backend.gameExportPretty);
   }
 
   String _formatDuration(int seconds) {
@@ -290,7 +286,8 @@ class SudokuGameViewState extends State<SudokuGameView> {
         final widthIsSmall = width < 600;
 
         final showClock = showTimer && (!widthIsSmall || portrait);
-        final showRedo = !showTimer || !widthIsSmall || portrait;
+        final showRedo =
+            widget.mobileShell || !showTimer || !widthIsSmall || portrait;
 
         return Listener(
           onPointerDown: (event) {
@@ -304,8 +301,8 @@ class SudokuGameViewState extends State<SudokuGameView> {
           child: Scaffold(
             appBar: AppBar(
               centerTitle: true,
-              leadingWidth: portrait ? 0 : 200,
-              leading: portrait
+              leadingWidth: (portrait || widget.mobileShell) ? 0 : 200,
+              leading: (portrait || widget.mobileShell)
                   ? null
                   : Row(
                       mainAxisSize: MainAxisSize.min,
@@ -336,7 +333,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
                   _buildClockWidget(context),
                   const SizedBox(width: 4),
                 ],
-                widget.menuButton,
+                if (!widget.mobileShell) widget.menuButton,
               ],
             ),
             body: Stack(
@@ -380,24 +377,57 @@ class SudokuGameViewState extends State<SudokuGameView> {
                   ),
               ],
             ),
-            bottomNavigationBar: portrait
-                ? BottomAppBar(
-                    height: 56,
-                    padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Row(
-                      children: [
-                        _undoButton(),
-                        if (showRedo) _redoButton(),
-                        const Spacer(),
-                        _earmarkModeButton(),
-                        if (showTimer) _pauseButton(paused),
-                      ],
-                    ),
-                  )
-                : null,
+            bottomNavigationBar: widget.mobileShell
+                ? _buildMobileTabBar(context, showRedo)
+                : portrait
+                    ? BottomAppBar(
+                        height: 56,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Row(
+                          children: [
+                            _undoButton(),
+                            if (showRedo) _redoButton(),
+                            const Spacer(),
+                            _earmarkModeButton(),
+                            if (showTimer) _pauseButton(paused),
+                          ],
+                        ),
+                      )
+                    : null,
           ),
         );
       },
+    );
+  }
+
+  /// Нижний тапбар MobileShell: undo, redo, mode, new game, settings.
+  Widget _buildMobileTabBar(BuildContext context, bool showRedo) {
+    return BottomAppBar(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: Row(
+        children: [
+          Expanded(
+            child: IconButton(
+              key: const ValueKey('mobile-new-game-button'),
+              tooltip: strings(context).newGame,
+              icon: const Icon(Icons.add_circle_outline),
+              onPressed: widget.onNewGame,
+            ),
+          ),
+          Expanded(
+            child: IconButton(
+              key: const ValueKey('mobile-settings-button'),
+              tooltip: strings(context).preferences,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: widget.onSettings,
+            ),
+          ),
+          Expanded(child: _earmarkModeButton()),
+          Expanded(child: _undoButton()),
+          if (showRedo) Expanded(child: _redoButton()),
+        ],
+      ),
     );
   }
 

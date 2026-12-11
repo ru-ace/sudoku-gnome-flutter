@@ -22,7 +22,7 @@ class SystemAccent {
   );
 
   Future<SudokuAccent> current() async {
-    if (defaultTargetPlatform != TargetPlatform.linux) {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.linux) {
       return _value;
     }
     try {
@@ -35,7 +35,7 @@ class SystemAccent {
   }
 
   Stream<SudokuAccent> get changes {
-    if (defaultTargetPlatform != TargetPlatform.linux) {
+    if (kIsWeb || defaultTargetPlatform != TargetPlatform.linux) {
       return const Stream<SudokuAccent>.empty();
     }
     return _events.receiveBroadcastStream().map((event) {

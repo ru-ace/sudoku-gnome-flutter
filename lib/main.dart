@@ -5,14 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'core/backend.dart';
 import 'core/settings.dart';
 import 'l10n/generated/app_localizations.dart';
-import 'shell/json_file_storage.dart';
+import 'shell/context_menu.dart';
+import 'shell/storage.dart';
 import 'shell/sudoku_window.dart';
 import 'shell/system_accent.dart';
 import 'ui/localized_labels.dart';
 import 'ui/sudoku_theme.dart';
 
-void main() {
-  final backend = SudokuBackend(storage: JsonFileSudokuStorage());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await disableBrowserContextMenu();
+  final backend = SudokuBackend(storage: await createSudokuStorage());
   runApp(SudokuApp(backend: backend));
 }
 
@@ -20,11 +23,13 @@ void main() {
 class SudokuApp extends StatefulWidget {
   final SudokuBackend backend;
   final bool enableClipboardCheck;
+  final bool? mobileShell;
 
   const SudokuApp({
     super.key,
     required this.backend,
     this.enableClipboardCheck = true,
+    this.mobileShell,
   });
 
   @override
@@ -112,6 +117,7 @@ class _SudokuAppState extends State<SudokuApp> with WidgetsBindingObserver {
       home: SudokuWindow(
         backend: widget.backend,
         enableClipboardCheck: widget.enableClipboardCheck,
+        mobileShell: widget.mobileShell,
       ),
     );
   }

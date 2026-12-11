@@ -6,16 +6,13 @@
 // битовое совпадение с ним на разных платформах невозможно. Детерминизм в порте
 // определяется для явного seed: `FastrandRng.withSeed(seed)`.
 //
-// DECISION: нативный Dart int — 64-битный со wrapping-арифметикой (`1 << 64`
-// даёт 0), поэтому 128-битные произведения u64*u64 и сдвиги на 64 считаются
-// через BigInt; наружу возвращаются u64, представленные знаковым int
-// (маска `& mask64` после каждой операции).
+// DECISION: состояние u64 хранится как BigInt. На нативном Dart equivalent
+// давал бы те же биты через `int` + `& mask64`, но dart2js не поддерживает
+// 64-битные литералы и усекает битовые операции до 32 бит. BigInt-эмуляция
+// даёт одинаковый результат на VM, dart2wasm и dart2js, не меняя поток чисел.
 //
 // Публичный API: FastrandRng.withSeed, genU64, genU32, genModU64, genModU32,
 //   usize, usizeInclusive, u8Range, fork, shuffle, reseed, seed.
-
-/// Маска для приведения значения к u64.
-const int mask64 = 0xffffffffffffffff;
 
 /// Маска для приведения значения к u32.
 const int mask32 = 0xffffffff;
@@ -23,13 +20,10 @@ const int mask32 = 0xffffffff;
 final BigInt _u64Modulus = BigInt.one << 64;
 final BigInt _u64Mask = _u64Modulus - BigInt.one;
 final BigInt _signBit = BigInt.one << 63;
+final BigInt _const0 = BigInt.parse('2d358dccaa6c78a5', radix: 16);
+final BigInt _const1 = BigInt.parse('8bb84b93962eacc9', radix: 16);
 
-/// Приводит [value] к беззнаковому u64 (эмуляция wrapping-арифметики Rust).
-int toU64(int value) => value & mask64;
-
-/// Приводит [value] к беззнаковому u32.
-int toU32(int value) => value & mask32;
-
+/// Приводит [value] к беззнаковому u64.
 BigInt _unsigned64(int value) => BigInt.from(value) & _u64Mask;
 
 /// Возвращает младшие 64 бита [value] как sign-encoded int.
@@ -40,54 +34,61 @@ int _fromUnsigned64(BigInt value) {
       : unsigned.toInt();
 }
 
+/// Приводит [value] к беззнаковому u64 (эмуляция wrapping-арифметики Rust).
+int toU64(int value) => _fromUnsigned64(_unsigned64(value));
+
+/// Приводит [value] к беззнаковому u32.
+int toU32(int value) => value & mask32;
+
 /// Порт `fastrand::Rng` (2.5.0).
 class FastrandRng {
   /// Текущее состояние RNG — ровно одно u64 (`Rng(u64)` в upstream).
-  int _state;
+  BigInt _state;
 
-  FastrandRng.withSeed(int seed) : _state = toU64(seed);
+  FastrandRng.withSeed(int seed) : _state = _unsigned64(seed);
+
+  FastrandRng._fromU64(BigInt state) : _state = state & _u64Mask;
 
   /// Апстрим `Rng::get_seed()`.
-  int get seed => _state;
+  int get seed => _fromUnsigned64(_state);
 
   /// Апстрим `Rng::seed(seed)` (сброс состояния).
-  void reseed(int seed) => _state = toU64(seed);
+  void reseed(int seed) => _state = _unsigned64(seed);
 
   /// Апстрим `Rng::fork()` — новый RNG с seed = следующему gen_u64().
-  FastrandRng fork() => FastrandRng.withSeed(genU64());
+  FastrandRng fork() => FastrandRng._fromU64(_nextU64());
 
-  /// Порт `Rng::gen_u64()` (WyRand, константы из fastrand 2.5.0).
-  int genU64() {
-    const int const0 = 0x2d358dccaa6c78a5;
-    const int const1 = 0x8bb84b93962eacc9;
-    final s = toU64(_state + const0);
+  /// WyRand: всегда работает с беззнаковым u64 внутри.
+  BigInt _nextU64() {
+    final s = (_state + _const0) & _u64Mask;
     _state = s;
-    final product = _unsigned64(s) * _unsigned64(s ^ const1);
-    final lo = _fromUnsigned64(product);
-    final hi = _fromUnsigned64(product >> 64);
-    return toU64(lo ^ hi);
+    final product = s * (s ^ _const1);
+    return (product & _u64Mask) ^ (product >> 64);
   }
 
+  /// Порт `Rng::gen_u64()` (WyRand, константы из fastrand 2.5.0).
+  int genU64() => _fromUnsigned64(_nextU64());
+
   /// Порт `Rng::gen_u32()` — младшие 32 бита gen_u64().
-  int genU32() => genU64() & mask32;
+  int genU32() => (_nextU64() & BigInt.from(mask32)).toInt();
 
   /// Порт `Rng::gen_mod_u64(n)`: `0..n` без смещения (Lemire + redraw).
   int genModU64(int n) {
     if (n <= 0) {
       throw ArgumentError.value(n, 'n', 'range must not be empty');
     }
-    final divisor = _unsigned64(n);
+    final divisor = BigInt.from(n);
     // Апстрим: r = gen_u64(); hi = (r*n) >> 64; lo = r*n (по модулю 2^64).
-    var r = genU64();
-    var product = _unsigned64(r) * divisor;
+    var r = _nextU64();
+    var product = r * divisor;
     var hi = product >> 64;
     var lo = product & _u64Mask;
     if (lo < divisor) {
       final threshold =
           (_u64Modulus - divisor) % divisor; // n.wrapping_neg() % n
       while (lo < threshold) {
-        r = genU64();
-        product = _unsigned64(r) * divisor;
+        r = _nextU64();
+        product = r * divisor;
         hi = product >> 64;
         lo = product & _u64Mask;
       }

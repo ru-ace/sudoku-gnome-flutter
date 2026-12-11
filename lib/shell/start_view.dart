@@ -17,6 +17,7 @@ class SudokuStartView extends StatefulWidget {
   final VoidCallback onStartGeneratedGame;
   final VoidCallback onStartSharedGame;
   final bool enableClipboardCheck;
+  final bool mobileShell;
 
   const SudokuStartView({
     super.key,
@@ -27,6 +28,7 @@ class SudokuStartView extends StatefulWidget {
     required this.onStartGeneratedGame,
     required this.onStartSharedGame,
     this.enableClipboardCheck = true,
+    this.mobileShell = false,
   });
 
   @override
@@ -117,7 +119,14 @@ class _SudokuStartViewState extends State<SudokuStartView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final selected = widget.backend.selectedDifficulty;
+    final rawSelected = widget.backend.selectedDifficulty;
+    // На MobileShell плитки custom нет: сводим её к easy так же, как
+    // `_startGeneratedGame` делает при запуске генерации.
+    final selected = widget.mobileShell &&
+            (rawSelected == DifficultyCategory.custom ||
+                rawSelected == DifficultyCategory.unknown)
+        ? DifficultyCategory.easy
+        : rawSelected;
     final hasShared = widget.backend.tgame != null;
 
     return Scaffold(
@@ -143,7 +152,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
             ),
           ],
         ),
-        actions: [widget.menuButton],
+        actions: widget.mobileShell ? const <Widget>[] : <Widget>[widget.menuButton],
       ),
       body: Align(
         alignment: Alignment.topCenter,
@@ -162,15 +171,31 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                Card(
-                  margin: EdgeInsets.zero,
-                  clipBehavior: Clip.antiAlias,
-                  child: _buildDifficultyTile(
-                    title: strings(context).custom,
-                    difficulty: DifficultyCategory.custom,
-                    selected: selected,
-                  ),
-                ),
+                widget.mobileShell
+                    ? (widget.backend.gameExists
+                        ? Card(
+                            margin: EdgeInsets.zero,
+                            clipBehavior: Clip.antiAlias,
+                            child: ListTile(
+                              key: const ValueKey('difficulty-reset'),
+                              leading: const Icon(Icons.restart_alt),
+                              title: Text(strings(context).reset),
+                              onTap: () {
+                                widget.backend.gameReset();
+                                widget.onBack();
+                              },
+                            ),
+                          )
+                        : const SizedBox.shrink())
+                    : Card(
+                        margin: EdgeInsets.zero,
+                        clipBehavior: Clip.antiAlias,
+                        child: _buildDifficultyTile(
+                          title: strings(context).custom,
+                          difficulty: DifficultyCategory.custom,
+                          selected: selected,
+                        ),
+                      ),
                 const SizedBox(height: 12),
                 Card(
                   margin: EdgeInsets.zero,

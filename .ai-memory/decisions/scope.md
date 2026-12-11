@@ -1,5 +1,5 @@
 ---
-summary: "Финальные решения порта: Flutter/Dart, таргеты Linux→Android→остальные, поведение 1:1, QQwing+fastrand, JSON-настройки, структура UI по .blp. Читать перед реализацией."
+summary: "Финальные решения порта: Flutter/Dart, таргеты Linux→web(PWA)→Android→остальные, DesktopShell/MobileShell, поведение 1:1, QQwing+fastrand, JSON-настройки, UI по .blp, BigInt для dart2js."
 sources:
   - ../../AGENTS.md
   - ../../.gitmodules
@@ -7,7 +7,7 @@ sources:
 
 ## Решения (подтверждены пользователем)
 
-1. Порт GNOME Sudoku на Flutter/Dart. Первый рабочий таргет — Linux, следующий — Android, затем macOS/Windows/iOS. Архитектура кроссплатформенная с самого начала.
+1. Порт GNOME Sudoku на Flutter/Dart. Первый рабочий таргет — Linux, затем web (PWA), затем Android, затем macOS/Windows/iOS. Архитектура кроссплатформенная с самого начала.
 2. `origin/` — read-only submodule апстрима; логика и UI-структура берутся оттуда.
 3. Поведение ядра и поля — 1:1. Апстрим-баги переносятся как есть, исправляются только по отдельной команде (см. [upstream-quirks.md](upstream-quirks.md)).
 4. Генератор — дословный порт QQwing-алгоритма и `fastrand`; детерминизм на уровне `new_puzzle(seed, difficulty)`, пул потоков не воспроизводится. Эталон — `origin/test/qqwing-*`.
@@ -16,7 +16,10 @@ sources:
 7. Слои: `core` (чистый Dart) → `ui` (поле и ввод) → `shell` (платформенные заголовок, меню, настройки).
 8. Проверка: golden-тесты на `qqwing-*` и тесты переходов состояния.
 9. Портирование начинается только по отдельной команде пользователя.
-10. Точка остановки: после шага 6 (Linux shell). Пользователь тестирует рабочий порт и вносит коррективы; шаг 7 (Android) начинается только после его подтверждения.
+10. Гейт Android: после шага 6 (Linux shell) пользователь тестирует рабочий порт и вносит коррективы; шаг 7 (Android) начинается только после его подтверждения. Добавленный отдельный этап web (п.12) этот гейт не меняет.
 11. Иконка приложения — обычный SVG апстрима `org.gnome.Sudoku.svg` (не `Devel`); иконки остальных платформ собираются отдельно при создании соответствующих таргетов (см. [platform-icons.md](../tasks/platform-icons.md)).
+12. Web (PWA) — отдельный этап после Linux; Android не затронут. Родной desktop сохраняет меню 1:1 с `.blp`; браузер и мобильные таргеты получают свой shell. Архитектура и контракты — [concepts/web-target.md](../concepts/web-target.md).
+13. Именование shell: `DesktopShell` — родные desktop (Linux, затем macOS/Windows), `MobileShell` — PWA всегда (включая широкий браузер) и Android/iOS. Выбор — conditional import `lib/shell/shell_mode.dart` (`dart.library.io` → false, иначе true); ширина окна shell не переключает. `SudokuWindow`/`SudokuApp` имеют опциональный параметр `mobileShell` только для тестов.
+14. Web-ограничение: `dart2js` не принимает 64-битные литералы. Состояние `fastrand` — `BigInt` (семантика та же), sentinel'ы `usizeMax`/`minPossibilities` в `board_generator.dart` — `0x3fffffff`. Это позволяет `flutter build web --release` без `--wasm`; golden QQwing проходят. Не возвращать 64-битные константы без проверки web-сборки.
 
 Локализация UI и ограничения на перевод (JSON-ключи, бренды, биндинги не переводятся): [concepts/localization.md](../concepts/localization.md). Модель и wiring настроек: [concepts/settings.md](../concepts/settings.md). Палитра и акцент: [concepts/palette.md](../concepts/palette.md).
