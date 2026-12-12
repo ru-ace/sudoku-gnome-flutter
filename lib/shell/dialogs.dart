@@ -186,6 +186,50 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(strings(context).zoomLevel),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<ZoomLevel>(
+                        key: const ValueKey('pref-zoom-level'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: ZoomLevel.small,
+                            label: Text(strings(context).small),
+                          ),
+                          ButtonSegment(
+                            value: ZoomLevel.medium,
+                            label: Text(strings(context).medium),
+                          ),
+                          ButtonSegment(
+                            value: ZoomLevel.large,
+                            label: Text(strings(context).large),
+                          ),
+                        ],
+                        selected: {
+                          settings.zoomLevel == ZoomLevel.none
+                              ? ZoomLevel.medium
+                              : settings.zoomLevel,
+                        },
+                        onSelectionChanged: (selection) {
+                          widget.backend.updateSettings(
+                            settings.copyWith(zoomLevel: selection.first),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(strings(context).accent),
                     const SizedBox(height: 8),
                     GridView.count(
@@ -230,50 +274,6 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                 value: settings.showPossibilities,
                 onChanged: (v) => widget.backend.updateSettings(
                   settings.copyWith(showPossibilities: v),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(strings(context).zoomLevel),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: SegmentedButton<ZoomLevel>(
-                        key: const ValueKey('pref-zoom-level'),
-                        showSelectedIcon: false,
-                        segments: [
-                          ButtonSegment(
-                            value: ZoomLevel.small,
-                            label: Text(strings(context).small),
-                          ),
-                          ButtonSegment(
-                            value: ZoomLevel.medium,
-                            label: Text(strings(context).medium),
-                          ),
-                          ButtonSegment(
-                            value: ZoomLevel.large,
-                            label: Text(strings(context).large),
-                          ),
-                        ],
-                        selected: {
-                          settings.zoomLevel == ZoomLevel.none
-                              ? ZoomLevel.medium
-                              : settings.zoomLevel,
-                        },
-                        onSelectionChanged: (selection) {
-                          widget.backend.updateSettings(
-                            settings.copyWith(zoomLevel: selection.first),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
                 ),
               ),
               const Divider(),

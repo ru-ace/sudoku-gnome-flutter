@@ -152,6 +152,13 @@ flutter drive --target=test_driver/app_known_puzzle.dart -d linux
 | iOS Safari | Add to Home Screen, status bar, safe area |
 | Android-таргет | отдельный гейт после подтверждения пользователя |
 
+После выкладки новой сборки Android WebAPK может показать прежний экран —
+даже после force-stop. Проверенная последовательность: открыть сайт один раз
+в обычном Chrome на устройстве, затем снова открыть PWA. Настоящая навигация
+в Chrome обновляет registration (`?v=<hash>`) и общий Cache Storage;
+`curl -I https://<host>/` должен подтверждать `Cache-Control: no-cache`.
+Автообновление на `visibilitychange` намеренно не добавляли.
+
 ## Статус
 
 - Web-флоу проверен в Chrome через `dhttpd`: стартовый экран → генерация →
