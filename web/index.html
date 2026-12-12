@@ -105,12 +105,34 @@
         }
         return flutterRegister(url, options);
       };
+      function registerPwaWorker(version) {
+        var url = 'pwa_service_worker.js' +
+          (version ? '?v=' + encodeURIComponent(version) : '');
+        return flutterRegister(url, { scope: './' });
+      }
       window.addEventListener('load', function () {
-        flutterRegister('pwa_service_worker.js', { scope: './' }).catch(
-          function (error) {
+        // precache_manifest.json не кэшируется воркером, поэтому здесь всегда
+        // свежий хеш entrypoint'а. Смена хеша меняет URL регистрации — браузер
+        // ставит новый воркер, install наполняет новый кэш, activate чистит
+        // старые. На той же версии URL не меняется: ассеты остаются из кэша.
+        fetch('precache_manifest.json', { cache: 'no-store' })
+          .then(function (response) {
+            return response.ok ? response.json() : null;
+          })
+          .then(function (manifest) {
+            var entries = manifest && manifest.entries ? manifest.entries : [];
+            var main = entries.find(function (entry) {
+              return String(entry.url).indexOf('main.dart.') === 0;
+            });
+            return registerPwaWorker(main ? main.hash : '');
+          })
+          .catch(function () {
+            // Сборка без --web-content-hash: манифеста нет.
+            return registerPwaWorker('');
+          })
+          .catch(function (error) {
             console.warn('PWA service worker registration failed', error);
-          },
-        );
+          });
       });
     }
   </script>
