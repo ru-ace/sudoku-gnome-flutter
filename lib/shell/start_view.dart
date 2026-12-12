@@ -38,6 +38,7 @@ class SudokuStartView extends StatefulWidget {
 class _SudokuStartViewState extends State<SudokuStartView> {
   StreamSubscription<void>? _tgameSub;
   String _lastClipboardText = '';
+  bool _resetSelected = false;
 
   @override
   void initState() {
@@ -83,10 +84,22 @@ class _SudokuStartViewState extends State<SudokuStartView> {
 
   void _selectDifficulty(DifficultyCategory difficulty) {
     widget.backend.setSelectedDifficulty(difficulty);
-    setState(() {});
+    setState(() => _resetSelected = false);
     if (difficulty == DifficultyCategory.custom) {
       _checkClipboard();
     }
+  }
+
+  /// Подтверждение выбора: сброс текущей игры или генерация новой доски.
+  void _startGame() {
+    if (widget.isGenerating) return;
+    if (_resetSelected) {
+      _resetSelected = false;
+      widget.backend.gameReset();
+      widget.onBack();
+      return;
+    }
+    widget.onStartGeneratedGame();
   }
 
   Future<void> _handleOpenPuzzle() async {
@@ -122,11 +135,14 @@ class _SudokuStartViewState extends State<SudokuStartView> {
     final rawSelected = widget.backend.selectedDifficulty;
     // На MobileShell плитки custom нет: сводим её к easy так же, как
     // `_startGeneratedGame` делает при запуске генерации.
-    final selected = widget.mobileShell &&
+    final selected =
+        widget.mobileShell &&
             (rawSelected == DifficultyCategory.custom ||
                 rawSelected == DifficultyCategory.unknown)
         ? DifficultyCategory.easy
         : rawSelected;
+    // Radio reset и radio сложности не должны быть отмечены одновременно.
+    final tileSelected = _resetSelected ? DifficultyCategory.unknown : selected;
     final hasShared = widget.backend.tgame != null;
 
     return Scaffold(
@@ -152,7 +168,9 @@ class _SudokuStartViewState extends State<SudokuStartView> {
             ),
           ],
         ),
-        actions: widget.mobileShell ? const <Widget>[] : <Widget>[widget.menuButton],
+        actions: widget.mobileShell
+            ? const <Widget>[]
+            : <Widget>[widget.menuButton],
       ),
       body: Align(
         alignment: Alignment.topCenter,
@@ -173,27 +191,32 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                 const SizedBox(height: 20),
                 widget.mobileShell
                     ? (widget.backend.gameExists
-                        ? Card(
-                            margin: EdgeInsets.zero,
-                            clipBehavior: Clip.antiAlias,
-                            child: ListTile(
-                              key: const ValueKey('difficulty-reset'),
-                              leading: const Icon(Icons.restart_alt),
-                              title: Text(strings(context).reset),
-                              onTap: () {
-                                widget.backend.gameReset();
-                                widget.onBack();
-                              },
-                            ),
-                          )
-                        : const SizedBox.shrink())
+                          ? Card(
+                              margin: EdgeInsets.zero,
+                              clipBehavior: Clip.antiAlias,
+                              child: ListTile(
+                                key: const ValueKey('difficulty-reset'),
+                                leading: Icon(
+                                  _resetSelected
+                                      ? Icons.radio_button_checked
+                                      : Icons.radio_button_unchecked,
+                                  color: _resetSelected
+                                      ? theme.colorScheme.primary
+                                      : null,
+                                ),
+                                title: Text(strings(context).reset),
+                                onTap: () =>
+                                    setState(() => _resetSelected = true),
+                              ),
+                            )
+                          : const SizedBox.shrink())
                     : Card(
                         margin: EdgeInsets.zero,
                         clipBehavior: Clip.antiAlias,
                         child: _buildDifficultyTile(
                           title: strings(context).custom,
                           difficulty: DifficultyCategory.custom,
-                          selected: selected,
+                          selected: tileSelected,
                         ),
                       ),
                 const SizedBox(height: 12),
@@ -205,25 +228,25 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                       _buildDifficultyTile(
                         title: strings(context).easy,
                         difficulty: DifficultyCategory.easy,
-                        selected: selected,
+                        selected: tileSelected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
                         title: strings(context).medium,
                         difficulty: DifficultyCategory.medium,
-                        selected: selected,
+                        selected: tileSelected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
                         title: strings(context).hard,
                         difficulty: DifficultyCategory.hard,
-                        selected: selected,
+                        selected: tileSelected,
                       ),
                       const Divider(height: 1),
                       _buildDifficultyTile(
                         title: strings(context).veryHard,
                         difficulty: DifficultyCategory.veryHard,
-                        selected: selected,
+                        selected: tileSelected,
                       ),
                     ],
                   ),
@@ -280,9 +303,7 @@ class _SudokuStartViewState extends State<SudokuStartView> {
                                 vertical: 14,
                               ),
                             ),
-                            onPressed: widget.isGenerating
-                                ? null
-                                : widget.onStartGeneratedGame,
+                            onPressed: widget.isGenerating ? null : _startGame,
                             child: widget.isGenerating
                                 ? const SizedBox(
                                     width: 18,

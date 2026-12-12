@@ -153,12 +153,14 @@ void main() {
         expect(find.byKey(const ValueKey('pref-accent-slate')), findsOneWidget);
         final autoCell = find.byKey(const ValueKey('pref-accent-auto'));
         expect(
-          tester.widget<Semantics>(
-            find.ancestor(
-              of: autoCell,
-              matching: find.byType(Semantics),
-            ).first,
-          ).properties.selected,
+          tester
+              .widget<Semantics>(
+                find
+                    .ancestor(of: autoCell, matching: find.byType(Semantics))
+                    .first,
+              )
+              .properties
+              .selected,
           isTrue,
         );
         expect(find.text('Timer and Highscores'), findsOneWidget);
@@ -398,6 +400,7 @@ void main() {
       );
       addTearDown(backend.dispose);
       expect(backend.loadGameContent(_samplePuzzle), isTrue);
+      backend.gameSetValue(const Coord(0, 0), 0);
 
       await tester.pumpWidget(
         SudokuApp(
@@ -445,9 +448,17 @@ void main() {
       expect(find.byKey(const ValueKey('open-puzzle-button')), findsNothing);
       expect(find.byKey(const ValueKey('start-game-button')), findsOneWidget);
 
+      // Радио только выбирает сброс; применение — по Start Game.
       await tester.tap(find.byKey(const ValueKey('difficulty-reset')));
       await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('difficulty-reset')), findsOneWidget);
+      expect(find.byKey(const ValueKey('start-game-button')), findsOneWidget);
+      expect(find.byKey(const ValueKey('undo-button')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('start-game-button')));
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('undo-button')), findsOneWidget);
+      expect(backend.gameValue(const Coord(0, 0)), isNull);
     });
 
     testWidgets('settings screen pauses the clock and resumes on pop', (
