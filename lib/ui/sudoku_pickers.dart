@@ -24,12 +24,32 @@ enum PickerKind { value, earmark }
   );
 }
 
+/// Размер цифр пикера, как и цифр на поле, следует за zoom. Кнопки пикера
+/// фиксированного размера, поэтому множители поля (`valueMultiplier` /
+/// `earmarkMultiplier`) применяются к отдельному базовому размеру.
+/// `small` сохраняет прежние 16/14, `medium`/`large` крупнее — в том числе
+/// для мобильного PWA, где мелкие цифры было трудно читать.
+double _valuePickerFontSize(ZoomLevel zoom) => switch (zoom) {
+  ZoomLevel.small => 16,
+  ZoomLevel.medium => 20,
+  ZoomLevel.large => 24,
+  ZoomLevel.none => 20,
+};
+
+double _earmarkPickerFontSize(ZoomLevel zoom) => switch (zoom) {
+  ZoomLevel.small => 14,
+  ZoomLevel.medium => 18,
+  ZoomLevel.large => 22,
+  ZoomLevel.none => 18,
+};
+
 /// Контейнер-поповер с переключением между пикером значений и пикером заметок.
 class SudokuPickerCard extends StatelessWidget {
   final SudokuBackend backend;
   final Coord pos;
   final PickerKind kind;
   final VoidCallback onClose;
+  final ZoomLevel zoomLevel;
 
   const SudokuPickerCard({
     super.key,
@@ -37,6 +57,7 @@ class SudokuPickerCard extends StatelessWidget {
     required this.pos,
     required this.kind,
     required this.onClose,
+    this.zoomLevel = ZoomLevel.medium,
   });
 
   @override
@@ -64,12 +85,14 @@ class SudokuPickerCard extends StatelessWidget {
                   backend: backend,
                   pos: pos,
                   onFinished: onClose,
+                  zoomLevel: zoomLevel,
                 )
               : SudokuEarmarkPicker(
                   key: const ValueKey('earmark-picker'),
                   backend: backend,
                   pos: pos,
                   onFinished: onClose,
+                  zoomLevel: zoomLevel,
                 ),
         ),
       ),
@@ -83,12 +106,14 @@ class SudokuValuePicker extends StatefulWidget {
   final SudokuBackend backend;
   final Coord pos;
   final VoidCallback onFinished;
+  final ZoomLevel zoomLevel;
 
   const SudokuValuePicker({
     super.key,
     required this.backend,
     required this.pos,
     required this.onFinished,
+    this.zoomLevel = ZoomLevel.medium,
   });
 
   @override
@@ -208,9 +233,9 @@ class _SudokuValuePickerState extends State<SudokuValuePicker> {
         },
         child: Text(
           '${index + 1}',
-          style: const TextStyle(
-            fontSize: 16,
-            fontFeatures: [FontFeature.tabularFigures()],
+          style: TextStyle(
+            fontSize: _valuePickerFontSize(widget.zoomLevel),
+            fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
       ),
@@ -224,12 +249,14 @@ class SudokuEarmarkPicker extends StatefulWidget {
   final SudokuBackend backend;
   final Coord pos;
   final VoidCallback onFinished;
+  final ZoomLevel zoomLevel;
 
   const SudokuEarmarkPicker({
     super.key,
     required this.backend,
     required this.pos,
     required this.onFinished,
+    this.zoomLevel = ZoomLevel.medium,
   });
 
   @override
@@ -416,9 +443,9 @@ class _SudokuEarmarkPickerState extends State<SudokuEarmarkPicker> {
             : null,
         child: Text(
           '${index + 1}',
-          style: const TextStyle(
-            fontSize: 14,
-            fontFeatures: [FontFeature.tabularFigures()],
+          style: TextStyle(
+            fontSize: _earmarkPickerFontSize(widget.zoomLevel),
+            fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
       ),

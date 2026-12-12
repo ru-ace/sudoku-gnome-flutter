@@ -890,6 +890,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
           pos: pos,
           kind: kind,
           onClose: close,
+          zoomLevel: widget.backend.settings.zoomLevel,
           cardColor: theme.colorScheme.surfaceContainerHigh,
           borderColor: pickerBorder,
         ),
@@ -1151,6 +1152,7 @@ class _PickerCardContent extends StatelessWidget {
   final Coord pos;
   final PickerKind kind;
   final VoidCallback onClose;
+  final ZoomLevel zoomLevel;
   final Color cardColor;
   final Color borderColor;
 
@@ -1159,6 +1161,7 @@ class _PickerCardContent extends StatelessWidget {
     required this.pos,
     required this.kind,
     required this.onClose,
+    required this.zoomLevel,
     required this.cardColor,
     required this.borderColor,
   });
@@ -1184,12 +1187,14 @@ class _PickerCardContent extends StatelessWidget {
                       backend: backend,
                       pos: pos,
                       onFinished: onClose,
+                      zoomLevel: zoomLevel,
                     )
                   : SudokuEarmarkPicker(
                       key: const ValueKey('earmark-picker'),
                       backend: backend,
                       pos: pos,
                       onFinished: onClose,
+                      zoomLevel: zoomLevel,
                     ),
             ),
         ),

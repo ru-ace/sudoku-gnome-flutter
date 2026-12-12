@@ -121,6 +121,76 @@ void main() {
       expect(find.byKey(const ValueKey('value-picker-digit-1')), findsNothing);
     });
 
+    testWidgets('picker digits scale with zoom but picker size stays fixed', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+      await tester.tap(find.byKey(const ValueKey('sudoku-cell-0-0')));
+      await tester.pumpAndSettle();
+
+      Text digit() => tester.widget<Text>(
+            find.descendant(
+              of: find.byKey(const ValueKey('value-picker-digit-1')),
+              matching: find.byType(Text),
+            ),
+          );
+      Size buttonSize() => tester
+          .widget<FilledButton>(
+            find.byKey(const ValueKey('value-picker-digit-1')),
+          )
+          .style!
+          .minimumSize!
+          .resolve(<WidgetState>{})!;
+
+      // medium — прежние 16 увеличены до 20; габариты кнопки остаются 44×36.
+      expect(digit().style?.fontSize, 20);
+      expect(buttonSize(), const Size(44, 36));
+
+      backend.updateSettings(
+        backend.settings.copyWith(zoomLevel: ZoomLevel.small),
+      );
+      await tester.pump();
+      expect(digit().style?.fontSize, 16);
+      expect(buttonSize(), const Size(44, 36));
+
+      backend.updateSettings(
+        backend.settings.copyWith(zoomLevel: ZoomLevel.large),
+      );
+      await tester.pump();
+      expect(digit().style?.fontSize, 24);
+      expect(buttonSize(), const Size(44, 36));
+    });
+
+    testWidgets('earmark picker digits scale with zoom', (tester) async {
+      final backend = await _pumpGrid(tester);
+      await tester.tap(
+        find.byKey(const ValueKey('sudoku-cell-0-0')),
+        buttons: kSecondaryMouseButton,
+      );
+      await tester.pumpAndSettle();
+
+      Text digit() => tester.widget<Text>(
+            find.descendant(
+              of: find.byKey(const ValueKey('earmark-picker-digit-1')),
+              matching: find.byType(Text),
+            ),
+          );
+
+      expect(digit().style?.fontSize, 18);
+
+      backend.updateSettings(
+        backend.settings.copyWith(zoomLevel: ZoomLevel.small),
+      );
+      await tester.pump();
+      expect(digit().style?.fontSize, 14);
+
+      backend.updateSettings(
+        backend.settings.copyWith(zoomLevel: ZoomLevel.large),
+      );
+      await tester.pump();
+      expect(digit().style?.fontSize, 22);
+    });
+
     testWidgets('numberPickerSecondClick requires second tap to open picker', (
       tester,
     ) async {
