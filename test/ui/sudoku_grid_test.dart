@@ -121,6 +121,65 @@ void main() {
       expect(find.byKey(const ValueKey('value-picker-digit-1')), findsNothing);
     });
 
+    testWidgets('open picker follows earmark mode switch', (tester) async {
+      final backend = await _pumpGrid(tester);
+      const cell = ValueKey('sudoku-cell-0-0');
+
+      await tester.tap(find.byKey(cell));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker')), findsOneWidget);
+
+      backend.setEarmarkMode(true);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+
+      // Повторный тап по той же клетке в новом режиме закрывает пикер.
+      await tester.tap(find.byKey(cell));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+    });
+
+    testWidgets('picker follows switch back to value mode', (tester) async {
+      final backend = await _pumpGrid(tester);
+      backend.setEarmarkMode(true);
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('sudoku-cell-0-0')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+
+      backend.setEarmarkMode(false);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker')), findsOneWidget);
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+    });
+
+    testWidgets('inverse picker matching new mode stays unchanged', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+      await tester.longPress(find.byKey(const ValueKey('sudoku-cell-0-0')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+      expect(backend.earmarkMode, isFalse);
+
+      backend.setEarmarkMode(true);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+    });
+
+    testWidgets('mode switch without an open picker does not create one', (
+      tester,
+    ) async {
+      final backend = await _pumpGrid(tester);
+      backend.setEarmarkMode(true);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('value-picker')), findsNothing);
+      expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
+    });
+
     testWidgets('picker digits scale with zoom but picker size stays fixed', (
       tester,
     ) async {

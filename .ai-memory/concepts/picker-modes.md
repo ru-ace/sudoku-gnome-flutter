@@ -17,3 +17,5 @@ sources:
 - **«инверсный пикер»** (inverse picker) — пикер для режима, противоположного текущему `earmarkMode`: в value-режиме → earmark-пикер, в earmark-режиме → value-пикер. Реализован как `_showPicker(pos, wantsValue: false)` / `wantsValue ^ earmarkMode` в [sudoku_grid.dart](../../lib/ui/sudoku_grid.dart) (long-press по обычной клетке).
 
 Связано с [interaction.md](interaction.md) (поповер, ввод, долгий тап).
+
+Санкционированная девиация (п. 17 [decisions/scope.md](../decisions/scope.md)): при смене `earmarkMode` открытый поповер-пикер переключается на пикер нового режима (`enabled=true` → earmark-пикер, `false` → value-пикер); инверсный пикер, совпадающий с новым режимом, не трогается, пикер не открывается из ничего.

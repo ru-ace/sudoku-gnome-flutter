@@ -16,6 +16,7 @@ sources:
 
 ## Поповер пикера
 Терминология режимов (earmark/value, инверсный пикер) — в [picker-modes.md](picker-modes.md).
+Санкционированная девиация (п. 17 [decisions/scope.md](../decisions/scope.md)): переключатель режима (`earmark-mode-button`, клавиша `E`) через `backend.earmarkModeChanged` меняет тип уже открытого пикера на пикер нового режима; инверсный пикер, совпадающий с режимом, не трогается, пикер не открывается из ничего. Клетка, позиция и self-closer `_showPicker` неизменны.
 Позиция считается **одним проходом** в `_RenderPopoverFollowerLayout` (внутри `CompositedTransformFollower` с `offset: Offset.zero`): реальный размер карточки доступен в `performLayout`, поэтому нет post-frame замера и «подъезда» после первого кадра. Флип вверх/вниз считается по высоте **сетки** (`_cellTops.last + _lastCellSize`), а не окна; стрелка центрируется по реальной ширине карточки; RTL зеркалит `dx`. Кончик стрелки в обоих направлениях стоит точно на границе клетки: снизу карточка отступает на `arrowSize` от `cellBottom`, сверху — на `arrowSize` от `cellTop`. Render-объект вручную реализует `hitTestChildren`/`paint` через `_cardOffset` — `RenderBox` с `RenderObjectWithChildMixin` не делает этого по умолчанию, иначе клики по пикеру не проходят. Регресс-тесты: `test/ui/sudoku_grid_test.dart` (стабильность кадра) и `test_driver/popover_stability_test.dart` (байт-идентичные снимки).
 
 ## Клавиатура и мышь

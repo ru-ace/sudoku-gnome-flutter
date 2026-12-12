@@ -88,6 +88,7 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   StreamSubscription<EarmarkChange>? _earmarkChangedSub;
   StreamSubscription<bool>? _pausedSub;
   StreamSubscription<void>? _completedSub;
+  StreamSubscription<bool>? _earmarkModeSub;
 
   @override
   void initState() {
@@ -123,6 +124,18 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
     });
     _settingsSub = widget.backend.settingsChanged.listen((_) {
       if (mounted) setState(() {});
+    });
+    _earmarkModeSub = widget.backend.earmarkModeChanged.listen((enabled) {
+      // Девиация от апстрима (по команде пользователя): открытый пикер следует
+      // за переключателем режима. Клетка и позиция поповера не меняются —
+      // меняется только содержимое карточки. Источник смены режима не важен
+      // (кнопка в любом шелле или клавиша E), все они идут через backend.
+      final desired = enabled ? PickerKind.earmark : PickerKind.value;
+      if (_popoverController.isShowing &&
+          _pickerPos != null &&
+          _pickerKind != desired) {
+        setState(() => _pickerKind = desired);
+      }
     });
   }
 
@@ -184,8 +197,10 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
   void _unsubscribeAll() {
     _gameChangedSub?.cancel();
     _settingsSub?.cancel();
+    _earmarkModeSub?.cancel();
     _gameChangedSub = null;
     _settingsSub = null;
+    _earmarkModeSub = null;
     _unsubscribeGame();
   }
 

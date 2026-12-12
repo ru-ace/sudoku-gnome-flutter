@@ -66,15 +66,18 @@ void main() {
     expect(find.byKey(const ValueKey('value-picker')), findsOneWidget);
 
     // 2) Клик по кнопке режима ПРИ ОТКРЫТОМ пикере: mode=true
-    //    (ранее клик съедался закрывателем поповера).
+    //    (ранее клик съедался закрывателем поповера). Открытый пикер сразу
+    //    переводится в пикер заметок — без повторного тапа по клетке.
     await tester.tap(find.byKey(const ValueKey('earmark-mode-button')));
     await trace('click-mode-1');
     expect(backend.earmarkMode, isTrue);
+    expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+    expect(find.byKey(const ValueKey('value-picker')), findsNothing);
 
-    // 3) Тап по той же клетке: пикер переключается на earmark.
+    // 3) Повторный тап по той же клетке в новом режиме закрывает пикер.
     await tester.tap(cellFinder);
     await trace('tap-cell-2');
-    expect(find.byKey(const ValueKey('earmark-picker')), findsOneWidget);
+    expect(find.byKey(const ValueKey('earmark-picker')), findsNothing);
     expect(find.byKey(const ValueKey('value-picker')), findsNothing);
 
     // 4) Клик по кнопке режима снова: mode=false.
