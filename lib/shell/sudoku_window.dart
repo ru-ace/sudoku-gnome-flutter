@@ -414,7 +414,6 @@ class _SudokuWindowState extends State<SudokuWindow> {
                 menuButton: menuButton,
                 onNewGame: _openNewGameView,
                 onPlayAgain: _startGeneratedGame,
-                onQuit: _quitApp,
                 onSettings: () => _runWithModalPause(
                   () => showSudokuPreferencesScreen(context, widget.backend),
                 ),

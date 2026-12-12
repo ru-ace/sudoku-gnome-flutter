@@ -603,7 +603,10 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
 
     final palette = SudokuBoardTheme.of(context);
     final settings = widget.backend.settings;
-    final paused = widget.backend.gamePaused;
+    // Апстрим `stop_clock` меняет `paused` молча и не шлёт `paused_cb`,
+    // поэтому при завершении паузного оформления нет: иначе непрозрачный
+    // паузный слой в `SudokuCellWidget` перекрывает волну завершения.
+    final paused = widget.backend.gamePaused && !widget.backend.gameCompleted;
     final selectedVal =
         _accented ? widget.backend.gameValue(_selectedPos) : null;
 

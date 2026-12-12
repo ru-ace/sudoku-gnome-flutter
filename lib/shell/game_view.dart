@@ -21,7 +21,6 @@ class SudokuGameView extends StatefulWidget {
   final Widget menuButton;
   final VoidCallback onNewGame;
   final VoidCallback onPlayAgain;
-  final VoidCallback onQuit;
   final VoidCallback onSettings;
   final bool mobileShell;
 
@@ -32,7 +31,6 @@ class SudokuGameView extends StatefulWidget {
     required this.menuButton,
     required this.onNewGame,
     required this.onPlayAgain,
-    required this.onQuit,
     required this.onSettings,
     this.mobileShell = false,
   });
@@ -177,12 +175,10 @@ class SudokuGameViewState extends State<SudokuGameView> {
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text(strings(context).puzzleCompleted),
+        title: Center(child: Text(strings(context).puzzleCompleted)),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop('quit'),
-            child: Text(strings(context).quit),
-          ),
+          // Санкционированная девиация от апстрима: ответа "quit" нет —
+          // завершение игры предлагает только новую игру и переигровку.
           TextButton(
             onPressed: () => Navigator.of(context).pop('start-menu'),
             child: Text(
@@ -200,8 +196,6 @@ class SudokuGameViewState extends State<SudokuGameView> {
     );
     if (!mounted) return;
     switch (result) {
-      case 'quit':
-        widget.onQuit();
       case 'start-menu':
         widget.onNewGame();
       case 'play-again':
@@ -273,7 +267,11 @@ class SudokuGameViewState extends State<SudokuGameView> {
   Widget build(BuildContext context) {
     final hasGame = widget.backend.gameExists;
     final showTimer = widget.backend.settings.showTimer;
-    final paused = hasGame && widget.backend.gamePaused;
+    // Как в апстриме: `paused_cb` не вызывается на завершении (`stop_clock`
+    // меняет состояние молча), поэтому метка «Paused» не появляется поверх
+    // анимации завершения.
+    final paused =
+        hasGame && widget.backend.gamePaused && !widget.backend.gameCompleted;
     final difficultySubtitle = hasGame
         ? difficultyLabel(context, widget.backend.gameDifficulty)
         : '';

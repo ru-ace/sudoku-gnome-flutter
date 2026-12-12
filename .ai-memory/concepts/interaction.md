@@ -1,5 +1,5 @@
 ---
-summary: "Семантика ввода GNOME Sudoku: выбор, earmarks, autoclean, долгий тап (тач/стилус), мышь/клавиатура, undo/redo, подсветка. Читать перед портом поля и обработчиков ввода."
+summary: "Семантика ввода GNOME Sudoku: выбор, earmarks, autoclean, долгий тап (тач/стилус), мышь/клавиатура, undo/redo, подсветка, завершение (пауза не перекрывает волну, диалог без Quit). Читать перед портом поля и обработчиков ввода."
 sources:
   - ../../origin/src/cell.rs
   - ../../origin/src/grid.rs
@@ -9,6 +9,10 @@ sources:
   - ../../origin/src/lib/board.rs
   - ../../lib/ui/sudoku_grid.dart
   - ../../lib/ui/sudoku_cell.dart
+  - ../../origin/data/style.css
+  - ../../lib/shell/game_view.dart
+  - ../../lib/shell/sudoku_window.dart
+  - ../../test/shell/completion_test.dart
 ---
 
 ## Выбор и навигация
@@ -29,7 +33,11 @@ sources:
 `game_set_value` игнорирует fixed-клетки и то же значение (`backend.rs:344-377`). При `autoclean_earmarks` цифра гасится в 21 соседней клетке и чистятся earmarks целевой (`game.rs:442-469`). Обычная вставка тоже чистит earmarks целевой. Earmarks допустимы только в пустых клетках (`backend.rs:379-390`); очистка удаляет значение, иначе earmarks (`backend.rs:344-359`). `is_complete` — пустой `broken` и 81 заполненная клетка (`board.rs:143-146`).
 
 ## Ошибки, подсветка, завершение
-Предупреждения: дубли, несовпадение с `solution`, невозможный earmark (`cell.rs:521-571`). Подсветка строки/столбца/блока/совпадающих цифр (`grid.rs:257-335`). Завершение — анимация ~800 мс по `play_order` и диалог (`grid.rs:693-751`, `game_view.rs:462-521`).
+Предупреждения: дубли, несовпадение с `solution`, невозможный earmark (`cell.rs:521-571`). Подсветка строки/столбца/блока/совпадающих цифр (`grid.rs:257-335`). Завершение — анимация ~800 мс по `play_order` и диалог (`grid.rs:693-751`, `game_view.rs:462-521`); тайминги, цвета и lerp cell→highlightDigit→highlightCoord в порте совпадают с апстримом, при `reduce_motion` диалог сразу (`game_view.rs:475-478`).
+
+**Пауза не должна перекрывать волну завершения** (регресс после коммита `a765156`, исправлен). Апстрим `stop_clock` меняет `paused` молча, `paused_cb` не вызывается: метки «Paused» и CSS-класса `.paused` нет, а анимация `.completed` (`style.css:118-131`) имеет приоритет над фоном `.paused` (`style.css:45-47,99-101`). В порте `gameStopClock()` в `_onGameCompleted()` ставит `_paused=true`; сетка и shell перечитывали `gamePaused` при перестройке по сигналу completed, и новый паузный Stack в [sudoku_cell.dart](../../lib/ui/sudoku_cell.dart) с непрозрачным `AnimatedContainer` (`189-211`) перекрывал волну, а метка «Paused» появлялась поверх. Исправление: [sudoku_grid.dart](../../lib/ui/sudoku_grid.dart) — `final paused = gamePaused && !gameCompleted`; [game_view.dart](../../lib/shell/game_view.dart) — `paused = hasGame && gamePaused && !gameCompleted`. Оба shell используют этот общий код.
+
+Диалог завершения — санкционированная девиация (п. 18 [decisions/scope.md](../decisions/scope.md)): только `start-menu` и `play-again`, ответа `quit` и `onQuit` в `SudokuGameView` нет; `SudokuWindow.onQuit` (Ctrl+Q/меню) сохранён, ARB-ключ `quit` остаётся для шорткатов в [dialogs.dart](../../lib/shell/dialogs.dart). Регресс — `test/shell/completion_test.dart`: доска 80 цифр + пустая (8,8), `gameSetValue`, проверки «нет `paused-label`», `SudokuCellWidget.completed=true / paused=false`, диалог без Quit.
 
 ## Undo/redo
 Стек `StackItem{value_changes, earmark_changes, action}`; новый action обрезает redo (`game.rs:113-122,207-222,571-634`). Известный quirk — в [../decisions/upstream-quirks.md](../decisions/upstream-quirks.md).
