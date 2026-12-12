@@ -40,8 +40,52 @@
 
   <title>Sudoku</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    /* Фон сплеша совпадает с ColorScheme.fromSeed(0xFF3584E4, dark).surface,
+       чтобы после первой отрисовки не было скачка цвета. */
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      background: #111318;
+    }
+    #sudoku-boot {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      background: #111318;
+      color: #f3f3f3;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+    }
+    .sudoku-boot-spinner {
+      box-sizing: border-box;
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-top-color: #3584e4;
+      border-radius: 50%;
+      animation: sudoku-boot-spin 900ms linear infinite;
+    }
+    @keyframes sudoku-boot-spin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sudoku-boot-spinner { animation-duration: 2400ms; }
+    }
+  </style>
 </head>
 <body>
+  <div id="sudoku-boot" role="status" aria-live="polite">
+    <div class="sudoku-boot-spinner" aria-hidden="true"></div>
+    <span>Loading…</span>
+  </div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -71,6 +115,14 @@
         );
       });
     }
+  </script>
+  <script>
+    // Движок шлёт flutter-first-frame сразу после первой отрисовки —
+    // в этот момент нативная разметка больше не нужна.
+    window.addEventListener('flutter-first-frame', function () {
+      var boot = document.getElementById('sudoku-boot');
+      if (boot) boot.remove();
+    }, { once: true });
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
