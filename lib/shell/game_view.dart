@@ -363,13 +363,34 @@ class SudokuGameViewState extends State<SudokuGameView> {
                   Positioned.fill(
                     child: IgnorePointer(
                       child: Center(
-                        child: Text(
-                          strings(context).paused,
-                          key: const ValueKey('paused-label'),
-                          style: TextStyle(
-                            fontSize: 48,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                        // апстрим `game_view.rs:591-598`: размер метки —
+                        // 12.5% от меньшей стороны. `style.css:145-152`:
+                        // белый жирный текст на полупрозрачном чёрном
+                        // скруглённом фоне с появлением за 2 c.
+                        child: TweenAnimationBuilder<double>(
+                          tween: Tween<double>(begin: 0, end: 1),
+                          duration: const Duration(seconds: 2),
+                          builder: (context, opacity, child) =>
+                              Opacity(opacity: opacity, child: child),
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 24,
+                              vertical: 12,
+                            ),
+                            decoration: BoxDecoration(
+                              color: const Color(0xB3000000),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              strings(context).paused,
+                              key: const ValueKey('paused-label'),
+                              style: TextStyle(
+                                fontSize: (width < height ? width : height) *
+                                    0.125,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                       ),

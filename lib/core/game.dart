@@ -505,18 +505,29 @@ class SudokuGame {
   }
 
   /// Апстрим `start_clock` (game.rs:338-344).
-  void startClock() {
+  void startClock() => _startClock(markUnpaused: true);
+
+  /// Апстрим `stop_clock` (game.rs:358-369).
+  void stopClock() => _stopClock(markPaused: true);
+
+  /// Остановка/возобновление таймера для модального диалога. Апстрим
+  /// `stop_clock`/`start_clock` меняют `paused` молча, без сигнала, поэтому
+  /// UI не должен видеть паузу, пока открыты настройки или другой диалог.
+  void startClockForModal() => _startClock(markUnpaused: false);
+
+  void stopClockForModal() => _stopClock(markPaused: false);
+
+  void _startClock({required bool markUnpaused}) {
     if (_timer == null) {
       _timerStarted = DateTime.now();
       _timer = Timer.periodic(const Duration(seconds: 1), (_) {
         _tick.add(null);
       });
-      _paused = false;
+      if (markUnpaused) _paused = false;
     }
   }
 
-  /// Апстрим `stop_clock` (game.rs:358-369).
-  void stopClock() {
+  void _stopClock({required bool markPaused}) {
     final timer = _timer;
     if (timer == null) return;
     timer.cancel();
@@ -529,7 +540,7 @@ class SudokuGame {
     }
     _timer = null;
     _timerStarted = null;
-    _paused = true;
+    if (markPaused) _paused = true;
   }
 
   void dispose() {

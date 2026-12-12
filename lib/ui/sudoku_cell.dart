@@ -186,17 +186,33 @@ class _SudokuCellWidgetState extends State<SudokuCellWidget>
               )!;
             }
           }
-          return Container(
-            decoration: BoxDecoration(
-              color: bg,
-              borderRadius: radius,
-            ),
-            child: child,
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: bg,
+                  borderRadius: radius,
+                ),
+              ),
+              // апстрим `style.css:45-48`, `99-102`: при паузе фон клетки
+              // уходит в цвет поля за `--sudoku-pause-delay` (2 c).
+              AnimatedContainer(
+                duration: const Duration(seconds: 2),
+                decoration: BoxDecoration(
+                  color: widget.paused
+                      ? palette.cellColor
+                      : Colors.transparent,
+                  borderRadius: radius,
+                ),
+              ),
+              child ?? const SizedBox.shrink(),
+            ],
           );
         },
         child: AnimatedOpacity(
           opacity: widget.paused ? 0.0 : 1.0,
-          duration: const Duration(milliseconds: 250),
+          duration: const Duration(seconds: 2),
           child: _buildContents(context, palette),
         ),
       ),

@@ -486,7 +486,12 @@ void main() {
 
       expect(find.text('Preferences'), findsOneWidget);
       expect(find.byKey(const ValueKey('pref-zoom-level')), findsOneWidget);
-      expect(backend.gamePaused, isTrue);
+      // Модальная пауза останавливает таймер, но не переводит игру в
+      // видимую паузу: метка «Paused» не должна появляться.
+      expect(find.byKey(const ValueKey('paused-label')), findsNothing);
+      final stoppedAt = backend.gameTimePlayed;
+      await tester.pump(const Duration(seconds: 3));
+      expect(backend.gameTimePlayed, closeTo(stoppedAt, 0.001));
 
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();

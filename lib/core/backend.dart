@@ -507,6 +507,8 @@ class SudokuBackend {
   void gameTogglePause() => _requireGame.togglePause();
   void gameStartClock() => _requireGame.startClock();
   void gameStopClock() => _requireGame.stopClock();
+  void gameStartClockForModal() => _requireGame.startClockForModal();
+  void gameStopClockForModal() => _requireGame.stopClockForModal();
   List<Coord> gamePlayOrder() => _requireGame.playOrder();
 
   void gameEnableAllPossibilities() {

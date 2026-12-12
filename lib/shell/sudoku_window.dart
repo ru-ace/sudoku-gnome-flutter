@@ -157,11 +157,11 @@ class _SudokuWindowState extends State<SudokuWindow> {
         !widget.backend.gamePaused &&
         !widget.backend.gameCompleted;
     if (shouldPause) {
-      widget.backend.gameStopClock();
+      widget.backend.gameStopClockForModal();
     }
     await showModal();
     if (shouldPause && mounted && widget.backend.gameExists) {
-      widget.backend.gameStartClock();
+      widget.backend.gameStartClockForModal();
       _gridController.grabFocus();
     }
   }
