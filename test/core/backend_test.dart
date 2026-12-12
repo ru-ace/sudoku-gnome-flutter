@@ -60,13 +60,18 @@ void main() {
       final target = emptyPos!;
       backend.gameSetValue(target, 4);
       expect(backend.gameValue(target), 4);
+      // Доска сохраняется сразу после изменения, а не только при dispose.
+      expect(storage.activeSaveJson, isNotNull);
       expect(backend.gameCanUndo, isFalse); // Quirk: проверяет redo-стек.
 
       backend.gameUndo();
       expect(backend.gameValue(target), isNull);
+      // Пустая доска не сохраняется (как и в апстриме).
+      expect(storage.activeSaveJson, isNull);
       expect(backend.gameCanUndo, isTrue); // Redo-стек не пуст.
       backend.gameRedo();
       expect(backend.gameValue(target), 4);
+      expect(storage.activeSaveJson, isNotNull);
 
       backend.dispose();
       expect(storage.activeSaveJson, isNotNull);

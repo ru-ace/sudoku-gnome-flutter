@@ -10,6 +10,7 @@ import 'shell/context_menu.dart';
 import 'shell/storage.dart';
 import 'shell/sudoku_window.dart';
 import 'shell/system_accent.dart';
+import 'shell/web_lifecycle.dart';
 import 'ui/localized_labels.dart';
 import 'ui/sudoku_theme.dart';
 
@@ -17,6 +18,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await disableBrowserContextMenu();
   final backend = SudokuBackend(storage: await createSudokuStorage());
+  registerWebSaveHook(() {
+    backend.saveGame();
+    backend.saveData();
+  });
   runApp(SudokuApp(backend: backend));
 }
 

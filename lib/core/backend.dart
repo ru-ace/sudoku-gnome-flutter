@@ -89,13 +89,16 @@ class SudokuBackend {
   bool _keyboardPressedRecently = false;
   Timer? _keyboardPressedTimer;
   Timer? _autosaveTimer;
+  StreamSubscription<StackAction>? _boardSaveSub;
 
-  final StreamController<void> _gameChanged =
-      StreamController<void>.broadcast(sync: true);
+  final StreamController<void> _gameChanged = StreamController<void>.broadcast(
+    sync: true,
+  );
   final StreamController<SudokuSettings> _settingsChanged =
       StreamController<SudokuSettings>.broadcast(sync: true);
-  final StreamController<void> _tgameChanged =
-      StreamController<void>.broadcast(sync: true);
+  final StreamController<void> _tgameChanged = StreamController<void>.broadcast(
+    sync: true,
+  );
   final StreamController<bool> _earmarkModeChanged =
       StreamController<bool>.broadcast(sync: true);
   final StreamController<bool> _keyboardPressedChanged =
@@ -192,8 +195,9 @@ class SudokuBackend {
     _settingsChanged.add(_settings);
   }
 
-  void zoomIn() =>
-      updateSettings(_settings.copyWith(zoomLevel: _settings.zoomLevel.zoomIn()));
+  void zoomIn() => updateSettings(
+    _settings.copyWith(zoomLevel: _settings.zoomLevel.zoomIn()),
+  );
 
   void zoomOut() => updateSettings(
     _settings.copyWith(zoomLevel: _settings.zoomLevel.zoomOut()),
@@ -257,7 +261,8 @@ class SudokuBackend {
 
   /// Генерирует новый пазл выбранной сложности (`selectedDifficulty`).
   void generateGame({int? seed}) {
-    final difficulty = selectedDifficulty == DifficultyCategory.custom ||
+    final difficulty =
+        selectedDifficulty == DifficultyCategory.custom ||
             selectedDifficulty == DifficultyCategory.unknown
         ? DifficultyCategory.easy
         : selectedDifficulty;
@@ -344,12 +349,18 @@ class SudokuBackend {
 
   void deleteGame() {
     _stopAutosave();
+    _stopBoardSave();
     _game?.dispose();
     _game = null;
   }
 
   void _onGameChanged() {
     _stopAutosave();
+    _stopBoardSave();
+    // DECISION (по команде пользователя): в отличие от апстрима, сохраняем
+    // активную доску сразу при каждом действии. Пятиминутный autosave и
+    // lifecycle-хуки остаются только как страховка.
+    _boardSaveSub = _game?.actionCompleted.listen((_) => saveGame());
     if (enableTimers) {
       _autosaveTimer = Timer.periodic(const Duration(minutes: 5), (_) {
         saveGame();
@@ -361,6 +372,11 @@ class SudokuBackend {
   void _stopAutosave() {
     _autosaveTimer?.cancel();
     _autosaveTimer = null;
+  }
+
+  void _stopBoardSave() {
+    _boardSaveSub?.cancel();
+    _boardSaveSub = null;
   }
 
   // --- Сохранение ---
@@ -446,7 +462,8 @@ class SudokuBackend {
 
   bool get gameCompleted => _requireGame.board.isComplete();
   bool get gameIsEmpty => _requireGame.board.isEmpty();
-  DifficultyCategory get gameDifficulty => _requireGame.board.difficultyCategory;
+  DifficultyCategory get gameDifficulty =>
+      _requireGame.board.difficultyCategory;
   bool get gamePaused => _requireGame.isPaused;
   double get gameTimePlayed => _requireGame.totalTimePlayed;
   bool get gameCanRedo => _requireGame.canRedo;
@@ -471,8 +488,7 @@ class SudokuBackend {
   bool gameHasEarmarks(Coord pos) => _requireGame.board.hasEarmarks(pos);
   bool gameEarmarkIsPossible(Coord pos, int num) =>
       _requireGame.board.isEarmarkPossible(pos, num);
-  bool gameBroken(Coord pos) =>
-      _requireGame.board.brokenCoords.contains(pos);
+  bool gameBroken(Coord pos) => _requireGame.board.brokenCoords.contains(pos);
 
   void gameSetValue(Coord pos, int newVal) {
     _requireGame.setValue(
@@ -506,6 +522,7 @@ class SudokuBackend {
     saveData();
     storage.writeSettings(_settings.toJson());
     _stopAutosave();
+    _stopBoardSave();
     _keyboardPressedTimer?.cancel();
     _keyboardPressedTimer = null;
     _tgame?.dispose();
