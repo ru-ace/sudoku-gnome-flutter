@@ -21,12 +21,10 @@
   <meta name="description" content="Sudoku">
   <meta name="theme-color" content="#3584E4">
 
-  <!--
-    Leave `viewport-fit` commented out: enabling it changes
-    MediaQuery.paddingOf and shifts the game grid. The shell already uses
-    SafeArea where needed.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <!-- Без viewport-мета iOS Safari использует layout-viewport ~980px, и Flutter
+       web получает не те размеры, что на Chrome/Android. `viewport-fit` намеренно
+       не включаем: он меняет MediaQuery.paddingOf и сдвигает сетку. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -123,6 +121,29 @@
       var boot = document.getElementById('sudoku-boot');
       if (boot) boot.remove();
     }, { once: true });
+
+    // Если Dart не стартовал (например, в Safari), timers/ошибки не должны
+    // оставлять молчаливый экран: показываем причину прямо в сплеше.
+    function sudokuBootMessage(message) {
+      var boot = document.getElementById('sudoku-boot');
+      if (!boot) return;
+      var label = boot.querySelector('span');
+      if (label) label.textContent = message;
+    }
+    function sudokuBootReason(reason) {
+      return (reason && reason.message) || String(reason);
+    }
+    window.addEventListener('error', function (event) {
+      sudokuBootMessage('Startup error: ' + (event.message || 'unknown'));
+    });
+    window.addEventListener('unhandledrejection', function (event) {
+      sudokuBootMessage('Startup error: ' + sudokuBootReason(event.reason));
+    });
+    window.setTimeout(function () {
+      if (document.getElementById('sudoku-boot')) {
+        sudokuBootMessage('Still loading…');
+      }
+    }, 20000);
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

@@ -33,6 +33,14 @@ dhttpd --path build/web --port 8089
 после загрузки `#sudoku-boot` отсутствует, фон `body` — `rgb(17, 19, 24)`,
 ошибок в консоли нет.
 
+Для диагностики Safari: в `web/index.html` включён viewport-мета
+(`width=device-width`, без `viewport-fit`, чтобы не сдвигать сетку), а сплеш
+показывает `error`/`unhandledrejection` и таймаут 20 с вместо молчаливого
+экрана. `main()` не падает, если в Safari недоступны контекстное меню или
+localStorage: использует `MemorySudokuStorage`. Если на iOS 16.0–16.3 сплеш
+покажет `Intl.Segmenter() is not supported`, конкретная причина подтверждена —
+тогда добавляем полифилл.
+
 Для публикации собирайте с хэшированием:
 ```bash
 flutter build web --release --web-content-hash

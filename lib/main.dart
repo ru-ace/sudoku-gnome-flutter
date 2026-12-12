@@ -16,13 +16,29 @@ import 'ui/sudoku_theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await disableBrowserContextMenu();
-  final backend = SudokuBackend(storage: await createSudokuStorage());
+  // В Safari эти вызовы могут отказать (например, localStorage недоступен).
+  // Не даём им сорвать runApp: приложение должно запуститься даже без
+  // персистентного хранилища и подавления системного контекстного меню.
+  try {
+    await disableBrowserContextMenu();
+  } catch (error, stack) {
+    debugPrint('disableBrowserContextMenu failed: $error\n$stack');
+  }
+  final backend = SudokuBackend(storage: await _createStorageSafely());
   registerWebSaveHook(() {
     backend.saveGame();
     backend.saveData();
   });
   runApp(SudokuApp(backend: backend));
+}
+
+Future<SudokuStorage> _createStorageSafely() async {
+  try {
+    return await createSudokuStorage();
+  } catch (error, stack) {
+    debugPrint('createSudokuStorage failed, using memory storage: $error\n$stack');
+    return MemorySudokuStorage();
+  }
 }
 
 /// Корневой виджет приложения GNOME Sudoku (порт на Flutter/Dart).
