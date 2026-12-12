@@ -1,5 +1,5 @@
 ---
-summary: "Иконка приложения: для Linux взят обычный SVG апстрима org.gnome.Sudoku.svg (не Devel), скопированный в linux/runner/res и установленный в hicolor. Иконки Android/macOS/iOS собирать отдельно при создании этих таргетов."
+summary: "Иконка приложения: обычный SVG апстрима org.gnome.Sudoku.svg (не Devel), в linux/runner/res и hicolor; web-рут содержит apple-touch-icon(-precomposed).png и favicon.ico из того же SVG. Иконки Android/macOS/iOS — отдельно при добавлении таргетов."
 sources:
   - ../../origin/data/application-icons/hicolor/scalable/org.gnome.Sudoku.svg
   - ../../origin/data/application-icons/hicolor/symbolic/org.gnome.Sudoku-symbolic.svg
@@ -18,6 +18,10 @@ sources:
 - `linux/CMakeLists.txt` устанавливает их в `share/icons/hicolor/scalable|symbolic/apps` и ставит `org.gnome.sudoku_port.desktop` в `share/applications`.
 - Desktop-файл: `Icon=org.gnome.Sudoku`, `Exec=sudoku_port`, `StartupWMClass=org.gnome.sudoku_port`. Имя иконки не совпадает с `APPLICATION_ID` (`org.gnome.sudoku_port`) — это сделано намеренно, чтобы сохранить имя апстрима; окно получает иконку через `gtk_window_set_icon_name(window, "org.gnome.Sudoku")` в `my_application.cc`.
 - Лицензия: отдельной лицензии в SVG нет; проект апстрима GPL-3.0-or-later, атрибуция сохраняется.
+
+## Web (PWA)
+
+- В корне `web/` лежат `apple-touch-icon.png` и `apple-touch-icon-precomposed.png` (180×180) и `favicon.ico` (16/32/48) — сгенерированы из того же SVG апстрима. Нужны под неявные запросы Safari/iOS, иначе в консоли 404. Основные 192/512 и maskable — в `web/icons/`; `<link rel="apple-touch-icon">` в `index.html` по-прежнему указывает на `icons/Icon-192.png`.
 
 ## Проверка
 
