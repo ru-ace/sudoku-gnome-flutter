@@ -50,6 +50,28 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <script>
+    // Flutter 3.50 регистрирует шунт-воркер, который сам себя удаляет.
+    // Глушим его и ставим собственный кэширующий воркер.
+    if ('serviceWorker' in navigator) {
+      const flutterRegister = navigator.serviceWorker.register.bind(
+        navigator.serviceWorker,
+      );
+      navigator.serviceWorker.register = function (url, options) {
+        if (String(url).includes('flutter_service_worker.js')) {
+          return Promise.reject(new Error('Flutter legacy SW disabled'));
+        }
+        return flutterRegister(url, options);
+      };
+      window.addEventListener('load', function () {
+        flutterRegister('pwa_service_worker.js', { scope: './' }).catch(
+          function (error) {
+            console.warn('PWA service worker registration failed', error);
+          },
+        );
+      });
+    }
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

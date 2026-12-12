@@ -26,6 +26,47 @@ dhttpd --path build/web --port 8089
 страницу с обходом кэша или откройте другой порт. Правки web агент завершает
 пересборкой, поднятым dhttpd и открытой вкладкой Chrome (правило в `AGENTS.md`).
 
+Для публикации собирайте с хэшированием:
+```bash
+flutter build web --release --web-content-hash
+```
+Тогда entrypoint получает имя `main.dart.<hash>.js`, а `precache_manifest.json`
+позволяет обновляться без залипания старого кэша.
+
+## Публикация за nginx
+
+Скопируйте содержимое `build/web/` в `root` nginx. При раздаче из подпапки
+соберите с `--base-href=/<путь>/` (по умолчанию в `index.html` записано `/`).
+HTTPS обязателен для установки PWA.
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name sudoku.example.org;
+    root /var/www/sudoku;
+    index index.html;
+
+    location = /index.html { add_header Cache-Control "no-cache"; }
+    location = /flutter_bootstrap.js { add_header Cache-Control "no-cache"; }
+    location / { try_files $uri $uri/ /index.html; }
+}
+```
+
+`Cache-Control: no-cache` на `index.html` и `flutter_bootstrap.js` **не мешает
+offline PWA**: эти заголовки управляют HTTP-кэшем браузера, а service worker
+читает ассеты из отдельного Cache Storage. Хэшированные ассеты можно отдавать
+с `max-age=31536000, immutable`.
+
+## Offline PWA
+
+Flutter 3.50 генерирует только шунт-воркер `flutter_service_worker.js`, который
+сам себя разрегистрирует. Кэширующий воркер лежит в `web/pwa_service_worker.js`:
+при установке он читает `precache_manifest.json`, складывает ассеты в Cache
+Storage, на `fetch` отдаёт кэш, а навигацию — network-first с fallback на
+`index.html`. Регистрация идёт из `web/index.html`, где регистрация
+legacy-воркера Flutter подавляется. Проверка: остановить сервер после первой
+загрузки и перезагрузить страницу — приложение должно открыться без сети.
+
 ## Гейт агента (каждое изменение)
 
 ```bash
@@ -91,7 +132,14 @@ flutter drive --target=test_driver/app_known_puzzle.dart -d linux
 - Web-флоу проверен в Chrome через `dhttpd`: стартовый экран → генерация →
   тапбар → экран настроек → `New Game → Reset` → возврат в игру, ошибок в
   консоли нет.
-- `flutter analyze` — 0 замечаний; `flutter test` — 81/81; сборки Linux и Web — ok.
+- `flutter analyze` — 0 замечаний; `flutter test` — 85/85; сборки Linux и Web — ok.
+- Offline проверен на `127.0.0.1:8093`: после остановки сервера страница
+  перезагрузилась и показала экран сложности из Cache Storage; registration
+  `pwa_service_worker.js` и controller активны.
 - В Chrome через dhttpd дополнительно проверено: `contextmenu` подавляется
   (`defaultPrevented=true`), правый клик по клетке открывает пикер, ошибок в
   консоли нет.
+- Активная доска сохраняется при каждом действии (`SudokuBackend` подписан на
+  `game.actionCompleted`) — санкционированное отличие от апстрима. Проверено
+  на свежем origin: до хода `localStorage` пуст, после одного хода сразу
+  появляется `flutter.savefile` без `pagehide`.
