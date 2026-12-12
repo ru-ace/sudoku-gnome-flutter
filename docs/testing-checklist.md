@@ -14,13 +14,16 @@ flutter run -d chrome
 
 **Для проверки PWA (релиз, сервис-воркер, install):**
 ```bash
-flutter build web --release
+flutter build web --release --web-content-hash
 dhttpd --path build/web --port 8089
 # или: python3 -m http.server 8000 -d build/web
 ```
+Финальные сборки и любая проверка service worker — только с `--web-content-hash`:
+без `precache_manifest.json` наш `pwa_service_worker.js` не устанавливается.
+`flutter build web --release` без флага — только для быстрой локальной проверки UI.
 Открыть `http://localhost:8089`. `file://.../index.html` не работает — нужен HTTP.
 `localhost` — безопасный контекст, поэтому service worker и install-промпт
-работают без HTTPS. Если раздаёте из подпапки: `flutter build web --release --base-href=/<путь>/`.
+работают без HTTPS. Если раздаёте из подпапки: `flutter build web --release --web-content-hash --base-href=/<путь>/`.
 
 После пересборки дhttpd может отдать закэшированный `main.dart.js`: обновите
 страницу с обходом кэша или откройте другой порт. Правки web агент завершает
@@ -88,7 +91,7 @@ legacy-воркера Flutter подавляется. Проверка: оста
 flutter analyze
 flutter test
 flutter build linux
-flutter build web --release
+flutter build web --release --web-content-hash
 ```
 
 Что должно быть покрыто тестами:
