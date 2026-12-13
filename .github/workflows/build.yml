@@ -200,7 +200,7 @@ jobs:
 
           %install
           rm -rf %{buildroot}
-          mkdir -p %{buildroot}/opt/sudoku
+          mkdir -p %{buildroot}/opt/sudoku %{buildroot}/usr/share/icons
           cp -a %{_sourcedir}/bundle/. %{buildroot}/opt/sudoku/
           install -Dm644 %{_sourcedir}/bundle/share/applications/tj.ace.sudoku.desktop \
             %{buildroot}/usr/share/applications/tj.ace.sudoku.desktop
