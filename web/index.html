@@ -115,7 +115,7 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    var sudokuCheckIntervalMs = 300000; // не чаще раза в 5 минут
+    var sudokuCheckIntervalMs = 86400000; // не чаще раза в сутки
     var sudokuToastMs = 5000;
 
     function sudokuShowToast(id, message) {
@@ -151,18 +151,35 @@
         return flutterRegister(url, { scope: './', updateViaCache: 'none' });
       }
 
-      var lastCheckAt = 0;
+      var lastCheckAt = 0; // fallback на сессию, если localStorage недоступен
       var updatePending = false;
+
+      function sudokuLastCheckAt() {
+        var stored = 0;
+        try {
+          stored =
+            Number(localStorage.getItem('sudoku-last-update-check') || 0) || 0;
+        } catch (_) {}
+        return Math.max(lastCheckAt, stored);
+      }
+
+      function sudokuRememberCheck(at) {
+        lastCheckAt = at;
+        try {
+          localStorage.setItem('sudoku-last-update-check', String(at));
+        } catch (_) {}
+      }
 
       async function checkForUpdate() {
         if (document.hidden || !navigator.onLine) return;
         var now = Date.now();
-        if (now - lastCheckAt < sudokuCheckIntervalMs) return;
-        lastCheckAt = now;
+        if (now - sudokuLastCheckAt() < sudokuCheckIntervalMs) return;
+        sudokuRememberCheck(now);
         try {
-          // precache_manifest.json не кэшируется воркером — в нём свежий хеш.
+          // precache_manifest.json не кэшируется воркером; no-cache даёт
+          // серверу возможность ответить 304 и экономит трафик.
           var response = await fetch('precache_manifest.json', {
-            cache: 'no-store',
+            cache: 'no-cache',
           });
           if (!response.ok) return;
           var manifest = await response.json();
@@ -198,33 +215,40 @@
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!updatePending) return;
         updatePending = false;
-        sessionStorage.setItem('sudoku-update-installed', '1');
         window.location.reload();
       });
 
-      function showInstalledToast() {
-        if (sessionStorage.getItem('sudoku-update-installed') !== '1') return;
-        sessionStorage.removeItem('sudoku-update-installed');
-        // После установки новый кэш уже содержит свежий version.json.
-        fetch('version.json', { cache: 'no-store' })
+      function checkInstalledVersion() {
+        // version.json берём из кэша SW: он соответствует реально
+        // запущенным ассетам, а не просто свежему файлу на сервере.
+        fetch('version.json')
           .then(function (response) {
             return response.ok ? response.json() : null;
           })
           .then(function (info) {
+            if (!info || !info.version) return;
+            var version = info.version;
+            var previous = null;
+            try {
+              previous = localStorage.getItem('sudoku-last-version');
+            } catch (_) {}
+            try {
+              localStorage.setItem('sudoku-last-version', version);
+            } catch (_) {}
+            // Первый запуск: просто запоминаем версию, без ложного «обновились».
+            if (!previous || previous === version) return;
             sudokuShowToast(
               'sudoku-update-done-toast',
-              info && info.version
-                ? 'New version ' + info.version + ' installed'
-                : 'Update installed',
+              'New version ' + version + ' installed',
             );
           })
           .catch(function () {
-            sudokuShowToast('sudoku-update-done-toast', 'Update installed');
+            // Нет сети/кэша — версию не меняем и toast не показываем.
           });
       }
 
       window.addEventListener('load', function () {
-        showInstalledToast();
+        checkInstalledVersion();
         checkForUpdate();
       });
       document.addEventListener('visibilitychange', function () {
