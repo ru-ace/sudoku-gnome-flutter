@@ -47,3 +47,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Screenshots from flutter drive are written to /tmp; do not commit root copies
+/sudoku_popover_*.png
