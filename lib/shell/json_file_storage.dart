@@ -47,7 +47,7 @@ class JsonFileSudokuStorage implements SudokuStorage {
         base = '$home$sep.local${sep}share';
       }
     }
-    return Directory('$base${sep}sudoku-gnome-port');
+    return Directory('$base${sep}sudoku-gnome-flutter');
   }
 
   File _file(String name) =>

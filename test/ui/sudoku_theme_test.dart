@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sudoku_port/core/settings.dart';
-import 'package:sudoku_port/ui/sudoku_theme.dart';
+import 'package:sudoku_gnome_flutter/core/settings.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
 
 Future<SudokuBoardTheme> _pumpTheme(
   WidgetTester tester, {

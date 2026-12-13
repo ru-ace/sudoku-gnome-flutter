@@ -2,19 +2,19 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sudoku_port/core/backend.dart';
-import 'package:sudoku_port/core/settings.dart';
-import 'package:sudoku_port/main.dart';
-import 'package:sudoku_port/shell/system_accent.dart';
-import 'package:sudoku_port/ui/sudoku_theme.dart';
+import 'package:sudoku_gnome_flutter/core/backend.dart';
+import 'package:sudoku_gnome_flutter/core/settings.dart';
+import 'package:sudoku_gnome_flutter/main.dart';
+import 'package:sudoku_gnome_flutter/shell/system_accent.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
 
 void main() {
   testWidgets('auto accent follows system accent events', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
 
-    const methodChannel = MethodChannel('sudoku_port/accent');
-    const eventChannel = EventChannel('sudoku_port/accent_changed');
+    const methodChannel = MethodChannel('sudoku_gnome_flutter/accent');
+    const eventChannel = EventChannel('sudoku_gnome_flutter/accent_changed');
     final messenger = TestWidgetsFlutterBinding.instance.defaultBinaryMessenger;
     late MockStreamHandlerEventSink sink;
 

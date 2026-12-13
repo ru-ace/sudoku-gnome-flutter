@@ -7,9 +7,10 @@ import 'package:pdf/pdf.dart';
 // ignore: depend_on_referenced_packages
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
-import 'package:sudoku_port/l10n/l10n.dart';
-import 'package:sudoku_port/ui/localized_labels.dart';
-import 'package:sudoku_port/ui/sudoku_theme.dart';
+import 'package:sudoku_gnome_flutter/l10n/l10n.dart';
+import 'package:sudoku_gnome_flutter/ui/localized_labels.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
+import 'package:sudoku_gnome_flutter/version.dart';
 
 import '../core/backend.dart';
 import '../core/board.dart';
@@ -322,6 +323,35 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                   settings.copyWith(highlightNumbers: v),
                 ),
               ),
+              const Divider(),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      appVersion,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '$portNotice\n${strings(context).aboutText}',
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    SelectableText(
+                      upstreamUrl,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
     );
   }
@@ -530,10 +560,21 @@ Future<void> showSudokuAboutDialog(BuildContext context) {
     context: context,
     builder: (context) => AboutDialog(
       applicationName: 'Sudoku',
-      applicationVersion: '0.1.0',
-      applicationLegalese:
-          'Port of GNOME Sudoku to Flutter/Dart.\n'
-          '${strings(context).aboutText}',
+      applicationVersion: appVersion,
+      applicationLegalese: '$portNotice\n${strings(context).aboutText}',
+      children: <Widget>[
+        Padding(
+          // applicationLegalese в AboutDialog имеет horizontal padding 24,
+          // children добавляются без него — повторяем отступ для выравнивания.
+          padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+          child: SelectableText(
+            upstreamUrl,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: Theme.of(context).colorScheme.primary,
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

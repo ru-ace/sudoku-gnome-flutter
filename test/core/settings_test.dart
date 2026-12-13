@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/enums.dart';
-import 'package:sudoku_port/core/settings.dart';
-import 'package:sudoku_port/shell/system_accent.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
+import 'package:sudoku_gnome_flutter/core/settings.dart';
+import 'package:sudoku_gnome_flutter/shell/system_accent.dart';
 
 void main() {
   test('defaults match org.gnome.Sudoku gschema', () {

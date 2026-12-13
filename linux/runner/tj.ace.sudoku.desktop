@@ -2,11 +2,11 @@
 Name=Sudoku
 Comment=Test yourself in the classic puzzle
 Keywords=magic;square;
-Exec=sudoku_port
-Icon=org.gnome.Sudoku
+Exec=sudoku_gnome_flutter
+Icon=tj.ace.sudoku
 Terminal=false
 Type=Application
 Categories=GNOME;GTK;Game;LogicGame;
 StartupNotify=true
-StartupWMClass=org.gnome.sudoku_port
+StartupWMClass=tj.ace.sudoku
 Version=1.0

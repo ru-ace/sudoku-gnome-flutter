@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- Сплошной белый фон на весь канвас -->
+  <rect width="128" height="128" fill="#FFFFFF" />
+
+  <!-- Линии сетки -->
+  <g stroke="#CBD5E1" stroke-width="2" stroke-linecap="round">
+    <line x1="44" y1="4" x2="44" y2="124" />
+    <line x1="84" y1="4" x2="84" y2="124" />
+    <line x1="4" y1="44" x2="124" y2="44" />
+    <line x1="4" y1="84" x2="124" y2="84" />
+  </g>
+
+  <!-- Выделенная ячейка -->
+  <rect x="48" y="48" width="32" height="32" rx="7" fill="#284EC4" />
+
+  <!-- Цифры -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+     font-size="25"
+     font-weight="700"
+     text-anchor="middle"
+     fill="#1E293B">
+    <text x="24" y="24" dy=".35em">5</text>
+    <text x="64" y="24" dy=".35em">3</text>
+    <text x="64" y="64" dy=".35em" fill="#FFFFFF">1</text>
+    <text x="104" y="64" dy=".35em">7</text>
+    <text x="24" y="104" dy=".35em">9</text>
+    <text x="104" y="104" dy=".35em">4</text>
+  </g>
+</svg>

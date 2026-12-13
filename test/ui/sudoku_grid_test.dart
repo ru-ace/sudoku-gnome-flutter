@@ -2,10 +2,10 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sudoku_port/core/backend.dart';
-import 'package:sudoku_port/core/enums.dart';
-import 'package:sudoku_port/ui/sudoku_grid.dart';
-import 'package:sudoku_port/ui/sudoku_theme.dart';
+import 'package:sudoku_gnome_flutter/core/backend.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_grid.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';

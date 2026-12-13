@@ -1,9 +1,9 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/board.dart';
-import 'package:sudoku_port/core/board_generator.dart';
-import 'package:sudoku_port/core/enums.dart';
+import 'package:sudoku_gnome_flutter/core/board.dart';
+import 'package:sudoku_gnome_flutter/core/board_generator.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
 
 /// Карта из origin/src/meson.build:30-37: qqwing-simple→easy и т.д.
 const List<({String path, DifficultyCategory difficulty})> _corpora = [

@@ -11,9 +11,9 @@
 import 'dart:io';
 
 import 'package:flutter_driver/flutter_driver.dart';
-import 'package:sudoku_port/core/board.dart';
-import 'package:sudoku_port/core/board_generator.dart';
-import 'package:sudoku_port/core/enums.dart' show Coord;
+import 'package:sudoku_gnome_flutter/core/board.dart';
+import 'package:sudoku_gnome_flutter/core/board_generator.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart' show Coord;
 import 'package:test/test.dart';
 
 import 'known_puzzle.dart';

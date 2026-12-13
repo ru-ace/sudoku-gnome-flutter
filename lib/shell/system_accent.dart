@@ -16,9 +16,9 @@ class SystemAccent {
   /// Последнее известное системное значение — синхронный доступ для UI.
   SudokuAccent get value => _value;
 
-  static const MethodChannel _method = MethodChannel('sudoku_port/accent');
+  static const MethodChannel _method = MethodChannel('sudoku_gnome_flutter/accent');
   static const EventChannel _events = EventChannel(
-    'sudoku_port/accent_changed',
+    'sudoku_gnome_flutter/accent_changed',
   );
 
   Future<SudokuAccent> current() async {

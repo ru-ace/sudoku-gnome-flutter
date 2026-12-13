@@ -1,7 +1,7 @@
 // Единый источник детерминированных данных для flutter drive:
 // статическое поле (пазл + seed + известные пустые клетки).
 // Чистый Dart — импортируется и таргетом приложения, и host-side тестами.
-import 'package:sudoku_port/core/enums.dart' show Coord;
+import 'package:sudoku_gnome_flutter/core/enums.dart' show Coord;
 
 class KnownPuzzle {
   static const String ascii =

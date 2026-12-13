@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/fastrand.dart';
+import 'package:sudoku_gnome_flutter/core/fastrand.dart';
 
 void main() {
   group('fastrand 2.5.0', () {

@@ -164,7 +164,7 @@ flutter drive --target=test_driver/app_known_puzzle.dart -d linux
 - Web-флоу проверен в Chrome через `dhttpd`: стартовый экран → генерация →
   тапбар → экран настроек → `New Game → Reset` → возврат в игру, ошибок в
   консоли нет.
-- `flutter analyze` — 0 замечаний; `flutter test` — 85/85; сборки Linux и Web — ok.
+- `flutter analyze` — 0 замечаний; `flutter test` — 90/90; сборки Linux и Web — ok.
 - Offline проверен на `127.0.0.1:8093`: после остановки сервера страница
   перезагрузилась и показала экран сложности из Cache Storage; registration
   `pwa_service_worker.js` и controller активны.

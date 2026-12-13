@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sudoku_port/l10n/l10n.dart';
+import 'package:sudoku_gnome_flutter/l10n/l10n.dart';
 
 import '../core/backend.dart';
 import 'dialogs.dart';

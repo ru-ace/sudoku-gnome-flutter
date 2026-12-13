@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sudoku_port/shell/storage_web.dart';
+import 'package:sudoku_gnome_flutter/shell/storage_web.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

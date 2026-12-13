@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/gestures.dart' show kSecondaryMouseButton;
 import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:integration_test/integration_test.dart';
-import 'package:sudoku_port/main.dart' as app;
+import 'package:sudoku_gnome_flutter/main.dart' as app;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();

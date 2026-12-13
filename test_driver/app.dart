@@ -1,4 +1,4 @@
-import 'package:sudoku_port/main.dart' as app;
+import 'package:sudoku_gnome_flutter/main.dart' as app;
 import 'package:flutter_driver/driver_extension.dart';
 
 void main() {

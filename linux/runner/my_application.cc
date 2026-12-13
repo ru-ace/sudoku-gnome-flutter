@@ -93,9 +93,9 @@ static void my_application_activate(GApplication* application) {
   // gtk_header_bar_set_show_close_button(header_bar, TRUE);
   // gtk_window_set_titlebar(window, GTK_WIDGET(header_bar));
 
-  gtk_window_set_title(window, "sudoku_port");
+  gtk_window_set_title(window, "sudoku-gnome-flutter");
   // Иконка из origin/data/application-icons (имя совпадает с desktop-файлом).
-  gtk_window_set_icon_name(window, "org.gnome.Sudoku");
+  gtk_window_set_icon_name(window, "tj.ace.sudoku");
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(
@@ -121,11 +121,11 @@ static void my_application_activate(GApplication* application) {
   FlBinaryMessenger* messenger =
       fl_engine_get_binary_messenger(fl_view_get_engine(view));
   FlStandardMethodCodec* codec = fl_standard_method_codec_new();
-  accent_method = fl_method_channel_new(messenger, "sudoku_port/accent",
+  accent_method = fl_method_channel_new(messenger, "sudoku_gnome_flutter/accent",
                                         FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(accent_method, accent_method_cb,
                                             nullptr, nullptr);
-  accent_events = fl_event_channel_new(messenger, "sudoku_port/accent_changed",
+  accent_events = fl_event_channel_new(messenger, "sudoku_gnome_flutter/accent_changed",
                                        FL_METHOD_CODEC(codec));
   fl_event_channel_set_stream_handlers(accent_events, accent_listen_cb,
                                        accent_cancel_cb, nullptr, nullptr);

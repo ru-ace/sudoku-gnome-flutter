@@ -3,9 +3,9 @@
 // picker_popover.rs `autohide: false` — клики вне поповера доходят до цели.
 import 'package:flutter/foundation.dart' show ValueKey;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/backend.dart';
-import 'package:sudoku_port/core/enums.dart';
-import 'package:sudoku_port/main.dart';
+import 'package:sudoku_gnome_flutter/core/backend.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
+import 'package:sudoku_gnome_flutter/main.dart';
 
 void main() {
   testWidgets('earmark mode button toggles mode even with picker open', (

@@ -4,10 +4,10 @@ project(runner LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "sudoku_port")
+set(BINARY_NAME "sudoku_gnome_flutter")
 # The unique GTK application identifier for this application. See:
 # https://wiki.gnome.org/HowDoI/ChooseApplicationID
-set(APPLICATION_ID "org.gnome.sudoku_port")
+set(APPLICATION_ID "tj.ace.sudoku")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
@@ -113,13 +113,13 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
    COMPONENT Runtime)
 
 # Application icon and desktop entry, sourced from origin/data/application-icons.
-install(FILES "${PROJECT_SOURCE_DIR}/runner/res/org.gnome.Sudoku.svg"
+install(FILES "${PROJECT_SOURCE_DIR}/runner/res/tj.ace.sudoku.svg"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/scalable/apps"
   COMPONENT Runtime)
-install(FILES "${PROJECT_SOURCE_DIR}/runner/res/org.gnome.Sudoku-symbolic.svg"
+install(FILES "${PROJECT_SOURCE_DIR}/runner/res/tj.ace.sudoku-symbolic.svg"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/symbolic/apps"
   COMPONENT Runtime)
-install(FILES "${PROJECT_SOURCE_DIR}/runner/org.gnome.sudoku_port.desktop"
+install(FILES "${PROJECT_SOURCE_DIR}/runner/tj.ace.sudoku.desktop"
   DESTINATION "${CMAKE_INSTALL_PREFIX}/share/applications"
   COMPONENT Runtime)
 

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/board.dart';
-import 'package:sudoku_port/core/enums.dart';
-import 'package:sudoku_port/core/game.dart';
+import 'package:sudoku_gnome_flutter/core/board.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
+import 'package:sudoku_gnome_flutter/core/game.dart';
 
 const List<String> _solvedRows = [
   '534678912',

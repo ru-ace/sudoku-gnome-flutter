@@ -5,8 +5,8 @@
 // test_driver/known_puzzle.dart — случайная генерация недопустима.
 import 'package:flutter_driver/driver_extension.dart';
 import 'package:material_ui/material_ui.dart' show runApp;
-import 'package:sudoku_port/core/backend.dart';
-import 'package:sudoku_port/main.dart' as app;
+import 'package:sudoku_gnome_flutter/core/backend.dart';
+import 'package:sudoku_gnome_flutter/main.dart' as app;
 
 import 'known_puzzle.dart';
 

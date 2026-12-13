@@ -1,5 +1,5 @@
 ---
-summary: "Testing and screenshot rules for sudoku-gnome-port. Screenshots ONLY via flutter drive using the static-puzzle target; unit/integration tests cover logic and widget behavior."
+summary: "Testing and screenshot rules for sudoku-gnome-flutter. Screenshots ONLY via flutter drive using the static-puzzle target; unit/integration tests cover logic and widget behavior."
 sources:
   - ../../AGENTS.md
   - ../../test_driver/known_puzzle.dart

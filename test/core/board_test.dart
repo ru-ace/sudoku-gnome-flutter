@@ -1,8 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sudoku_port/core/board.dart';
-import 'package:sudoku_port/core/enums.dart';
+import 'package:sudoku_gnome_flutter/core/board.dart';
+import 'package:sudoku_gnome_flutter/core/enums.dart';
 
 const List<String> _puzzleRows = [
   '530070000',
