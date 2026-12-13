@@ -67,6 +67,9 @@ produces `precache_manifest.json`, which the service worker needs.
   intentionally relaxed.
 - Web/PWA adds `MobileShell`, an offline service worker with hash-versioned
   registration, and a boot splash.
+- Web/PWA checks for updates on resume (at most once every 5 minutes) and shows
+  a yellow "downloading" toast followed by a green toast with the installed
+  version.
 - The active board is saved on every change instead of only on the upstream
   autosave schedule.
 - Picker digit size follows the zoom level, and the "Paused" label matches the

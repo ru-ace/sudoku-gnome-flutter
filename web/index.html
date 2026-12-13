@@ -77,6 +77,24 @@
     @media (prefers-reduced-motion: reduce) {
       .sudoku-boot-spinner { animation-duration: 2400ms; }
     }
+    /* Уведомления об обновлении: сверху, поверх заголовка, не тронь тачбар. */
+    .sudoku-toast {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10000;
+      box-sizing: border-box;
+      display: none;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+      text-align: center;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #000;
+    }
+    #sudoku-update-toast { background: #ffeb3b; }
+    #sudoku-update-done-toast { background: #8ff0a4; }
   </style>
 </head>
 <body>
@@ -84,6 +102,10 @@
     <div class="sudoku-boot-spinner" aria-hidden="true"></div>
     <span>Loading…</span>
   </div>
+  <div id="sudoku-update-toast" class="sudoku-toast" role="status" aria-live="polite">
+    New version found — downloading…
+  </div>
+  <div id="sudoku-update-done-toast" class="sudoku-toast" role="status" aria-live="polite"></div>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -93,9 +115,27 @@
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
   <script>
-    // Flutter 3.50 регистрирует шунт-воркер, который сам себя удаляет.
-    // Глушим его и ставим собственный кэширующий воркер.
+    var sudokuCheckIntervalMs = 300000; // не чаще раза в 5 минут
+    var sudokuToastMs = 5000;
+
+    function sudokuShowToast(id, message) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (message) el.textContent = message;
+      el.style.display = 'block';
+      window.setTimeout(function () {
+        el.style.display = 'none';
+      }, sudokuToastMs);
+    }
+
+    function sudokuVersionFromUrl(url) {
+      var match = /[?&]v=([^&]+)/.exec(String(url || ''));
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
     if ('serviceWorker' in navigator) {
+      // Flutter 3.50 регистрирует шунт-воркер, который сам себя удаляет.
+      // Глушим его и ставим собственный кэширующий воркер.
       const flutterRegister = navigator.serviceWorker.register.bind(
         navigator.serviceWorker,
       );
@@ -108,32 +148,89 @@
       function registerPwaWorker(version) {
         var url = 'pwa_service_worker.js' +
           (version ? '?v=' + encodeURIComponent(version) : '');
-        return flutterRegister(url, { scope: './' });
+        return flutterRegister(url, { scope: './', updateViaCache: 'none' });
       }
-      window.addEventListener('load', function () {
-        // precache_manifest.json не кэшируется воркером, поэтому здесь всегда
-        // свежий хеш entrypoint'а. Смена хеша меняет URL регистрации — браузер
-        // ставит новый воркер, install наполняет новый кэш, activate чистит
-        // старые. На той же версии URL не меняется: ассеты остаются из кэша.
-        fetch('precache_manifest.json', { cache: 'no-store' })
+
+      var lastCheckAt = 0;
+      var updatePending = false;
+
+      async function checkForUpdate() {
+        if (document.hidden || !navigator.onLine) return;
+        var now = Date.now();
+        if (now - lastCheckAt < sudokuCheckIntervalMs) return;
+        lastCheckAt = now;
+        try {
+          // precache_manifest.json не кэшируется воркером — в нём свежий хеш.
+          var response = await fetch('precache_manifest.json', {
+            cache: 'no-store',
+          });
+          if (!response.ok) return;
+          var manifest = await response.json();
+          var entries = manifest && manifest.entries ? manifest.entries : [];
+          var main = entries.find(function (entry) {
+            return String(entry.url).indexOf('main.dart.') === 0;
+          });
+          if (!main || !main.hash) return;
+          var registrations = await navigator.serviceWorker.getRegistrations();
+          var active = registrations[0] &&
+            ((registrations[0].active && registrations[0].active.scriptURL) ||
+             (registrations[0].installing &&
+              registrations[0].installing.scriptURL));
+          if (sudokuVersionFromUrl(active) === main.hash) return;
+
+          // Сначала уведомление, затем в следующем кадре — скачка.
+          sudokuShowToast('sudoku-update-toast');
+          window.requestAnimationFrame(function () {
+            registerPwaWorker(main.hash)
+              .then(function () {
+                updatePending = true;
+              })
+              .catch(function (error) {
+                console.warn('PWA service worker registration failed', error);
+              });
+          });
+        } catch (_) {
+          // Офлайн, captive portal, прерванная загрузка: тихо остаёмся
+          // на текущей версии, не меняем registration и не делаем reload.
+        }
+      }
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!updatePending) return;
+        updatePending = false;
+        sessionStorage.setItem('sudoku-update-installed', '1');
+        window.location.reload();
+      });
+
+      function showInstalledToast() {
+        if (sessionStorage.getItem('sudoku-update-installed') !== '1') return;
+        sessionStorage.removeItem('sudoku-update-installed');
+        // После установки новый кэш уже содержит свежий version.json.
+        fetch('version.json', { cache: 'no-store' })
           .then(function (response) {
             return response.ok ? response.json() : null;
           })
-          .then(function (manifest) {
-            var entries = manifest && manifest.entries ? manifest.entries : [];
-            var main = entries.find(function (entry) {
-              return String(entry.url).indexOf('main.dart.') === 0;
-            });
-            return registerPwaWorker(main ? main.hash : '');
+          .then(function (info) {
+            sudokuShowToast(
+              'sudoku-update-done-toast',
+              info && info.version
+                ? 'New version ' + info.version + ' installed'
+                : 'Update installed',
+            );
           })
           .catch(function () {
-            // Сборка без --web-content-hash: манифеста нет.
-            return registerPwaWorker('');
-          })
-          .catch(function (error) {
-            console.warn('PWA service worker registration failed', error);
+            sudokuShowToast('sudoku-update-done-toast', 'Update installed');
           });
+      }
+
+      window.addEventListener('load', function () {
+        showInstalledToast();
+        checkForUpdate();
       });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) checkForUpdate();
+      });
+      window.addEventListener('pageshow', checkForUpdate);
     }
   </script>
   <script>
