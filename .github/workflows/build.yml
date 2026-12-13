@@ -1,0 +1,399 @@
+name: build
+
+on:
+  push:
+    branches: [master]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.50.2'
+  FLUTTER_SUPPRESS_ANALYTICS: true
+
+jobs:
+  verify:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+  linux:
+    name: Linux bundle and packages (${{ matrix.arch }})
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: ubuntu-24.04
+            flutter_arch: x64
+            deb_arch: amd64
+            rpm_arch: x86_64
+            tgz_arch: x86_64
+            elf_arch: x86-64
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+            flutter_arch: arm64
+            deb_arch: arm64
+            rpm_arch: aarch64
+            tgz_arch: aarch64
+            elf_arch: 'ARM aarch64'
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Set up Flutter (x64)
+        if: matrix.arch == 'x64'
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - uses: actions/cache@v4
+        if: matrix.arch == 'arm64'
+        id: flutter-arm64-cache
+        with:
+          path: |
+            ${{ github.workspace }}/flutter-sdk
+            ~/.pub-cache
+          key: ${{ runner.os }}-arm64-flutter-${{ env.FLUTTER_VERSION }}-${{ hashFiles('pubspec.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-arm64-flutter-${{ env.FLUTTER_VERSION }}-
+
+      # Flutter publishes only an x64 SDK archive, so flutter-action cannot
+      # install it on arm64 hosts. A shallow clone of the stable tag bootstraps
+      # an arm64 Dart SDK and engine artifacts on first run.
+      - name: Set up Flutter (arm64)
+        if: matrix.arch == 'arm64'
+        run: |
+          FLUTTER_BIN="$GITHUB_WORKSPACE/flutter-sdk/bin/flutter"
+          if [ ! -x "$FLUTTER_BIN" ]; then
+            git clone --depth 1 --branch "$FLUTTER_VERSION" \
+              https://github.com/flutter/flutter.git flutter-sdk
+          fi
+          "$FLUTTER_BIN" --version
+          echo "$GITHUB_WORKSPACE/flutter-sdk/bin" >> "$GITHUB_PATH"
+
+      - name: Install build and packaging dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev \
+            dpkg-dev rpm
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Linux release bundle
+        run: flutter build linux --release
+
+      - name: Read version
+        run: |
+          VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Create tgz
+        run: |
+          tar -czf "sudoku-${VERSION}-${{ matrix.tgz_arch }}.tar.gz" \
+            -C build/linux/${{ matrix.flutter_arch }}/release bundle
+          test -f "sudoku-${VERSION}-${{ matrix.tgz_arch }}.tar.gz"
+
+      - name: Prepare packaging source
+        run: |
+          rm -rf pkgsrc
+          cp -a build/linux/${{ matrix.flutter_arch }}/release/bundle pkgsrc
+          sed -i 's|^Exec=.*|Exec=/opt/sudoku/sudoku_gnome_flutter|' \
+            pkgsrc/share/applications/tj.ace.sudoku.desktop
+
+      - name: Create deb
+        run: |
+          DEB_ROOT="debroot/sudoku_${VERSION}-1_${{ matrix.deb_arch }}"
+          mkdir -p "$DEB_ROOT/DEBIAN" \
+                   "$DEB_ROOT/opt/sudoku" \
+                   "$DEB_ROOT/usr/share/applications" \
+                   "$DEB_ROOT/usr/share/icons/hicolor"
+          cp -a pkgsrc/sudoku_gnome_flutter pkgsrc/lib pkgsrc/data \
+            "$DEB_ROOT/opt/sudoku/"
+          cp pkgsrc/share/applications/tj.ace.sudoku.desktop \
+            "$DEB_ROOT/usr/share/applications/"
+          cp -a pkgsrc/share/icons/hicolor/. \
+            "$DEB_ROOT/usr/share/icons/hicolor/"
+
+          cat > "$DEB_ROOT/DEBIAN/control" <<EOF
+          Package: sudoku
+          Version: ${VERSION}-1
+          Section: games
+          Priority: optional
+          Architecture: ${{ matrix.deb_arch }}
+          Depends: libc6, libstdc++6, libgtk-3-0, libglib2.0-0, libpango-1.0-0, libcairo2, libatk1.0-0, libgdk-pixbuf-2.0-0, libepoxy0, libwayland-client0, libx11-6
+          Maintainer: sudoku-gnome-flutter contributors
+          Homepage: https://github.com/ru-ace/sudoku-gnome-flutter
+          Description: GNOME Sudoku port to Flutter/Dart
+           A cross-platform port of GNOME Sudoku with the original game logic,
+           a Linux desktop shell, web/PWA and Android targets.
+          EOF
+
+          cat > "$DEB_ROOT/DEBIAN/postinst" <<'EOF'
+          #!/bin/sh
+          set -e
+          update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+          gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+          EOF
+
+          cat > "$DEB_ROOT/DEBIAN/postrm" <<'EOF'
+          #!/bin/sh
+          set -e
+          update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
+          gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+          EOF
+
+          chmod 0755 "$DEB_ROOT/DEBIAN/postinst" "$DEB_ROOT/DEBIAN/postrm"
+          dpkg-deb --build --root-owner-group "$DEB_ROOT" \
+            "sudoku_${VERSION}-1_${{ matrix.deb_arch }}.deb"
+          test -f "sudoku_${VERSION}-1_${{ matrix.deb_arch }}.deb"
+
+      - name: Create rpm
+        run: |
+          mkdir -p rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
+          cp -a pkgsrc rpmbuild/SOURCES/bundle
+
+          cat > rpmbuild/SPECS/sudoku.spec <<EOF
+          Name:           sudoku
+          Version:        ${VERSION}
+          Release:        1%{?dist}
+          Summary:        GNOME Sudoku port to Flutter/Dart
+          License:        GPL-3.0-or-later
+          BuildArch:      ${{ matrix.rpm_arch }}
+          Requires:       gtk3
+
+          %description
+          A cross-platform port of GNOME Sudoku with the original game logic,
+          a Linux desktop shell, web/PWA and Android targets.
+
+          %install
+          rm -rf %{buildroot}
+          mkdir -p %{buildroot}/opt/sudoku
+          cp -a %{_sourcedir}/bundle/. %{buildroot}/opt/sudoku/
+          install -Dm644 %{_sourcedir}/bundle/share/applications/tj.ace.sudoku.desktop \
+            %{buildroot}/usr/share/applications/tj.ace.sudoku.desktop
+          cp -a %{_sourcedir}/bundle/share/icons/hicolor \
+            %{buildroot}/usr/share/icons/
+
+          %post
+          update-desktop-database /usr/share/applications >/dev/null 2>&1 || :
+          gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || :
+
+          %files
+          /opt/sudoku
+          /usr/share/applications/tj.ace.sudoku.desktop
+          /usr/share/icons/hicolor
+
+          %changelog
+          * Sun Dec 13 2026 sudoku-gnome-flutter contributors
+          - Package version ${VERSION}
+          EOF
+
+          rpmbuild -bb --define "_topdir $GITHUB_WORKSPACE/rpmbuild" \
+            rpmbuild/SPECS/sudoku.spec
+          cp rpmbuild/RPMS/${{ matrix.rpm_arch }}/sudoku-${VERSION}-1*.rpm \
+            "sudoku-${VERSION}-1.${{ matrix.rpm_arch }}.rpm"
+          test -f "sudoku-${VERSION}-1.${{ matrix.rpm_arch }}.rpm"
+
+      - name: Verify Linux artifacts
+        run: |
+          TGZ="sudoku-${VERSION}-${{ matrix.tgz_arch }}.tar.gz"
+          DEB="sudoku_${VERSION}-1_${{ matrix.deb_arch }}.deb"
+          RPM="sudoku-${VERSION}-1.${{ matrix.rpm_arch }}.rpm"
+
+          tar -tzf "$TGZ" | grep -q '^bundle/sudoku_gnome_flutter$'
+          test -x pkgsrc/sudoku_gnome_flutter
+          file pkgsrc/sudoku_gnome_flutter | grep -q '${{ matrix.elf_arch }}'
+          grep -q "\"version\":\"${VERSION}\"" \
+            pkgsrc/data/flutter_assets/version.json
+
+          test "$(dpkg-deb -f "$DEB" Package)" = sudoku
+          test "$(dpkg-deb -f "$DEB" Version)" = "${VERSION}-1"
+          test "$(dpkg-deb -f "$DEB" Architecture)" = "${{ matrix.deb_arch }}"
+          rm -rf debcheck
+          dpkg-deb -x "$DEB" debcheck
+          grep -q '^Exec=/opt/sudoku/sudoku_gnome_flutter$' \
+            debcheck/usr/share/applications/tj.ace.sudoku.desktop
+
+          test "$(rpm -qp --qf '%{NAME}' "$RPM")" = sudoku
+          test "$(rpm -qp --qf '%{VERSION}' "$RPM")" = "${VERSION}"
+          test "$(rpm -qp --qf '%{ARCH}' "$RPM")" = "${{ matrix.rpm_arch }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages-${{ matrix.arch }}
+          path: |
+            sudoku-*.tar.gz
+            sudoku-*.deb
+            sudoku-*.rpm
+          if-no-files-found: error
+
+  web:
+    name: Web PWA
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build web with content hashes
+        run: flutter build web --release --web-content-hash
+
+      - name: Verify web artifacts
+        run: |
+          VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
+          for f in index.html flutter_bootstrap.js pwa_service_worker.js \
+                   precache_manifest.json version.json; do
+            test -f "build/web/$f"
+          done
+          grep -q "\"version\":\"${VERSION}\"" build/web/version.json
+          grep -q 'main.dart\..*\.js' build/web/precache_manifest.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web
+          path: build/web
+          if-no-files-found: error
+
+  android:
+    name: Android APK
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Configure Android SDK
+        run: |
+          ANDROID_HOME="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          if [ -z "$ANDROID_HOME" ]; then
+            echo "ANDROID_HOME is not set on the runner" >&2
+            exit 1
+          fi
+          echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
+          flutter config --android-sdk="$ANDROID_HOME"
+          yes | flutter doctor --android-licenses || true
+          flutter doctor -v
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('pubspec.lock', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+
+      - name: Get dependencies
+        run: flutter pub get
+
+      - name: Build Android release APK
+        run: flutter build apk --release
+
+      - name: Verify Android APK
+        run: |
+          VERSION="$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)"
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          AAPT="$(find "$ANDROID_HOME/build-tools" -type f -name aapt | sort -V | tail -1)"
+          test -n "$AAPT"
+          "$AAPT" dump badging "$APK" | grep -q "package: name='tj.ace.sudoku'"
+          "$AAPT" dump badging "$APK" | grep -q "versionName='${VERSION}'"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [verify, linux, web, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Prepare release files and notes
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          mkdir -p release
+          cp artifacts/linux-packages-*/* release/
+          cp artifacts/android-apk/app-release.apk \
+            "release/sudoku-${VERSION}-android.apk"
+          tar -czf "release/sudoku-${VERSION}-web.tar.gz" \
+            -C artifacts/web .
+          sed -n "/^## \\[${VERSION}\\]/,/^## /p" CHANGELOG.md \
+            | sed '1d;$d' > notes.md
+          test -n "$(ls -A release)"
+
+      - name: Publish or update release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ -s notes.md ]; then
+            NOTES=(--notes-file notes.md)
+          else
+            NOTES=(--generate-notes)
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" release/* --clobber
+          else
+            gh release create "$TAG" release/* \
+              --title "$TAG" "${NOTES[@]}"
+          fi
