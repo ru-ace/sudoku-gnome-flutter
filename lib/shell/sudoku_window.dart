@@ -211,6 +211,12 @@ class _SudokuWindowState extends State<SudokuWindow> {
       return KeyEventResult.ignored;
     }
 
+    // Глобальные клавиатурные шорткаты — только DesktopShell.
+    // MobileShell (Android/iOS/PWA) не экспонирует меню и горячие клавиши.
+    if (widget.mobileShell ?? useMobileShell) {
+      return KeyEventResult.ignored;
+    }
+
     final key = event.logicalKey;
     final ctrl = HardwareKeyboard.instance.isControlPressed;
     final shift = HardwareKeyboard.instance.isShiftPressed;

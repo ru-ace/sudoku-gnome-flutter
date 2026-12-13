@@ -5,3 +5,4 @@
 - [decisions/](decisions/) — решения по стеку и подходу к порту.
 - [concepts/](concepts/) — домен и сквозные понятия GNOME Sudoku.
 - [entities/](entities/) — соответствие модулей апстрима и нового кода.
+- [tasks/](tasks/) — значимые этапы порта и follow-up (план, иконки, тестирование).

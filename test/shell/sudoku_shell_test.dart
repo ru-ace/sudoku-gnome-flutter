@@ -10,6 +10,7 @@ import 'package:sudoku_gnome_flutter/core/settings.dart';
 import 'package:sudoku_gnome_flutter/main.dart';
 import 'package:sudoku_gnome_flutter/shell/json_file_storage.dart';
 import 'package:sudoku_gnome_flutter/shell/sudoku_window.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_grid.dart';
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
@@ -459,6 +460,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('undo-button')), findsOneWidget);
       expect(backend.gameValue(const Coord(0, 0)), isNull);
+    });
+
+    testWidgets('global keyboard shortcuts are disabled', (tester) async {
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+
+      await tester.pumpWidget(
+        SudokuApp(
+          backend: backend,
+          mobileShell: true,
+          enableClipboardCheck: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      tester
+          .state<SudokuGridWidgetState>(find.byType(SudokuGridWidget))
+          .grabFocus();
+      await tester.pump();
+
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      final printHandled = await tester.sendKeyEvent(LogicalKeyboardKey.keyP);
+      final newGameHandled = await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      final menuHandled = await tester.sendKeyEvent(LogicalKeyboardKey.f10);
+
+      expect(printHandled, isFalse);
+      expect(newGameHandled, isFalse);
+      expect(menuHandled, isFalse);
+      expect(find.text('Print Multiple Puzzles'), findsNothing);
+      expect(find.byKey(const ValueKey('difficulty-reset')), findsNothing);
+      expect(find.text('New Game…'), findsNothing);
     });
 
     testWidgets('settings screen pauses the clock and resumes on pop', (

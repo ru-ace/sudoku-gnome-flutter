@@ -136,6 +136,10 @@ flutter build web --release --web-content-hash
 Правило проекта: снимки только через `flutter drive` (`driver.screenshot()`),
 новые drive-тесты — с статическим пазлом из `test_driver/known_puzzle.dart`
 и таргетом `test_driver/app_known_puzzle.dart` (`enableTimers: false`).
+Исключение — Android: визуальная проверка и снимки на устройстве/эмуляторе
+через `android screen capture` (скил `android-cli`), `android layout` — для
+JSON-дампа UI; правило `flutter drive` + статический пазл сохраняется для
+Linux/web и детерминированных drive-тестов на Android.
 
 Базовый прогон на Linux:
 ```bash

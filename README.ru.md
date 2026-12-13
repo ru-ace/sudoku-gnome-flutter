@@ -21,6 +21,8 @@ GNOME, зафиксированный на коммите
   `tj.ace.sudoku`, desktop-файл с иконкой `tj.ace.sudoku`.
 - **Web / PWA** — `MobileShell`, офлайн service worker с версионированной
   registration, стартовый сплеш для медленной первой загрузки.
+- **Android** — `MobileShell`, applicationId `tj.ace.sudoku`, иконка лаунчера
+  из SVG проекта (включая adaptive-вариант).
 
 ## Структура проекта
 
@@ -43,6 +45,7 @@ flutter analyze
 flutter test
 flutter build linux
 flutter build web --release --web-content-hash
+flutter build apk --release
 ```
 
 Для локального просмотра PWA:
@@ -74,6 +77,8 @@ dhttpd --path build/web --port 8089
   таймингам апстрима.
 - В `MobileShell` сброс — радио-пункт, применяемый через Start Game; в апстриме
   мобильного shell нет.
+- На Android тот же `MobileShell`; клавиатурные шорткаты остаются только в
+  DesktopShell.
 - Известные quirk'и апстрима, например `game_can_undo`, сохраняются, пока нет
   отдельной команды их изменить.
 - Версионирование независимое: проект начинается с 1.0.0, версия апстрима

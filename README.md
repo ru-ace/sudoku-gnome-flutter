@@ -21,6 +21,8 @@ This is an independent port and is not affiliated with GNOME.
   `tj.ace.sudoku`, desktop entry using the project icon `tj.ace.sudoku`.
 - **Web / PWA** — `MobileShell`, offline service worker with hash-versioned
   registration, boot splash for a slow first load.
+- **Android** — `MobileShell`, application ID `tj.ace.sudoku`, launcher icon
+  generated from the project SVG (including an adaptive variant).
 
 ## Project layout
 
@@ -43,6 +45,7 @@ flutter analyze
 flutter test
 flutter build linux
 flutter build web --release --web-content-hash
+flutter build apk --release
 ```
 
 For a local PWA preview:
@@ -75,6 +78,7 @@ produces `precache_manifest.json`, which the service worker needs.
   upstream styling and timing.
 - `MobileShell` shows a radio-style Reset applied via Start Game; upstream has
   no mobile shell.
+- Android uses the same `MobileShell`; keyboard shortcuts remain desktop-only.
 - Known upstream quirks, such as `game_can_undo`, are preserved unless changed
   by an explicit request.
 - Versioning is independent: this project starts at 1.0.0, while upstream is

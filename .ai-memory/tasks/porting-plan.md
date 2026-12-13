@@ -1,5 +1,5 @@
 ---
-summary: "Пошаговый план порта GNOME Sudoku на Flutter/Dart: каркас, чистое ядро, генератор, настройки, UI, Linux shell, Android, остальные платформы. Читать перед началом портирования."
+summary: "Пошаговый план порта GNOME Sudoku на Flutter/Dart: каркас, ядро, генератор, настройки, UI, Linux shell, web, Android (шаг 7 выполнен), остальные платформы. Читать перед портированием и при выборе следующего шага."
 sources:
   - ../../AGENTS.md
   - ../decisions/scope.md
@@ -43,8 +43,10 @@ sources:
 ## 6a. Web (PWA)
 Отдельный этап после Linux, до Android: MobileShell, conditional imports вместо `dart:io`, PWA-манифест и иконки, BigInt в `fastrand` для dart2js. Подробности — [../concepts/web-target.md](../concepts/web-target.md).
 
-## 7. Android
-Добавить платформу, адаптивный shell под мобильный экран (MobileShell), touch-эквиваленты пикеров/pencil/undo/redo. `core` и `ui` не меняются.
+## 7. Android — ВЫПОЛНЕНО
+Платформа добавлена (`flutter create --platforms=android --org tj.ace .`), адаптивный shell под мобильный экран (MobileShell) с тапбаром и touch-эквивалентами пикеров/pencil/undo/redo. `core` и `ui` не меняются. Детали, ловушки и проверки — [../concepts/android-target.md](../concepts/android-target.md); иконки — [platform-icons.md](platform-icons.md).
+
+Критерий подтверждён: `flutter analyze` — 0, `flutter test` — 92/92, `flutter build apk --debug` и `--release` ok, смоук на эмуляторе `pixel_agent`. Шаг 8 (macOS/Windows/iOS) начинать только после подтверждения пользователем; коммит — только по отдельной команде.
 
 ## 8. Остальные платформы
 macOS/Windows (десктопный shell) и iOS (мобильный shell) по той же схеме.

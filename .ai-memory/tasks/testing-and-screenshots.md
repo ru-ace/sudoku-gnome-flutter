@@ -1,5 +1,5 @@
 ---
-summary: "Testing and screenshot rules for sudoku-gnome-flutter. Screenshots ONLY via flutter drive using the static-puzzle target; unit/integration tests cover logic and widget behavior."
+summary: "Testing/screenshot rules: flutter drive + static puzzle is default; Android exception — android screen capture / android layout via android-cli. Unit/integration tests cover logic and widget behavior."
 sources:
   - ../../AGENTS.md
   - ../../test_driver/known_puzzle.dart
@@ -11,7 +11,7 @@ sources:
 # Testing & Screenshot Capture Guide
 
 ## Правила (обязательные)
-- **Скриншоты и визуальная проверка — только через `flutter drive`** (`driver.screenshot()`). Не использовать Spectacle/Grim/xdotool, `integration_test` или ручные снимки.
+- **Скриншоты и визуальная проверка — только через `flutter drive`** (`driver.screenshot()`); исключение — Android-таргет: снимки и визуальная проверка на устройстве/эмуляторе через `android screen capture` (скил `android-cli`), `android layout` — для JSON-дампа UI. Общее правило `flutter drive` + статический пазл сохраняется для Linux/web и детерминированных drive-тестов на Android. Не использовать Spectacle/Grim/xdotool или `integration_test` для снимков. Подробности — [../concepts/android-target.md](../concepts/android-target.md).
 - **Каждый новый drive-тест использует статическое поле** из `test_driver/known_puzzle.dart` и таргет `test_driver/app_known_puzzle.dart`. Случайная генерация и произвольный seed в drive-тестах недопустимы.
 - Статическое поле без таймера даёт байт-идентичные снимки одного состояния — это позволяет детектировать сдвиг кадра сравнением `Uint8List`.
 
