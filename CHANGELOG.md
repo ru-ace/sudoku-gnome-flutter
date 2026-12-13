@@ -5,6 +5,25 @@ All notable changes to this project are documented here. The format is based on
 follow the tags in this repository. The Flutter build number (`+1`) is not part
 of the public version.
 
+## [1.2.1] - 2026-12-13
+
+### Added
+
+- GitHub Actions workflow that analyzes, tests and builds Linux, web/PWA and
+  Android on pushes, pull requests and version tags.
+- Linux packages for x86-64 and arm64: tar.gz bundle, `.deb` and `.rpm`.
+- Automatic GitHub Release publishing on `v*` tags, with notes taken from the
+  matching CHANGELOG section and all build artifacts attached.
+- Artifact verification: package name/version/architecture, desktop `Exec`,
+  bundle `version.json`, web hash manifest, and APK package/version.
+
+### Fixed
+
+- RPM build failed because the icon destination directory was not created
+  before installing `hicolor`.
+- arm64 Linux builds use a native arm64 runner and a Flutter SDK shallow-cloned
+  from the stable tag, since no arm64 SDK archive is published.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added
@@ -96,6 +115,7 @@ the board UI, the Linux shell, localization, and the web/PWA target.
 - Completion animation and the trimmed quit dialog restored.
 - Popover positioning stabilized and drive tests pinned to a fixed puzzle.
 
+[1.2.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.1
 [1.2.0]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.0
 [1.1.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.1.1
 [1.1.0]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.1.0
