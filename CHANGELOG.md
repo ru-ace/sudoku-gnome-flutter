@@ -5,6 +5,31 @@ All notable changes to this project are documented here. The format is based on
 follow the tags in this repository. The Flutter build number (`+1`) is not part
 of the public version.
 
+## [1.2.2] - 2026-12-14
+
+### Added
+
+- Complete translations for 58 locales: every interface string, including
+  language/theme/accent settings and zoom levels, is now translated instead
+  of falling back to English. Existing translations were reviewed against
+  the English source and corrected where wrong.
+- Ellipsis is normalized to `…` in all reworked catalogs (no `...` remains).
+
+### Changed
+
+- Zoom level localization keys renamed to `zoomSmall`, `zoomMedium` and
+  `zoomLarge`, separated from the puzzle-difficulty `medium` key; ARB
+  descriptions now state the context explicitly. The `ZoomLevel` setting
+  values (`small`/`medium`/`large`) are unchanged.
+
+### Fixed
+
+- Russian zoom labels are now masculine (`Малый`/`Средний`/`Большой`,
+  agreeing with "масштаб") instead of feminine forms agreeing with
+  difficulty; similar context fixes in several other locales.
+- CI: Linux `.deb` packages match the artifact glob (`sudoku_*.deb`) and
+  are published in the release; they were missing from `v1.2.1` assets.
+
 ## [1.2.1] - 2026-12-13
 
 ### Added
@@ -115,6 +140,7 @@ the board UI, the Linux shell, localization, and the web/PWA target.
 - Completion animation and the trimmed quit dialog restored.
 - Popover positioning stabilized and drive tests pinned to a fixed puzzle.
 
+[1.2.2]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.2
 [1.2.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.1
 [1.2.0]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.0
 [1.1.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.1.1
