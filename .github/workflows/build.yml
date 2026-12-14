@@ -256,7 +256,7 @@ jobs:
           name: linux-packages-${{ matrix.arch }}
           path: |
             sudoku-*.tar.gz
-            sudoku-*.deb
+            sudoku_*.deb
             sudoku-*.rpm
           if-no-files-found: error
 
