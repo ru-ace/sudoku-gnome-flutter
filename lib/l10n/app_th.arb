@@ -1,6 +1,6 @@
 {
   "@@locale": "th",
-  "newGame": "เริ่มเกมใหม่...",
+  "newGame": "เริ่มเกมใหม่…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "บันทึกเป็น...",
+  "saveAs": "บันทึกเป็น…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "ส่งออก...",
+  "export": "ส่งออก…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "กลาง",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "ยาก",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "เปิด...",
+  "open": "เปิด…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -148,17 +148,21 @@
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "ระดับการซูม",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "เล็ก",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "กลาง",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "ใหญ่",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "คำเตือน",
   "@warnings": {
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "เติมตาราง 9×9 ให้ทุกแถว คอลัมน์ และบล็อก 3×3 มีตัวเลขตั้งแต่ 1 ถึง 9\n\n• คลิกเซลล์หรือกด Enter/Space เพื่อเปิดตัวเลือกตัวเลข\n• คลิกขวาหรือกด Ctrl ค้างไว้เพื่อเพิ่มตัวเลขที่จดไว้ (เครื่องหมายดินสอ)\n• กด E เพื่อสลับโหมดจดตัวเลข",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "พิมพ์เกมหลายเกม",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "จำนวนเกม",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "จำนวนเกมต่อหน้า",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "พิมพ์...",
+  "print": "พิมพ์…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "เปิดเกม",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "ป้อนเส้นทางไปยังไฟล์ .skp / .save หรือวางสตริงเกม:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "เส้นทางไฟล์",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "บันทึก",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "บันทึกเกมเป็น…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "ส่งออกเกม…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "ระดับกำหนดเอง",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,7 +400,7 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "เบา",
+  "themeLight": "สว่าง",
   "@themeLight": {
     "description": "Settings: Light"
   },
@@ -404,47 +408,47 @@
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "สีเน้น",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "น้ำเงิน",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "เขียวอมฟ้า",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "เขียว",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "เหลือง",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "ส้ม",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "แดง",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "ชมพู",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "ม่วง",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "สเลต",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "ตามระบบ",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

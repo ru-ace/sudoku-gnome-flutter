@@ -1,6 +1,6 @@
 {
   "@@locale": "hi",
-  "newGame": "नया खेल",
+  "newGame": "नया खेल…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -8,23 +8,23 @@
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "साझा करें",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "इस रूप में सहेजें…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "निर्यात करें…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "प्रिंट जनरेटर",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "पहेली",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
@@ -48,19 +48,19 @@
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "प्राथमिकताएं (P)",
+  "preferences": "प्राथमिकताएँ",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "कीबोर्ड शॉर्टकट (K)",
+  "keyboardShortcuts": "कीबोर्ड शॉर्टकट",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
-  "help": "सहायता (H)",
+  "help": "सहायता",
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
-  "aboutSudoku": "सुडोकू के बारे में (A)",
+  "aboutSudoku": "सुडोकू के बारे में",
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
@@ -68,19 +68,19 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "पहेली आयात करने में विफल, कृपया कोई मान्य सुडोकू पहेली दर्ज करें",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Cancel",
+  "cancel": "रद्द करें",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "फिर से प्रयास करें",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
-  "back": "पीछे (B)",
+  "back": "पीछे",
   "@back": {
     "description": "GNOME Sudoku string: Back"
   },
@@ -92,39 +92,39 @@
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "पहेली की कठिनाई चुनें",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "तदनुकूल (C)",
+  "custom": "कस्टम",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
-  "easy": "आसान (E)",
+  "easy": "आसान",
   "@easy": {
     "description": "GNOME Sudoku string: Easy"
   },
-  "medium": "मध्यम (M)",
+  "medium": "मध्यम",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
-  "hard": "कठिन (H)",
+  "hard": "कठिन",
   "@hard": {
     "description": "GNOME Sudoku string: Hard"
   },
-  "veryHard": "बहुत कठिन (V)",
+  "veryHard": "बहुत कठिन",
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "खोलें…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "साझा खेल शुरू करें",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
-  "startGame": "खेल शुरू करें (S)",
+  "startGame": "खेल शुरू करें",
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
@@ -132,63 +132,67 @@
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "टाइमर और उच्च स्कोर",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "चिह्न स्वचालित रूप से साफ करें (C)",
+  "automaticallyCleanEarmarks": "चिह्न स्वचालित रूप से साफ करें",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "दूसरे क्लिक पर संख्या चयनकर्ता (S)",
+  "numberPickerSecondClick": "दूसरे क्लिक पर संख्या चयनकर्ता",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "चिह्न संभावनाएं दिखाएं (P)",
+  "showEarmarkPossibilities": "चिह्न संभावनाएँ दिखाएँ",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
   "zoomLevel": "ज़ूम स्तर",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "छोटा",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "मध्यम",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
   },
-  "warnings": "चेतावनियां (W)",
+  "zoomLarge": "बड़ा",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "warnings": "चेतावनियाँ",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "दोहराव चेतावनियाँ",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "समाधान चेतावनियाँ",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "चिह्न चेतावनियां (E)",
+  "earmarkWarnings": "चिह्न चेतावनियाँ",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
-  "highlighter": "चिन्हांकनकर्ता (H)",
+  "highlighter": "चिन्हांकनकर्ता",
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "पंक्ति और स्तंभ को चिन्हांकित करें (R)",
+  "highlightRowAndColumn": "पंक्ति और स्तंभ को चिन्हांकित करें",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "ब्लॉक को चिन्हांकित करें (B)",
+  "highlightBlock": "ब्लॉक को चिन्हांकित करें",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "मेल खाती संख्याएं चिन्हांकित करें (N)",
+  "highlightMatchingNumbers": "मेल खाती संख्याएँ चिन्हांकित करें",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
@@ -244,11 +248,11 @@
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "वापस जाएँ",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
-  "quit": "बंद करें",
+  "quit": "बाहर निकलें",
   "@quit": {
     "description": "GNOME Sudoku string: Quit"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "9×9 ग्रिड को इस प्रकार भरें कि हर पंक्ति, स्तंभ और 3×3 ब्लॉक में 1 से 9 तक के अंक हों।\n\n• संख्या चयनकर्ता खोलने के लिए किसी कक्ष पर क्लिक करें या Enter/Space दबाएँ।\n• चिह्न (पेंसिल चिह्न) जोड़ने के लिए दायाँ-क्लिक करें या Ctrl दबाकर रखें।\n• चिह्न मोड चालू/बंद करने के लिए E दबाएँ।",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,11 +268,11 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "अनेक पहेलियां छापें (M)...",
+  "printMultiplePuzzles": "अनेक पहेलियाँ छापें",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "पहेलियों की संख्या",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
@@ -280,51 +284,51 @@
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "वर्तमान पहेली छापें",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "छापें…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "पहेली खोलें",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": ".skp / .save फ़ाइल का पथ दर्ज करें या पहेली स्ट्रिंग चिपकाएँ:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "फ़ाइल पथ",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "सहेजें",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "पहेली पूरी हुई!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "कठिनाई बदलें",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
-  "playAgain": "फिर से खेलें (A)",
+  "playAgain": "फिर से खेलें",
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "पहेली क्लिपबोर्ड पर कॉपी की गई",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "खेल को इस रूप में सहेजें…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "पहेली निर्यात करें…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -348,11 +352,11 @@
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "लॉक करें",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "अनलॉक करें",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "कस्टम कठिनाई",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "भाषा",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "थीम",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "स्वचालित",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "सिस्टम",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "हल्का",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "गहरा",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "ऐक्सेंट रंग",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "नीला",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "टील",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "हरा",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "पीला",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "नारंगी",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "लाल",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "गुलाबी",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "बैंगनी",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "स्लेट",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "सिस्टम के अनुसार",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

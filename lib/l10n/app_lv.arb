@@ -1,58 +1,58 @@
 {
   "@@locale": "lv",
-  "newGame": "New Game…",
+  "newGame": "Jauna spēle…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "Atiestatīt",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "Kopīgot",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "Saglabāt kā…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "Eksportēt…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "Drukas ģenerators",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "Mīkla",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
-  "zoom": "Zoom",
+  "zoom": "Tālummaiņa",
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Zoom Out",
+  "zoomOut": "Attālināt",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Zoom In",
+  "zoomIn": "Tuvināt",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Leave Fullscreen",
+  "leaveFullscreen": "Iziet no pilnekrāna režīma",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Fullscreen",
+  "fullscreen": "Pilnekrāns",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Preferences",
+  "preferences": "Iestatījumi",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "Keyboard Shortcuts",
+  "keyboardShortcuts": "Tastatūras saīsnes",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
@@ -68,15 +68,15 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "Neizdevās importēt mīklu, lūdzu ievadiet derīgu Sudoku mīklu",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Cancel",
+  "cancel": "Atcelt",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "Mēģināt vēlreiz",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
@@ -88,15 +88,15 @@
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
-  "selectDifficulty": "Spēles grūtība",
+  "selectDifficulty": "Izvēlēties grūtību",
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "Izvēlēties mīklas grūtību",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Custom",
+  "custom": "Pielāgota",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Vidēji",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Grūti",
   "@hard": {
@@ -116,11 +116,11 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "Atvērt…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "Sākt kopīgotu spēli",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
@@ -128,67 +128,71 @@
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "General",
+  "general": "Vispārīgi",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "Taimeris un labākie rezultāti",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "Automātiski notīrīt piezīmes",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "Skaitļu izvēlētājs ar otro klikšķi",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "Rādīt piezīmju iespējas",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "Tālummaiņas līmenis",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Mazs",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Vidējs",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Liels",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Brīdinājumi",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "Dublēšanas brīdinājumi",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "Risinājuma brīdinājumi",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Earmark Warnings",
+  "earmarkWarnings": "Piezīmju brīdinājumi",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
-  "highlighter": "Izgaismotājs",
+  "highlighter": "Izgaismošana",
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "Izgaismot rindu un kolonnu",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "Highlight Block",
+  "highlightBlock": "Izgaismot bloku",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "Izgaismot atbilstošos skaitļus",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
@@ -196,31 +200,31 @@
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Game",
+  "game": "Spēle",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "Gājiens",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "Piezīmes",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Clear Cell",
+  "clearCell": "Notīrīt šūnu",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "Skaitļu izvēlētājs",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "Piezīmju izvēlētājs",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "Piezīmju režīms",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -228,23 +232,23 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Undo",
+  "undo": "Atsaukt",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Redo",
+  "redo": "Atkārtot",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Zoom Reset",
+  "zoomReset": "Atiestatīt tālummaiņu",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
-  "window": "Window",
+  "window": "Logs",
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "Doties atpakaļ",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
@@ -252,11 +256,11 @@
   "@quit": {
     "description": "GNOME Sudoku string: Quit"
   },
-  "menu": "Menu",
+  "menu": "Izvēlne",
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Aizpildiet 9×9 režģi tā, lai katrā rindā, kolonnā un 3×3 blokā būtu cipari no 1 līdz 9.\n\n• Noklikšķiniet uz šūnas vai nospiediet Enter/Space, lai atvērtu skaitļu izvēlētāju.\n• Ar peles labo pogu noklikšķiniet vai turiet Ctrl, lai pievienotu piezīmes (atzīmes ar zīmuli).\n• Nospiediet E, lai pārslēgtu piezīmju režīmu.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,11 +268,11 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Drukāt vairākas mīklas...",
+  "printMultiplePuzzles": "Drukāt vairākas mīklas…",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Mīklu skaits",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
@@ -280,35 +284,35 @@
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "Drukāt pašreizējo mīklu",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "Drukāt…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Atvērt mīklu",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Ievadiet ceļu uz .skp / .save failu vai ielīmējiet mīklas virkni:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Faila ceļš",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Saglabāt",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "Mīkla pabeigta!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "Mainīt grūtību",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
@@ -316,19 +320,19 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "Mīkla nokopēta starpliktuvē",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Saglabāt spēli kā…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Eksportēt mīklu…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
-  "paused": "Paused",
+  "paused": "Pauzēta",
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
@@ -336,7 +340,7 @@
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Atcelt pēdējo atsaukšanu",
+  "redoAction": "Atkārtot darbību",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
@@ -348,15 +352,15 @@
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "Bloķēt",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Atbloķēt",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
-  "easyDifficulty": "Maza grūtība",
+  "easyDifficulty": "Viegla grūtība",
   "@easyDifficulty": {
     "description": "GNOME Sudoku string: Easy Difficulty"
   },
@@ -364,15 +368,15 @@
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Liela grūtība",
+  "hardDifficulty": "Grūta grūtība",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Ļoti liela grūtība",
+  "veryHardDifficulty": "Ļoti grūta grūtība",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Pielāgota grūtība",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Valoda",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Tēma",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Automātiski",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Sistēmas",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Gaiša",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Tumša",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Akcenta krāsa",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Zila",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Zilganzaļa",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Zaļa",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Dzeltena",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Oranža",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Sarkana",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Rozā",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Violeta",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Zilganpelēka",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Sekot sistēmai",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

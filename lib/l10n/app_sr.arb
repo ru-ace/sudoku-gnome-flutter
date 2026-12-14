@@ -1,6 +1,6 @@
 {
   "@@locale": "sr",
-  "newGame": "Нова игра...",
+  "newGame": "Нова игра…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,15 +12,15 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Сачувај као...",
+  "saveAs": "Сачувај као…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Извоз...",
+  "export": "Извоз…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Штампај генератора",
+  "printGenerator": "Генератор штампе",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
@@ -48,7 +48,7 @@
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Преференце",
+  "preferences": "Подешавања",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
@@ -96,7 +96,7 @@
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Произвољно",
+  "custom": "Прилагођена",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Средње",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Тешко",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Отвори...",
+  "open": "Отвори…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -136,7 +136,7 @@
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Самостално очисти забелешке",
+  "automaticallyCleanEarmarks": "Аутоматски очисти забелешке",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Ниво увећања",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Мало",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Средње",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Велико",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Упозорења",
   "@warnings": {
@@ -196,7 +200,7 @@
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Игрица",
+  "game": "Игра",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
@@ -236,7 +240,7 @@
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Врати увећање",
+  "zoomReset": "Ресетуј увећање",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Попуните мрежу 9×9 тако да сваки ред, колона и блок 3×3 садржи цифре од 1 до 9.\n\n• Кликните на поље или притисните Enter/Space да отворите бирач бројева.\n• Кликните десним тастером миша или држите Ctrl да додате забелешке (ознаке оловком).\n• Притисните E да укључите или искључите режим забелешки.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Штампај више слагалица",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Број слагалица",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Слагалица по страници",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Штампај...",
+  "print": "Штампај…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Отвори слагалицу",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Унесите путању до датотеке .skp / .save или налепите низ слагалице:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Путања до датотеке",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Сачувај",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -316,15 +320,15 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Слагалица је умножена у оставу",
+  "puzzleCopied": "Слагалица је копирана у клипборд",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Сачувај игру као…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Извези слагалицу…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -332,7 +336,7 @@
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Опозови радњу",
+  "undoAction": "Поништи радњу",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
@@ -340,7 +344,7 @@
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Репродукуј",
+  "play": "Играј",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Прилагођена тежина",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,55 +400,55 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Светлост",
+  "themeLight": "Светла",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Дарк",
+  "themeDark": "Тамна",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Боја акцента",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Плава",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Тиркизна",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Зелена",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Жута",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Наранџаста",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Црвена",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Ружичаста",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Љубичаста",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Сиво-плава",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Прати систем",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

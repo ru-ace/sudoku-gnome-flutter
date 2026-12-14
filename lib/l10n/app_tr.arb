@@ -1,6 +1,6 @@
 {
   "@@locale": "tr",
-  "newGame": "Yeni Oyun",
+  "newGame": "Yeni Oyun…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Farklı Kaydet",
+  "saveAs": "Farklı Kaydet…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Dışa Aktar",
+  "export": "Dışa Aktar…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Orta",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Zor",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Aç...",
+  "open": "Aç…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -136,7 +136,7 @@
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Ayraçları Kendiliğinden Temizle",
+  "automaticallyCleanEarmarks": "İşaretleri Otomatik Temizle",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
@@ -144,21 +144,25 @@
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Ayraç Olasılıklarını Göster",
+  "showEarmarkPossibilities": "İşaret Olasılıklarını Göster",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
   "zoomLevel": "Yakınlaştırma düzeyi",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Küçük",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Orta",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Büyük",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Uyarılar",
   "@warnings": {
@@ -172,7 +176,7 @@
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Ayraç Uyarıları",
+  "earmarkWarnings": "İşaret Uyarıları",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -204,7 +208,7 @@
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Ayraçlar",
+  "earmarks": "İşaretler",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
@@ -216,11 +220,11 @@
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Ayraç Seçici",
+  "earmarkPicker": "İşaret Seçici",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Ayraç Kipi",
+  "earmarkMode": "İşaret Kipi",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "9×9 ızgarayı, her satır, sütun ve 3×3 blokta 1'den 9'a kadar rakamlar olacak şekilde doldurun.\n\n• Sayı seçiciyi açmak için bir hücreye tıklayın veya Enter/Boşluk tuşuna basın.\n• İşaretler (kurşun kalem işaretleri) eklemek için sağ tıklayın veya Ctrl'yi basılı tutun.\n• İşaret Kipini açıp kapatmak için E'ye basın.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Birden Fazla Bulmacayı Yazdır",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Bulmaca sayısı",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Sayfa başına bulmaca",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Yazdır...",
+  "print": "Yazdır…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Bulmacayı Aç",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Bir .skp / .save dosyasına giden yolu girin veya bir bulmaca dizisi yapıştırın:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Dosya yolu",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Kaydet",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Oyunu Farklı Kaydet…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Bulmacayı Dışa Aktar…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Kilidi Aç",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Özel Zorluk",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,7 +400,7 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Işık",
+  "themeLight": "Açık",
   "@themeLight": {
     "description": "Settings: Light"
   },
@@ -404,47 +408,47 @@
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Vurgu rengi",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Mavi",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Turkuaz",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Yeşil",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Sarı",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Turuncu",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Kırmızı",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Pembe",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Mor",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Arduvaz",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Sistemi Takip Et",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

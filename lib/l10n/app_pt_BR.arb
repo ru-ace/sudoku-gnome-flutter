@@ -1,22 +1,22 @@
 {
   "@@locale": "pt_BR",
-  "newGame": "Novo jogo...",
+  "newGame": "Novo jogo…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Redefine",
+  "reset": "Redefinir",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Compartilha",
+  "share": "Compartilhar",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Salvar como...",
+  "saveAs": "Salvar como…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Exporta...",
+  "export": "Exportar…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -32,15 +32,15 @@
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Reduz a ampliação",
+  "zoomOut": "Reduzir a ampliação",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Aumenta a ampliação",
+  "zoomIn": "Aumentar a ampliação",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Sai da tela cheia",
+  "leaveFullscreen": "Sair da tela cheia",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
@@ -68,7 +68,7 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Falhou ao importar o quebra-cabeças, favor inserir um quebra-cabeças Sudoku válido",
+  "failedImport": "Falha ao importar o quebra-cabeça; insira um quebra-cabeça Sudoku válido",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
@@ -92,7 +92,7 @@
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Selecionar a dificuldade do jogo",
+  "selectPuzzleDifficulty": "Selecionar a dificuldade do quebra-cabeça",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Médio",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Difícil",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Abrir...",
+  "open": "Abrir…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -132,7 +132,7 @@
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Temporizador e pontuações",
+  "timerAndHighscores": "Temporizador e melhores pontuações",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Nível de ampliação",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Pequeno",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Médio",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Grande",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Avisos",
   "@warnings": {
@@ -188,7 +192,7 @@
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Realçar números de correspondência",
+  "highlightMatchingNumbers": "Realçar números correspondentes",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
@@ -200,7 +204,7 @@
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "Mover",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
@@ -208,7 +212,7 @@
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Limpa a célula",
+  "clearCell": "Limpar célula",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
@@ -228,15 +232,15 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Desfaz",
+  "undo": "Desfazer",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Refaz",
+  "redo": "Refazer",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Redefine a ampliação",
+  "zoomReset": "Redefinir ampliação",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
@@ -244,7 +248,7 @@
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Volta",
+  "goBack": "Voltar",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Preencha a grade 9×9 para que cada linha, coluna e bloco 3×3 contenha os dígitos de 1 a 9.\n\n• Clique em uma célula ou pressione Enter/Espaço para abrir o seletor de número.\n• Clique com o botão direito ou segure Ctrl para adicionar marcações (marcas a lápis).\n• Pressione E para alternar o modo de marcações.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Imprimir vários quebra-cabeças",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Número de quebra-cabeças",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Quebra-cabeças por página",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -280,31 +284,31 @@
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Imprime o jogo atual",
+  "printCurrentPuzzle": "Imprimir o quebra-cabeça atual",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Imprimir...",
+  "print": "Imprimir…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Abrir quebra-cabeça",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Insira um caminho para um arquivo .skp / .save ou cole uma sequência de quebra-cabeça:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Caminho do arquivo",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Salvar",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Jogo solucionado!",
+  "puzzleCompleted": "Quebra-cabeça concluído!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Salvar jogo como…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Exportar quebra-cabeça…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -332,11 +336,11 @@
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Desfaz sua última ação",
+  "undoAction": "Desfazer ação",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Refaz sua última ação",
+  "redoAction": "Refazer ação",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Desbloquear",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -364,15 +368,15 @@
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Dificuldade alta",
+  "hardDifficulty": "Dificuldade difícil",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Dificuldade muito alta",
+  "veryHardDifficulty": "Dificuldade muito difícil",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Dificuldade personalizada",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,7 +400,7 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Luz",
+  "themeLight": "Claro",
   "@themeLight": {
     "description": "Settings: Light"
   },
@@ -404,47 +408,47 @@
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Cor de destaque",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Azul",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Verde-azulado",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Verde",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Amarelo",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Laranja",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Vermelho",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Rosa",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Roxo",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Cinza-azulado",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Seguir o sistema",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

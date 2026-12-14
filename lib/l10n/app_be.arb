@@ -1,6 +1,6 @@
 {
   "@@locale": "be",
-  "newGame": "Новая гульня...",
+  "newGame": "Новая гульня…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Захаваць як...",
+  "saveAs": "Захаваць як…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Экспарт...",
+  "export": "Экспарт…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -96,7 +96,7 @@
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Свая галаваломка",
+  "custom": "Уласная",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Сярэдне",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Цяжка",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Адкрыць...",
+  "open": "Адкрыць…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Узровень маштабавання",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Малы",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Сярэдні",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Вялікі",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Папярэджанні",
   "@warnings": {
@@ -228,11 +232,11 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Адрабіць",
+  "undo": "Адмяніць",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Паўтарыць адробленае",
+  "redo": "Паўтарыць",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Запоўніце сетку 9×9 так, каб кожны радок, слупок і блок 3×3 утрымліваў лічбы ад 1 да 9.\n\n• Націсніце на клетку або націсніце Enter/Прагал, каб адкрыць выбар лічбаў.\n• Пстрыкніце правай кнопкай мышы або ўтрымлівайце Ctrl, каб дадаць паметкі (алоўкам).\n• Каб пераключыць рэжым паметак, націсніце E.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Надрукаваць некалькі галаваломак",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Колькасць галаваломак",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Колькасць галаваломак на старонцы",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,27 +288,27 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Друк...",
+  "print": "Друк…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Адкрыць галаваломку",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Укажыце шлях да файла .skp / .save або ўстаўце радок галаваломкі:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Шлях да файла",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Захаваць",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Гульня завершана!",
+  "puzzleCompleted": "Галаваломка разгадана!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
@@ -320,23 +324,23 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Захаваць гульню як…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Экспартаваць галаваломку…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
-  "paused": "Паўза",
+  "paused": "Прыпынена",
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Адрабіць апошняе дзеянне",
+  "undoAction": "Адмяніць апошняе дзеянне",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Паўтарыць скасаванае дзеянне",
+  "redoAction": "Паўтарыць адмененае дзеянне",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Разблакіраваць",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Уласная",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Мова",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Тэма",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Аўтаматычна",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Сістэма",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Светлая",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Цёмная",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Акцэнтны колер",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Сіні",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Бірузовы",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Зялёны",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Жоўты",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Аранжавы",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Чырвоны",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Ружовы",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Фіялетавы",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Сінявата-шэры",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Як у сістэме",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

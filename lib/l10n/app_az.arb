@@ -1,58 +1,58 @@
 {
   "@@locale": "az",
-  "newGame": "New Game…",
+  "newGame": "Yeni oyun…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "Sıfırla",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "Paylaş",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "Kimi yadda saxla…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "İxrac et…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "Çap generatoru",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "Tapmaca",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
-  "zoom": "Zoom",
+  "zoom": "Yaxınlaşdırma",
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Zoom Out",
+  "zoomOut": "Uzaqlaşdır",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Zoom In",
+  "zoomIn": "Yaxınlaşdır",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Leave Fullscreen",
+  "leaveFullscreen": "Tam ekrandan çıx",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Fullscreen",
+  "fullscreen": "Tam ekran",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Preferences",
+  "preferences": "Parametrlər",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "Keyboard Shortcuts",
+  "keyboardShortcuts": "Klaviatura qısayolları",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
@@ -60,27 +60,27 @@
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
-  "aboutSudoku": "About Sudoku",
+  "aboutSudoku": "Sudoku haqqında",
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
-  "mainMenu": "Main Menu",
+  "mainMenu": "Əsas menyu",
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "Tapmacanı idxal etmək alınmadı, zəhmət olmasa düzgün Sudoku tapmacası daxil edin",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Cancel",
+  "cancel": "Ləğv et",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "Yenidən cəhd et",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
-  "back": "Back",
+  "back": "Geri",
   "@back": {
     "description": "GNOME Sudoku string: Back"
   },
@@ -88,175 +88,179 @@
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
-  "selectDifficulty": "Select Difficulty",
+  "selectDifficulty": "Çətinliyi seçin",
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "Tapmaca çətinliyini seçin",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Custom",
+  "custom": "Xüsusi",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
-  "easy": "Easy",
+  "easy": "Asan",
   "@easy": {
     "description": "GNOME Sudoku string: Easy"
   },
   "medium": "Orta",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
-  "hard": "Hard",
+  "hard": "Çətin",
   "@hard": {
     "description": "GNOME Sudoku string: Hard"
   },
-  "veryHard": "Very Hard",
+  "veryHard": "Çox çətin",
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "Aç…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "Birgə oyuna başla",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
-  "startGame": "Start Game",
+  "startGame": "Oyuna başla",
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "General",
+  "general": "Ümumi",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "Taymer və ən yaxşı nəticələr",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "Qeydləri avtomatik təmizlə",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "İkinci klikdə rəqəm seçimi",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "Qeyd imkanlarını göstər",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "Yaxınlaşdırma səviyyəsi",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Kiçik",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Orta",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
   },
-  "warnings": "Warnings",
+  "zoomLarge": "Böyük",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "warnings": "Xəbərdarlıqlar",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "Təkrar xəbərdarlıqları",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "Həll xəbərdarlıqları",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Earmark Warnings",
+  "earmarkWarnings": "Qeyd xəbərdarlıqları",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
-  "highlighter": "Highlighter",
+  "highlighter": "Vurğulama",
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "Sətri və sütunu vurğula",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "Highlight Block",
+  "highlightBlock": "Bloku vurğula",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "Uyğun rəqəmləri vurğula",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
-  "close": "Close",
+  "close": "Bağla",
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Game",
+  "game": "Oyun",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "Hərəkət",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "Qeydlər",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Clear Cell",
+  "clearCell": "Xananı təmizlə",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "Rəqəm seçimi",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "Qeyd seçimi",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "Qeyd rejimi",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
-  "pause": "Pause",
+  "pause": "Dayandır",
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Undo",
+  "undo": "Geri al",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Redo",
+  "redo": "Yenidən et",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Zoom Reset",
+  "zoomReset": "Yaxınlaşdırmanı sıfırla",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
-  "window": "Window",
+  "window": "Pəncərə",
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "Geri qayıt",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
-  "quit": "Quit",
+  "quit": "Çıx",
   "@quit": {
     "description": "GNOME Sudoku string: Quit"
   },
-  "menu": "Menu",
+  "menu": "Menyu",
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "9×9 ızqaranı elə doldurun ki, hər sətirdə, sütunda və 3×3 blokda 1-dən 9-a qədər rəqəmlər olsun.\n\n• Rəqəm seçimini açmaq üçün xanaya klikləyin və ya Enter/Boşluq düyməsini basın.\n• Qeydlər (karandaş izləri) əlavə etmək üçün sağ klikləyin və ya Ctrl düyməsini basıb saxlayın.\n• Qeyd rejimini dəyişmək üçün E düyməsini basın.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,115 +268,115 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Bir neçə tapmacanı çap et",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Tapmacaların sayı",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Səhifədəki tapmacaların sayı",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
-  "difficulty": "Difficulty",
+  "difficulty": "Çətinlik",
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "Cari tapmacanı çap et",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "Çap et…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Tapmacanı aç",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": ".skp / .save faylına yol daxil edin və ya tapmaca mətnini yapışdırın:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Fayl yolu",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Yadda saxla",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "Tapmaca tamamlandı!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "Çətinliyi dəyiş",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
-  "playAgain": "Play Again",
+  "playAgain": "Yenidən oyna",
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "Tapmaca mübadilə buferinə kopyalandı",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Oyunu kimi yadda saxla…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Tapmacanı ixrac et…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
-  "paused": "Fasilədə",
+  "paused": "Dayandırılıb",
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Undo Action",
+  "undoAction": "Son hərəkəti geri al",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Redo Action",
+  "redoAction": "Geri alınan hərəkəti yenidən et",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Play",
+  "play": "Oyna",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
-  "clear": "Clear",
+  "clear": "Təmizlə",
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "Kilidlə",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Kilidi aç",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
-  "easyDifficulty": "Easy Difficulty",
+  "easyDifficulty": "Asan çətinlik",
   "@easyDifficulty": {
     "description": "GNOME Sudoku string: Easy Difficulty"
   },
-  "mediumDifficulty": "Medium Difficulty",
+  "mediumDifficulty": "Orta çətinlik",
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Hard Difficulty",
+  "hardDifficulty": "Çətin çətinlik",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Very Hard Difficulty",
+  "veryHardDifficulty": "Çox çətin çətinlik",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Xüsusi çətinlik",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Dil",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Tema",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Avtomatik",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Sistem",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Açıq",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Tünd",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Vurğu rəngi",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Mavi",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Mavi-yaşıl",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Yaşıl",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Sarı",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Narıncı",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Qırmızı",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Çəhrayı",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Bənövşəyi",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Boz-mavi",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Sistemi izlə",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

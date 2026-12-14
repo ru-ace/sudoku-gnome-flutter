@@ -1,62 +1,62 @@
 {
   "@@locale": "hr",
-  "newGame": "New Game…",
+  "newGame": "Nova igra…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "Resetiraj",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "Dijeli",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "Spremi kao…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "Izvezi…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "Generator ispisa",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "Slagalica",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
-  "zoom": "Zoom",
+  "zoom": "Zumiranje",
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Zoom Out",
+  "zoomOut": "Smanji zumiranje",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Zoom In",
+  "zoomIn": "Povećaj zumiranje",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Leave Fullscreen",
+  "leaveFullscreen": "Napusti cijeli zaslon",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Fullscreen",
+  "fullscreen": "Cijeli zaslon",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Preferences",
+  "preferences": "Postavke",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "Keyboard Shortcuts",
+  "keyboardShortcuts": "Tipkovnički prečaci",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
-  "help": "Priručnik",
+  "help": "Pomoć",
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
@@ -64,11 +64,11 @@
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
-  "mainMenu": "Main Menu",
+  "mainMenu": "Glavni izbornik",
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "Uvoz slagalice nije uspio, unesite valjanu Sudoku slagalicu",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
@@ -76,7 +76,7 @@
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "Pokušaj ponovno",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
@@ -92,11 +92,11 @@
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "Odaberi težinu slagalice",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Custom",
+  "custom": "Prilagođena",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Srednja",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Teška",
   "@hard": {
@@ -116,63 +116,67 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "Otvori…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "Započni zajedničku igru",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
-  "startGame": "Start Game",
+  "startGame": "Započni igru",
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "General",
+  "general": "Općenito",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "Mjerač vremena i najbolji rezultati",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "Automatski očisti oznake",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "Odabir broja pri drugom kliku",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "Prikaži mogućnosti oznaka",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "Razina zumiranja",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Mala",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Srednja",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Velika",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Upozorenja",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "Upozorenja o dupliciranju",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "Upozorenja o rješenju",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Earmark Warnings",
+  "earmarkWarnings": "Upozorenja o oznakama",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -180,47 +184,47 @@
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "Istakni redak i stupac",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "Highlight Block",
+  "highlightBlock": "Istakni blok",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "Istakni podudarne brojeve",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
-  "close": "Close",
+  "close": "Zatvori",
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Game",
+  "game": "Igra",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "Potez",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "Oznake",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Clear Cell",
+  "clearCell": "Očisti ćeliju",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "Odabir broja",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "Odabir oznaka",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "Način oznaka",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -228,35 +232,35 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Undo",
+  "undo": "Poništi",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Redo",
+  "redo": "Ponovi",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Zoom Reset",
+  "zoomReset": "Resetiraj zumiranje",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
-  "window": "Window",
+  "window": "Prozor",
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "Idi natrag",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
-  "quit": "Zatvori",
+  "quit": "Izlaz",
   "@quit": {
     "description": "GNOME Sudoku string: Quit"
   },
-  "menu": "Menu",
+  "menu": "Izbornik",
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Ispunite mrežu 9×9 tako da svaki redak, stupac i blok 3×3 sadrži znamenke od 1 do 9.\n\n• Kliknite ćeliju ili pritisnite Enter/razmaknicu da otvorite odabir broja.\n• Desnom tipkom miša ili držanjem Ctrl dodajte oznake (oznake olovkom).\n• Pritisnite E da uključite ili isključite način oznaka.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,7 +268,7 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Ispiši više slagalica...",
+  "printMultiplePuzzles": "Ispiši više slagalica",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
@@ -280,35 +284,35 @@
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "Ispiši trenutnu slagalicu",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "Ispiši…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Otvori slagalicu",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Unesite put do datoteke .skp / .save ili zalijepite niz slagalice:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Put do datoteke",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Spremi",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "Slagalica dovršena!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "Promijeni težinu",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
@@ -316,15 +320,15 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "Slagalica kopirana u međuspremnik",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Spremi igru kao…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Izvezi slagalicu…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -332,15 +336,15 @@
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Undo Action",
+  "undoAction": "Poništi radnju",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Redo Action",
+  "redoAction": "Ponovi radnju",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Play",
+  "play": "Igraj",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
@@ -348,11 +352,11 @@
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "Zaključaj",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Otključaj",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -364,15 +368,15 @@
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Velika težina",
+  "hardDifficulty": "Teška težina",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Vrlo velika težina",
+  "veryHardDifficulty": "Vrlo teška težina",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Prilagođena težina",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Jezik",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Tema",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Automatski",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Sustav",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Svijetla",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Tamna",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Boja naglaska",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Plava",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Tirkizna",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Zelena",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Žuta",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Narančasta",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Crvena",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Ružičasta",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Ljubičasta",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Sivo-plava",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Slijedi sustav",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

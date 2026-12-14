@@ -1,6 +1,6 @@
 {
   "@@locale": "zh",
-  "newGame": "新建游戏...",
+  "newGame": "新建游戏…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "另存为...",
+  "saveAs": "另存为…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "导出...",
+  "export": "导出…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "中等(M)",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "困难(H)",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "打开(O)...",
+  "open": "打开(O)…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -136,29 +136,33 @@
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "自动清理耳标(C)",
+  "automaticallyCleanEarmarks": "自动清理铅笔标记",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "第二次点击显示数字拾取器(S)",
+  "numberPickerSecondClick": "第二次点击时显示数字选择器",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "显示耳标可能性(P)",
+  "showEarmarkPossibilities": "显示铅笔标记的可能性",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
   "zoomLevel": "缩放级别",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "小",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "中等",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "大",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "警告",
   "@warnings": {
@@ -172,7 +176,7 @@
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "耳标警告(E)",
+  "earmarkWarnings": "铅笔标记警告",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -204,7 +208,7 @@
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "耳标",
+  "earmarks": "铅笔标记",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
@@ -212,15 +216,15 @@
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "数字拾取器",
+  "numberPicker": "数字选择器",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "耳标拾取器",
+  "earmarkPicker": "铅笔标记选择器",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "耳标模式",
+  "earmarkMode": "铅笔标记模式",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "填入 9×9 网格，使每行、每列和每个 3×3 宫格都包含数字 1 到 9。\n\n• 单击单元格或按 Enter/空格打开数字选择器。\n• 右键单击或按住 Ctrl 添加铅笔标记（草稿标记）。\n• 按 E 切换铅笔标记模式。",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "打印多个谜题",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "谜题数量",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "每页谜题数量",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "打印(P)...",
+  "print": "打印(P)…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "打开谜题",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "输入 .skp / .save 文件的路径，或粘贴谜题字符串：",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "文件路径",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "保存",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "游戏另存为…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "导出谜题…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -340,7 +344,7 @@
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "游玩",
+  "play": "继续",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "解锁",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "自定义难度",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,55 +400,55 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "光",
+  "themeLight": "浅色",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "黑暗",
+  "themeDark": "深色",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "强调色",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "蓝色",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "青色",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "绿色",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "黄色",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "橙色",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "红色",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "粉色",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "紫色",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "石板灰",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "跟随系统",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

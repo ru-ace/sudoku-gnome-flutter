@@ -1,58 +1,58 @@
 {
   "@@locale": "id",
-  "newGame": "New Game…",
+  "newGame": "Permainan Baru…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "Atur Ulang",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "Bagikan",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "Simpan Sebagai…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "Ekspor…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "Generator Cetak",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "Teka-teki",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
-  "zoom": "Zoom",
+  "zoom": "Zum",
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Zoom Out",
+  "zoomOut": "Perkecil",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Zoom In",
+  "zoomIn": "Perbesar",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Leave Fullscreen",
+  "leaveFullscreen": "Keluar dari Layar Penuh",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Fullscreen",
+  "fullscreen": "Layar Penuh",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Preferences",
+  "preferences": "Preferensi",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "Keyboard Shortcuts",
+  "keyboardShortcuts": "Pintasan Keyboard",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
@@ -68,15 +68,15 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "Gagal mengimpor teka-teki, silakan masukkan teka-teki Sudoku yang valid",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Cancel",
+  "cancel": "Batal",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "Coba Lagi",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
@@ -92,11 +92,11 @@
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "Pilih Kesulitan Teka-teki",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Custom",
+  "custom": "Khusus",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
@@ -106,21 +106,21 @@
   },
   "medium": "Sedang",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Sulit",
   "@hard": {
     "description": "GNOME Sudoku string: Hard"
   },
-  "veryHard": "Sangat sulit",
+  "veryHard": "Sangat Sulit",
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "Buka…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "Mulai Permainan Bersama",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
@@ -128,51 +128,55 @@
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "General",
+  "general": "Umum",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "Timer dan Skor Tertinggi",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "Bersihkan Coretan Pensil Secara Otomatis",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "Pemilih Angka pada Klik Kedua",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "Tampilkan Kemungkinan Coretan Pensil",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "Tingkat Zum",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Kecil",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Sedang",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Besar",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Peringatan",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "Peringatan Duplikat",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "Peringatan Solusi",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Earmark Warnings",
+  "earmarkWarnings": "Peringatan Coretan Pensil",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -180,15 +184,15 @@
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "Sorot Baris dan Kolom",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "Highlight Block",
+  "highlightBlock": "Sorot Blok",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "Sorot Angka yang Cocok",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
@@ -196,31 +200,31 @@
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Game",
+  "game": "Permainan",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "Langkah",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "Coretan Pensil",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Clear Cell",
+  "clearCell": "Hapus Sel",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "Pemilih Angka",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "Pemilih Coretan Pensil",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "Mode Coretan Pensil",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -228,23 +232,23 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Undo",
+  "undo": "Urungkan",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Redo",
+  "redo": "Ulangi",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Zoom Reset",
+  "zoomReset": "Atur Ulang Zum",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
-  "window": "Window",
+  "window": "Jendela",
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "Kembali",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Isi grid 9×9 sehingga setiap baris, kolom, dan blok 3×3 berisi angka 1 sampai 9.\n\n• Klik sel atau tekan Enter/Spasi untuk membuka pemilih angka.\n• Klik kanan atau tahan Ctrl untuk menambahkan coretan pensil.\n• Tekan E untuk beralih Mode Coretan Pensil.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Cetak Beberapa Teka-teki...",
+  "printMultiplePuzzles": "Cetak Beberapa Teka-teki…",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Jumlah teka-teki",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Cacah teka-teki per halaman",
+  "puzzlesPerPage": "Jumlah teka-teki per halaman",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -280,35 +284,35 @@
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "Cetak Teka-teki Saat Ini",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "Cetak…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Buka Teka-teki",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Masukkan jalur ke file .skp / .save atau tempel string teka-teki:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Jalur file",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Simpan",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "Teka-teki Selesai!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "Ubah Kesulitan",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
@@ -316,31 +320,31 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "Teka-teki disalin ke papan klip",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Simpan Permainan Sebagai…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Ekspor Teka-teki…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
-  "paused": "Paused",
+  "paused": "Dijeda",
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Undo Action",
+  "undoAction": "Urungkan Tindakan",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Redo Action",
+  "redoAction": "Ulangi Tindakan",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Play",
+  "play": "Mainkan",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
@@ -348,15 +352,15 @@
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "Kunci",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Buka Kunci",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
-  "easyDifficulty": "Kesulitan Rendah",
+  "easyDifficulty": "Kesulitan Mudah",
   "@easyDifficulty": {
     "description": "GNOME Sudoku string: Easy Difficulty"
   },
@@ -364,15 +368,15 @@
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Kesulitan Tinggi",
+  "hardDifficulty": "Kesulitan Sulit",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Kesulitan Sangat Tinggi",
+  "veryHardDifficulty": "Kesulitan Sangat Sulit",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Kesulitan Khusus",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Bahasa",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Tema",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Otomatis",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Sistem",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Terang",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Gelap",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Warna aksen",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Biru",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Toska",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Hijau",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Kuning",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Oranye",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Merah",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Merah Muda",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Ungu",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Abu-abu Kebiruan",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Ikuti sistem",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

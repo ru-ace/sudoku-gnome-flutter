@@ -1,86 +1,86 @@
 {
   "@@locale": "bn_IN",
-  "newGame": "New Game…",
+  "newGame": "নতুন খেলা…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "রিসেট",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "শেয়ার করুন",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "এই নামে সংরক্ষণ করুন…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "রপ্তানি করুন…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "প্রিন্ট জেনারেটর",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "পাজল",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
-  "zoom": "Zoom",
+  "zoom": "জুম",
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Zoom Out",
+  "zoomOut": "জুম আউট",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Zoom In",
+  "zoomIn": "জুম ইন",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Leave Fullscreen",
+  "leaveFullscreen": "ফুলস্ক্রিন থেকে বেরিয়ে যান",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Fullscreen",
+  "fullscreen": "ফুলস্ক্রিন",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
-  "preferences": "Preferences",
+  "preferences": "পছন্দসমূহ",
   "@preferences": {
     "description": "GNOME Sudoku string: Preferences"
   },
-  "keyboardShortcuts": "Keyboard Shortcuts",
+  "keyboardShortcuts": "কীবোর্ড শর্টকাট",
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
-  "help": "সাহায্য (H)",
+  "help": "সাহায্য",
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
-  "aboutSudoku": "About Sudoku",
+  "aboutSudoku": "সুডোকু সম্পর্কে",
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
-  "mainMenu": "Main Menu",
+  "mainMenu": "মূল মেনু",
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "সুডোকু পাজল আমদানি করা যায়নি, অনুগ্রহ করে একটি বৈধ সুডোকু পাজল লিখুন",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "বাতিল (C)",
+  "cancel": "বাতিল",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "আবার চেষ্টা করুন",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
-  "back": "Back",
+  "back": "পেছনে",
   "@back": {
     "description": "GNOME Sudoku string: Back"
   },
@@ -88,175 +88,179 @@
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
-  "selectDifficulty": "Select Difficulty",
+  "selectDifficulty": "কঠিনতা স্তর নির্বাচন করুন",
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Select Puzzle Difficulty",
+  "selectPuzzleDifficulty": "পাজলের কঠিনতা স্তর নির্বাচন করুন",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
-  "custom": "Custom",
+  "custom": "কাস্টম",
   "@custom": {
     "description": "GNOME Sudoku string: Custom"
   },
-  "easy": "সহজ (E)",
+  "easy": "সহজ",
   "@easy": {
     "description": "GNOME Sudoku string: Easy"
   },
-  "medium": "মধ্যম মানের খেলোয়াড় (M)",
+  "medium": "মাঝারি",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
-  "hard": "কঠিন (H)",
+  "hard": "কঠিন",
   "@hard": {
     "description": "GNOME Sudoku string: Hard"
   },
-  "veryHard": "অত্যন্ত কঠিন (V)",
+  "veryHard": "অত্যন্ত কঠিন",
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "খুলুন…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "শেয়ার করা খেলা শুরু করুন",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
-  "startGame": "Start Game",
+  "startGame": "খেলা শুরু করুন",
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "General",
+  "general": "সাধারণ",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "টাইমার এবং উচ্চ স্কোর",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "পেন্সিল চিহ্ন স্বয়ংক্রিয়ভাবে পরিষ্কার করুন",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "দ্বিতীয় ক্লিকে নম্বর নির্বাচক",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "পেন্সিল চিহ্নের সম্ভাবনাগুলি দেখান",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Zoom Level",
+  "zoomLevel": "জুম স্তর",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "ছোট",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "মাঝারি",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
   },
-  "warnings": "Warnings",
+  "zoomLarge": "বড়",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "warnings": "সতর্কতা",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "ডুপ্লিকেট সতর্কতা",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "সমাধান সতর্কতা",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Earmark Warnings",
+  "earmarkWarnings": "পেন্সিল চিহ্ন সতর্কতা",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
-  "highlighter": "Highlighter",
+  "highlighter": "হাইলাইটার",
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "সারি এবং কলাম হাইলাইট করুন",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
-  "highlightBlock": "Highlight Block",
+  "highlightBlock": "ব্লক হাইলাইট করুন",
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "মিলে যাওয়া সংখ্যাগুলি হাইলাইট করুন",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
-  "close": "Close",
+  "close": "বন্ধ করুন",
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Game",
+  "game": "খেলা",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Move",
+  "move": "সরান",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "পেন্সিল চিহ্ন",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Clear Cell",
+  "clearCell": "ঘর পরিষ্কার করুন",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "নম্বর নির্বাচক",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "পেন্সিল চিহ্ন নির্বাচক",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "পেন্সিল চিহ্ন মোড",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
-  "pause": "সাময়িক বিরতি (P)",
+  "pause": "বিরতি দিন",
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Undo",
+  "undo": "আনডু",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Redo",
+  "redo": "রিডু",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Zoom Reset",
+  "zoomReset": "জুম রিসেট",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
-  "window": "Window",
+  "window": "উইন্ডো",
   "@window": {
     "description": "GNOME Sudoku string: Window"
   },
-  "goBack": "Go Back",
+  "goBack": "ফিরে যান",
   "@goBack": {
     "description": "GNOME Sudoku string: Go Back"
   },
-  "quit": "Quit",
+  "quit": "প্রস্থান করুন",
   "@quit": {
     "description": "GNOME Sudoku string: Quit"
   },
-  "menu": "Menu",
+  "menu": "মেনু",
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "9×9 গ্রিডটি পূরণ করুন যাতে প্রতিটি সারি, কলাম এবং 3×3 ব্লকে 1 থেকে 9 পর্যন্ত অঙ্ক থাকে।\n\n• একটি ঘরে ক্লিক করুন বা নম্বর নির্বাচক খুলতে Enter/Space টিপুন।\n• পেন্সিল চিহ্ন যোগ করতে ডান-ক্লিক করুন বা Ctrl চেপে ধরে রাখুন।\n• পেন্সিল চিহ্ন মোড চালু/বন্ধ করতে E টিপুন।",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,115 +268,115 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "একাধিক পাজল প্রিন্ট করুন",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "পাজলের সংখ্যা",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "প্রতি পৃষ্ঠায় পাজলের সংখ্যা",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
-  "difficulty": "Difficulty",
+  "difficulty": "কঠিনতা",
   "@difficulty": {
     "description": "GNOME Sudoku string: Difficulty"
   },
-  "printCurrentPuzzle": "Print Current Puzzle",
+  "printCurrentPuzzle": "বর্তমান পাজল প্রিন্ট করুন",
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "প্রিন্ট করুন…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "পাজল খুলুন",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "একটি .skp / .save ফাইলের পথ লিখুন বা পাজলের একটি স্ট্রিং পেস্ট করুন:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "ফাইলের পথ",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "সংরক্ষণ করুন",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "পাজল সম্পূর্ণ!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "কঠিনতা পরিবর্তন করুন",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
-  "playAgain": "Play Again",
+  "playAgain": "আবার খেলুন",
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "পাজল ক্লিপবোর্ডে কপি করা হয়েছে",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "খেলাটি এই নামে সংরক্ষণ করুন…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "পাজল রপ্তানি করুন…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
-  "paused": "সাময়িক বিরতি চলছে",
+  "paused": "বিরতি দেওয়া হয়েছে",
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Undo Action",
+  "undoAction": "আনডু কাজ",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Redo Action",
+  "redoAction": "রিডু কাজ",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Play",
+  "play": "খেলুন",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
-  "clear": "Clear",
+  "clear": "পরিষ্কার করুন",
   "@clear": {
     "description": "GNOME Sudoku string: Clear"
   },
-  "lock": "Lock",
+  "lock": "লক করুন",
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "আনলক করুন",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
-  "easyDifficulty": "Easy Difficulty",
+  "easyDifficulty": "সহজ স্তর",
   "@easyDifficulty": {
     "description": "GNOME Sudoku string: Easy Difficulty"
   },
-  "mediumDifficulty": "Medium Difficulty",
+  "mediumDifficulty": "মাঝারি স্তর",
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Hard Difficulty",
+  "hardDifficulty": "কঠিন স্তর",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Very Hard Difficulty",
+  "veryHardDifficulty": "অত্যন্ত কঠিন স্তর",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "কাস্টম স্তর",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "ভাষা",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "থিম",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "স্বয়ংক্রিয়",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "সিস্টেম",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "হালকা",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "গাঢ়",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "অ্যাকসেন্ট রঙ",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "নীল",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "টিল",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "সবুজ",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "হলুদ",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "কমলা",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "লাল",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "গোলাপি",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "বেগুনি",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "স্লেট",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "সিস্টেম অনুসরণ করুন",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

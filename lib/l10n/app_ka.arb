@@ -1,10 +1,10 @@
 {
   "@@locale": "ka",
-  "newGame": "ახალი თამაში...",
+  "newGame": "ახალი თამაში…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "ჩამოყრა",
+  "reset": "განულება",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
@@ -12,15 +12,15 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "შენახვა, როგორც...",
+  "saveAs": "შენახვა, როგორც…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "გატანა...",
+  "export": "გატანა…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "ბეჭდვის გენერატორი",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
@@ -60,7 +60,7 @@
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
-  "aboutSudoku": "About Sudoku",
+  "aboutSudoku": "Sudoku-ს შესახებ",
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
@@ -68,7 +68,7 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "პაზლის იმპორტი ვერ მოხერხდა, გთხოვთ, შეიყვანოთ ვალიდური Sudoku პაზლი",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
@@ -84,7 +84,7 @@
   "@back": {
     "description": "GNOME Sudoku string: Back"
   },
-  "sudoku": "Sudoku",
+  "sudoku": "სუდოკუ",
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "საშუალო",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "ძნელი",
   "@hard": {
@@ -116,11 +116,11 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "გახსნა...",
+  "open": "გახსნა…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "გაზიარებული სერვისის გაშვების შეცდომა",
+  "startSharedGame": "გაზიარებული თამაშის დაწყება",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
@@ -132,33 +132,37 @@
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Timer and Highscores",
+  "timerAndHighscores": "ტაიმერი და საუკეთესო ქულები",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automatically Clean Earmarks",
+  "automaticallyCleanEarmarks": "ფანქრის ნიშნების ავტომატურად გასუფთავება",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Number Picker on Second Click",
+  "numberPickerSecondClick": "რიცხვების ამომრჩევი მეორე დაწკაპუნებაზე",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Show Earmark Possibilities",
+  "showEarmarkPossibilities": "ფანქრის ნიშნების შესაძლებლობების ჩვენება",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
   "zoomLevel": "გადიდების დონე",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "პატარა",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "საშუალო",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "დიდი",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "გაფრთხილებები",
   "@warnings": {
@@ -168,11 +172,11 @@
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "გადაწყვეტილების გაფრთხილებები",
+  "solutionWarnings": "ამოხსნის გაფრთხილებები",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "დაბრონილი აქტივის გაფრთხილებები",
+  "earmarkWarnings": "ფანქრის ნიშნების გაფრთხილებები",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -180,7 +184,7 @@
   "@highlighter": {
     "description": "GNOME Sudoku string: Highlighter"
   },
-  "highlightRowAndColumn": "Highlight Row and Column",
+  "highlightRowAndColumn": "რიგისა და სვეტის გამოკვეთა",
   "@highlightRowAndColumn": {
     "description": "GNOME Sudoku string: Highlight Row and Column"
   },
@@ -188,7 +192,7 @@
   "@highlightBlock": {
     "description": "GNOME Sudoku string: Highlight Block"
   },
-  "highlightMatchingNumbers": "Highlight Matching Numbers",
+  "highlightMatchingNumbers": "მთხვევადი რიცხვების გამოკვეთა",
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
@@ -200,11 +204,11 @@
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "გადატანა",
+  "move": "სვლა",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Earmarks",
+  "earmarks": "ფანქრის ნიშნები",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
@@ -212,15 +216,15 @@
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
-  "numberPicker": "Number Picker",
+  "numberPicker": "რიცხვების ამომრჩევი",
   "@numberPicker": {
     "description": "GNOME Sudoku string: Number Picker"
   },
-  "earmarkPicker": "Earmark Picker",
+  "earmarkPicker": "ფანქრის ნიშნების ამომრჩევი",
   "@earmarkPicker": {
     "description": "GNOME Sudoku string: Earmark Picker"
   },
-  "earmarkMode": "Earmark Mode",
+  "earmarkMode": "ფანქრის ნიშნების რეჟიმი",
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
@@ -228,7 +232,7 @@
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "დაბრუნება",
+  "undo": "გაუქმება",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
@@ -236,7 +240,7 @@
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "გადიდების ჩამოყრა",
+  "zoomReset": "გადიდების განულება",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "შეავსეთ 9×9 ბადე ისე, რომ ყველა რიგი, სვეტი და 3×3 ბლოკი შეიცავდეს 1-დან 9-მდე ციფრებს.\n\n• დააწკაპუნეთ უჯრედზე ან დააჭირეთ Enter/ღრუს, რომ გახსნათ რიცხვების ამომრჩევი.\n• დააწკაპუნეთ მარჯვენა ღილაკით ან დაიჭირეთ Ctrl, რომ დაამატოთ ფანქრის ნიშნები.\n• დააჭირეთ E-ს, რომ გადართოთ ფანქრის ნიშნების რეჟიმი.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "მრავალი პაზლის დაბეჭდვა",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "პაზლების რაოდენობა",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "პაზლები გვერდზე",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,31 +288,31 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "ბეჭდვა...",
+  "print": "ბეჭდვა…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "პაზლის გახსნა",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "შეიყვანეთ .skp / .save ფაილის გზა ან ჩასვით პაზლის სტრიქონი:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "ფაილის გზა",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "შენახვა",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "პაზლი დასრულებულია!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "სიძნელის შეცვლა",
+  "changeDifficulty": "სირთულის შეცვლა",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
@@ -316,15 +320,15 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "პაზლი დაკოპირებულია ბუფერში",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "თამაშის შენახვა, როგორც…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "პაზლის ექსპორტი…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "განბლოკვა",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "მორგებული სირთულე",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "ენა",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "თემა",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "ავტომატური",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "სისტემური",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "ღია",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "მუქი",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "აქცენტის ფერი",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "ლურჯი",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "მწვანე-ლურჯი",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "მწვანე",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "ყვითელი",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "ნარინჯისფერი",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "წითელი",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "ვარდისფერი",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "იისფერი",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "ნაცრისფერ-ლურჯი",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "სისტემის მიხედვით",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

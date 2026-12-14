@@ -1,6 +1,6 @@
 {
   "@@locale": "lt",
-  "newGame": "Naujas žaidimas...",
+  "newGame": "Naujas žaidimas…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Įrašyti taip...",
+  "saveAs": "Įrašyti taip…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Eksportuoti...",
+  "export": "Eksportuoti…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -44,7 +44,7 @@
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
-  "fullscreen": "Visame ekrane",
+  "fullscreen": "Visas ekranas",
   "@fullscreen": {
     "description": "GNOME Sudoku string: Fullscreen"
   },
@@ -72,7 +72,7 @@
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Atsisakyti",
+  "cancel": "Atšaukti",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
@@ -92,7 +92,7 @@
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
-  "selectPuzzleDifficulty": "Pasirinkti sudėtingumą",
+  "selectPuzzleDifficulty": "Pasirinkti galvosūkio sudėtingumą",
   "@selectPuzzleDifficulty": {
     "description": "GNOME Sudoku string: Select Puzzle Difficulty"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Vidutinis",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Sunkus",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Atverti...",
+  "open": "Atidaryti…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -128,11 +128,11 @@
   "@startGame": {
     "description": "GNOME Sudoku string: Start Game"
   },
-  "general": "Esmė",
+  "general": "Bendra",
   "@general": {
     "description": "GNOME Sudoku string: General"
   },
-  "timerAndHighscores": "Laikmatis ir rezultatai",
+  "timerAndHighscores": "Laikmatis ir geriausi rezultatai",
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
@@ -144,21 +144,25 @@
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Rodyti užrašų pasirinkimus",
+  "showEarmarkPossibilities": "Rodyti užrašų galimybes",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
-  "zoomLevel": "Mastelis",
+  "zoomLevel": "Mastelio lygis",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Mažas",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Vidutinis",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Didelis",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Įspėjimai",
   "@warnings": {
@@ -192,7 +196,7 @@
   "@highlightMatchingNumbers": {
     "description": "GNOME Sudoku string: Highlight Matching Numbers"
   },
-  "close": "Užverti",
+  "close": "Uždaryti",
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
@@ -200,7 +204,7 @@
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Eiti",
+  "move": "Ėjimas",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Užpildykite 9×9 tinklelį taip, kad kiekvienoje eilutėje, stulpelyje ir 3×3 bloke būtų skaitmenys nuo 1 iki 9.\n\n• Spustelėkite langelį arba paspauskite Enter/Space, kad atidarytumėte skaičiaus pasirinkimą.\n• Dešiniuoju pelės mygtuku spustelėkite arba laikykite Ctrl, kad pridėtumėte užrašus (pieštuko žymes).\n• Paspauskite E, kad įjungtumėte arba išjungtumėte užrašų veikseną.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Spausdinti kelis galvosūkius",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Galvosūkių skaičius",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Galvosūkių skaičius puslapyje",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Spausdinti...",
+  "print": "Spausdinti…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Atidaryti galvosūkį",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Įveskite .skp / .save failo kelią arba įklijuokite galvosūkio eilutę:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Failo kelias",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Įrašyti",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Įrašyti žaidimą kaip…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Eksportuoti galvosūkį…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -352,11 +356,11 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Atrakinti",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
-  "easyDifficulty": "Lengvas",
+  "easyDifficulty": "Lengvas sudėtingumas",
   "@easyDifficulty": {
     "description": "GNOME Sudoku string: Easy Difficulty"
   },
@@ -364,15 +368,15 @@
   "@mediumDifficulty": {
     "description": "GNOME Sudoku string: Medium Difficulty"
   },
-  "hardDifficulty": "Sunkus",
+  "hardDifficulty": "Sunkus sudėtingumas",
   "@hardDifficulty": {
     "description": "GNOME Sudoku string: Hard Difficulty"
   },
-  "veryHardDifficulty": "Labai sunkus",
+  "veryHardDifficulty": "Labai sunkus sudėtingumas",
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Pasirinktinis sudėtingumas",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -380,71 +384,71 @@
   "@unknownDifficulty": {
     "description": "GNOME Sudoku string: BUG - UNKNOWN DIFFICULTY"
   },
-  "language": "Language",
+  "language": "Kalba",
   "@language": {
     "description": "Settings: Language"
   },
-  "theme": "Theme",
+  "theme": "Tema",
   "@theme": {
     "description": "Settings: Theme"
   },
-  "languageAuto": "Automatic",
+  "languageAuto": "Automatinė",
   "@languageAuto": {
     "description": "Settings: Automatic"
   },
-  "themeSystem": "System",
+  "themeSystem": "Pagal sistemą",
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Light",
+  "themeLight": "Šviesi",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Dark",
+  "themeDark": "Tamsi",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Aksento spalva",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Mėlyna",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Žalsvai mėlyna",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Žalia",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Geltona",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Oranžinė",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Raudona",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Rožinė",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Violetinė",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Melsvai pilka",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Pagal sistemą",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

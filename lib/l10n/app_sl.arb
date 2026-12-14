@@ -1,6 +1,6 @@
 {
   "@@locale": "sl",
-  "newGame": "Nova igra ...",
+  "newGame": "Nova igra…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,15 +12,15 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Shrani kot ...",
+  "saveAs": "Shrani kot…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Izvozi ...",
+  "export": "Izvozi…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Tvornik tiska",
+  "printGenerator": "Generator tiskanja",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
@@ -56,7 +56,7 @@
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
-  "help": "Pokaže pomoč",
+  "help": "Pomoč",
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
@@ -68,7 +68,7 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Uganke ni možno uvoziti, vnesite veljavno uganko Sudoku",
+  "failedImport": "Uganke ni bilo mogoče uvoziti, vnesite veljavno uganko Sudoku",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
@@ -88,7 +88,7 @@
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
-  "selectDifficulty": "Izbor zahtevnosti uganke",
+  "selectDifficulty": "Izberite zahtevnost",
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Srednje zahtevna",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Zahtevna",
   "@hard": {
@@ -116,7 +116,7 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Odpri ...",
+  "open": "Odpri…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
@@ -140,7 +140,7 @@
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
-  "numberPickerSecondClick": "Pokaži izbirnik številk ob drugem kliku",
+  "numberPickerSecondClick": "Izbirnik številk ob drugem kliku",
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Raven povečave",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Majhna",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Srednja",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Velika",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Opozorila",
   "@warnings": {
@@ -172,7 +176,7 @@
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Pokaži opozorila z ušesci",
+  "earmarkWarnings": "Opozorila o ušescih",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Izpolnite mrežo 9×9 tako, da vsaka vrstica, stolpec in blok 3×3 vsebuje številke od 1 do 9.\n\n• Kliknite celico ali pritisnite Enter/Space, da odprete izbirnik številk.\n• Desno kliknite ali držite Ctrl, da dodate ušesca (sledi s svinčnikom).\n• Pritisnite E za preklop načina ušesc.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Natisni več ugank",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Število ugank",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Ugank na stran",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Natisni ...",
+  "print": "Natisni…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Odpri uganko",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Vnesite pot do datoteke .skp / .save ali prilepite niz uganke:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Pot do datoteke",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Shrani",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -312,7 +316,7 @@
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
-  "playAgain": "Nova igra",
+  "playAgain": "Igraj še enkrat",
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Shrani igro kot…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Izvozi uganko…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -352,7 +356,7 @@
   "@lock": {
     "description": "GNOME Sudoku string: Lock"
   },
-  "unlock": "Unlock",
+  "unlock": "Odkleni",
   "@unlock": {
     "description": "GNOME Sudoku string: Unlock"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Zahtevnost po meri",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -404,47 +408,47 @@
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Barva poudarka",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Modra",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Turkizna",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Zelena",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Rumena",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Oranžna",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Rdeča",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Rožnata",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Vijolična",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Sivo-modra",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Sledi sistemu",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

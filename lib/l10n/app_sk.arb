@@ -1,30 +1,30 @@
 {
   "@@locale": "sk",
-  "newGame": "Nová hra...",
+  "newGame": "Nová hra…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
-  "reset": "Reset",
+  "reset": "Resetovať",
   "@reset": {
     "description": "GNOME Sudoku string: Reset"
   },
-  "share": "Share",
+  "share": "Zdieľať",
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Save As…",
+  "saveAs": "Uložiť ako…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Export…",
+  "export": "Exportovať…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
-  "printGenerator": "Print Generator",
+  "printGenerator": "Generátor tlače",
   "@printGenerator": {
     "description": "GNOME Sudoku string: Print Generator"
   },
-  "puzzle": "Puzzle",
+  "puzzle": "Hlavolam",
   "@puzzle": {
     "description": "GNOME Sudoku string: Puzzle"
   },
@@ -32,15 +32,15 @@
   "@zoom": {
     "description": "GNOME Sudoku string: Zoom"
   },
-  "zoomOut": "Oddiali zobrazenie",
+  "zoomOut": "Oddialiť zobrazenie",
   "@zoomOut": {
     "description": "GNOME Sudoku string: Zoom Out"
   },
-  "zoomIn": "Priblíži zobrazenie",
+  "zoomIn": "Priblížiť zobrazenie",
   "@zoomIn": {
     "description": "GNOME Sudoku string: Zoom In"
   },
-  "leaveFullscreen": "Opustí režim na celú obrazovku",
+  "leaveFullscreen": "Opustiť režim na celú obrazovku",
   "@leaveFullscreen": {
     "description": "GNOME Sudoku string: Leave Fullscreen"
   },
@@ -56,7 +56,7 @@
   "@keyboardShortcuts": {
     "description": "GNOME Sudoku string: Keyboard Shortcuts"
   },
-  "help": "Pomocník",
+  "help": "Pomoc",
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
@@ -68,15 +68,15 @@
   "@mainMenu": {
     "description": "GNOME Sudoku string: Main Menu"
   },
-  "failedImport": "Failed to import the puzzle, please enter a valid Sudoku puzzle",
+  "failedImport": "Nepodarilo sa importovať hlavolam, zadajte platný hlavolam Sudoku",
   "@failedImport": {
     "description": "GNOME Sudoku string: Failed to import the puzzle, please enter a valid Sudoku puzzle"
   },
-  "cancel": "Cancel",
+  "cancel": "Zrušiť",
   "@cancel": {
     "description": "GNOME Sudoku string: Cancel"
   },
-  "tryAgain": "Try Again",
+  "tryAgain": "Skúsiť znova",
   "@tryAgain": {
     "description": "GNOME Sudoku string: Try Again"
   },
@@ -88,7 +88,7 @@
   "@sudoku": {
     "description": "GNOME Sudoku string: Sudoku"
   },
-  "selectDifficulty": "Výber obtiažnosti",
+  "selectDifficulty": "Vyberte obtiažnosť",
   "@selectDifficulty": {
     "description": "GNOME Sudoku string: Select Difficulty"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Stredná",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Ťažká",
   "@hard": {
@@ -116,11 +116,11 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Open…",
+  "open": "Otvoriť…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Start Shared Game",
+  "startSharedGame": "Spustiť zdieľanú hru",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
@@ -136,7 +136,7 @@
   "@timerAndHighscores": {
     "description": "GNOME Sudoku string: Timer and Highscores"
   },
-  "automaticallyCleanEarmarks": "Automaticky mazať pozmámky",
+  "automaticallyCleanEarmarks": "Automaticky čistiť poznámky",
   "@automaticallyCleanEarmarks": {
     "description": "GNOME Sudoku string: Automatically Clean Earmarks"
   },
@@ -144,35 +144,39 @@
   "@numberPickerSecondClick": {
     "description": "GNOME Sudoku string: Number Picker on Second Click"
   },
-  "showEarmarkPossibilities": "Zobraziť poznámky o možnostiach",
+  "showEarmarkPossibilities": "Zobraziť možnosti poznámok",
   "@showEarmarkPossibilities": {
     "description": "GNOME Sudoku string: Show Earmark Possibilities"
   },
   "zoomLevel": "Úroveň priblíženia",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Malá",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Stredná",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Veľká",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Upozornenia",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
   },
-  "duplicateWarnings": "Duplicate Warnings",
+  "duplicateWarnings": "Upozornenia na duplikáty",
   "@duplicateWarnings": {
     "description": "GNOME Sudoku string: Duplicate Warnings"
   },
-  "solutionWarnings": "Solution Warnings",
+  "solutionWarnings": "Upozornenia na riešenie",
   "@solutionWarnings": {
     "description": "GNOME Sudoku string: Solution Warnings"
   },
-  "earmarkWarnings": "Upozornenia v poznámkach",
+  "earmarkWarnings": "Upozornenia na poznámky",
   "@earmarkWarnings": {
     "description": "GNOME Sudoku string: Earmark Warnings"
   },
@@ -196,19 +200,19 @@
   "@close": {
     "description": "GNOME Sudoku string: Close"
   },
-  "game": "Hea",
+  "game": "Hra",
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Ťah",
+  "move": "Pohyb",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
-  "earmarks": "Poznámka",
+  "earmarks": "Poznámky",
   "@earmarks": {
     "description": "GNOME Sudoku string: Earmarks"
   },
-  "clearCell": "Zmazanie poľa",
+  "clearCell": "Vymazať bunku",
   "@clearCell": {
     "description": "GNOME Sudoku string: Clear Cell"
   },
@@ -224,19 +228,19 @@
   "@earmarkMode": {
     "description": "GNOME Sudoku string: Earmark Mode"
   },
-  "pause": "Pozastaví",
+  "pause": "Pozastaviť",
   "@pause": {
     "description": "GNOME Sudoku string: Pause"
   },
-  "undo": "Vrátenie",
+  "undo": "Vrátiť späť",
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Zopakovanie",
+  "redo": "Zopakovať",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
-  "zoomReset": "Obnova priblíženia",
+  "zoomReset": "Resetovať priblíženie",
   "@zoomReset": {
     "description": "GNOME Sudoku string: Zoom Reset"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Vyplňte mriežku 9×9 tak, aby každý riadok, stĺpec a blok 3×3 obsahoval číslice 1 až 9.\n\n• Kliknite na bunku alebo stlačte Enter/Space, aby ste otvorili výber čísla.\n• Kliknite pravým tlačidlom alebo podržte Ctrl, aby ste pridali poznámky (nápovedy ceruzkou).\n• Stlačte E na prepnutie režimu poznámok.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,11 +268,11 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Vytlačiť viacero hlavolamov...",
+  "printMultiplePuzzles": "Vytlačiť viacero hlavolamov…",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Počet hlavolamov",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
@@ -284,31 +288,31 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Print…",
+  "print": "Tlačiť…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Otvoriť hlavolam",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Zadajte cestu k súboru .skp / .save alebo vložte reťazec hlavolamu:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Cesta k súboru",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Uložiť",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
-  "puzzleCompleted": "Puzzle Completed!",
+  "puzzleCompleted": "Hlavolam dokončený!",
   "@puzzleCompleted": {
     "description": "GNOME Sudoku string: Puzzle Completed!"
   },
-  "changeDifficulty": "Change Difficulty",
+  "changeDifficulty": "Zmeniť obtiažnosť",
   "@changeDifficulty": {
     "description": "GNOME Sudoku string: Change Difficulty"
   },
@@ -316,15 +320,15 @@
   "@playAgain": {
     "description": "GNOME Sudoku string: Play Again"
   },
-  "puzzleCopied": "Puzzle copied to clipboard",
+  "puzzleCopied": "Hlavolam bol skopírovaný do schránky",
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Uložiť hru ako…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Exportovať hlavolam…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -332,15 +336,15 @@
   "@paused": {
     "description": "GNOME Sudoku string: Paused"
   },
-  "undoAction": "Vráti poslednú akciu",
+  "undoAction": "Vrátiť poslednú akciu",
   "@undoAction": {
     "description": "GNOME Sudoku string: Undo Action"
   },
-  "redoAction": "Znovu vykoná poslednú akciu",
+  "redoAction": "Zopakovať poslednú akciu",
   "@redoAction": {
     "description": "GNOME Sudoku string: Redo Action"
   },
-  "play": "Prehrá",
+  "play": "Prehrať",
   "@play": {
     "description": "GNOME Sudoku string: Play"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Vlastná obtiažnosť",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,55 +400,55 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Svetlo",
+  "themeLight": "Svetlá",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Tmavý",
+  "themeDark": "Tmavá",
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accent": "Accent color",
+  "accent": "Farba akcentu",
   "@accent": {
     "description": "Settings: Accent color"
   },
-  "accentBlue": "Blue",
+  "accentBlue": "Modrá",
   "@accentBlue": {
     "description": "Settings: Blue"
   },
-  "accentTeal": "Teal",
+  "accentTeal": "Tyrkysová",
   "@accentTeal": {
     "description": "Settings: Teal"
   },
-  "accentGreen": "Green",
+  "accentGreen": "Zelená",
   "@accentGreen": {
     "description": "Settings: Green"
   },
-  "accentYellow": "Yellow",
+  "accentYellow": "Žltá",
   "@accentYellow": {
     "description": "Settings: Yellow"
   },
-  "accentOrange": "Orange",
+  "accentOrange": "Oranžová",
   "@accentOrange": {
     "description": "Settings: Orange"
   },
-  "accentRed": "Red",
+  "accentRed": "Červená",
   "@accentRed": {
     "description": "Settings: Red"
   },
-  "accentPink": "Pink",
+  "accentPink": "Ružová",
   "@accentPink": {
     "description": "Settings: Pink"
   },
-  "accentPurple": "Purple",
+  "accentPurple": "Fialová",
   "@accentPurple": {
     "description": "Settings: Purple"
   },
-  "accentSlate": "Slate",
+  "accentSlate": "Sivomodrá",
   "@accentSlate": {
     "description": "Settings: Slate"
   },
-  "accentAuto": "Follow system",
+  "accentAuto": "Podľa systému",
   "@accentAuto": {
     "description": "Settings: accent follows system"
   }

@@ -1,6 +1,6 @@
 {
   "@@locale": "ru",
-  "newGame": "Новая игра...",
+  "newGame": "Новая игра…",
   "@newGame": {
     "description": "GNOME Sudoku string: New Game…"
   },
@@ -12,11 +12,11 @@
   "@share": {
     "description": "GNOME Sudoku string: Share"
   },
-  "saveAs": "Сохранить как...",
+  "saveAs": "Сохранить как…",
   "@saveAs": {
     "description": "GNOME Sudoku string: Save As…"
   },
-  "export": "Экспорт...",
+  "export": "Экспорт…",
   "@export": {
     "description": "GNOME Sudoku string: Export…"
   },
@@ -60,7 +60,7 @@
   "@help": {
     "description": "GNOME Sudoku string: Help"
   },
-  "aboutSudoku": "О приложении",
+  "aboutSudoku": "О программе «Судоку»",
   "@aboutSudoku": {
     "description": "GNOME Sudoku string: About Sudoku"
   },
@@ -106,7 +106,7 @@
   },
   "medium": "Средняя",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Сложная",
   "@hard": {
@@ -116,11 +116,11 @@
   "@veryHard": {
     "description": "GNOME Sudoku string: Very Hard"
   },
-  "open": "Открыть...",
+  "open": "Открыть…",
   "@open": {
     "description": "GNOME Sudoku string: Open…"
   },
-  "startSharedGame": "Начать общедоступную игру",
+  "startSharedGame": "Начать совместную игру",
   "@startSharedGame": {
     "description": "GNOME Sudoku string: Start Shared Game"
   },
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Уровень масштабирования",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Малый",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Средний",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Большой",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Предупреждения",
   "@warnings": {
@@ -200,7 +204,7 @@
   "@game": {
     "description": "GNOME Sudoku string: Game"
   },
-  "move": "Переместиться",
+  "move": "Перемещение",
   "@move": {
     "description": "GNOME Sudoku string: Move"
   },
@@ -232,7 +236,7 @@
   "@undo": {
     "description": "GNOME Sudoku string: Undo"
   },
-  "redo": "Вернуть",
+  "redo": "Повторить",
   "@redo": {
     "description": "GNOME Sudoku string: Redo"
   },
@@ -256,7 +260,7 @@
   "@menu": {
     "description": "GNOME Sudoku string: Menu"
   },
-  "helpIntro": "Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9.\n\n• Click a cell or press Enter/Space to open the number picker.\n• Right-click or hold Ctrl to add earmarks (pencil marks).\n• Press E to toggle Earmark Mode.",
+  "helpIntro": "Заполните поле 9×9 так, чтобы каждая строка, столбец и блок 3×3 содержали цифры от 1 до 9.\n\n• Щёлкните ячейку или нажмите Enter/Space, чтобы открыть выбор числа.\n• Щёлкните правой кнопкой мыши или удерживайте Ctrl, чтобы добавить метки (подсказки карандашом).\n• Нажмите E, чтобы включить или отключить режим меток.",
   "@helpIntro": {
     "description": "GNOME Sudoku string: Fill the 9×9 grid so that every row, column, and 3×3 block contains the digits 1 to 9."
   },
@@ -264,15 +268,15 @@
   "@aboutText": {
     "description": "GNOME Sudoku string: Upstream © GNOME Sudoku Contributors (GPL-3.0-or-later)."
   },
-  "printMultiplePuzzles": "Print Multiple Puzzles",
+  "printMultiplePuzzles": "Печать нескольких головоломок",
   "@printMultiplePuzzles": {
     "description": "GNOME Sudoku string: Print Multiple Puzzles"
   },
-  "numberOfPuzzles": "Number of puzzles",
+  "numberOfPuzzles": "Количество головоломок",
   "@numberOfPuzzles": {
     "description": "GNOME Sudoku string: Number of puzzles"
   },
-  "puzzlesPerPage": "Puzzles per page",
+  "puzzlesPerPage": "Головоломок на странице",
   "@puzzlesPerPage": {
     "description": "GNOME Sudoku string: Puzzles per page"
   },
@@ -284,23 +288,23 @@
   "@printCurrentPuzzle": {
     "description": "GNOME Sudoku string: Print Current Puzzle"
   },
-  "print": "Печать...",
+  "print": "Печать…",
   "@print": {
     "description": "GNOME Sudoku string: Print…"
   },
-  "openPuzzle": "Open Puzzle",
+  "openPuzzle": "Открыть головоломку",
   "@openPuzzle": {
     "description": "GNOME Sudoku string: Open Puzzle"
   },
-  "enterPath": "Enter a path to a .skp / .save file or paste a puzzle string:",
+  "enterPath": "Введите путь к файлу .skp / .save или вставьте строку головоломки:",
   "@enterPath": {
     "description": "GNOME Sudoku string: Enter a path to a .skp / .save file or paste a puzzle string:"
   },
-  "filePath": "File path",
+  "filePath": "Путь к файлу",
   "@filePath": {
     "description": "GNOME Sudoku string: File path"
   },
-  "save": "Save",
+  "save": "Сохранить",
   "@save": {
     "description": "GNOME Sudoku string: Save"
   },
@@ -320,11 +324,11 @@
   "@puzzleCopied": {
     "description": "GNOME Sudoku string: Puzzle copied to clipboard"
   },
-  "saveGameAs": "Save Game As…",
+  "saveGameAs": "Сохранить игру как…",
   "@saveGameAs": {
     "description": "GNOME Sudoku string: Save Game As…"
   },
-  "exportPuzzle": "Export Puzzle…",
+  "exportPuzzle": "Экспорт головоломки…",
   "@exportPuzzle": {
     "description": "GNOME Sudoku string: Export Puzzle…"
   },
@@ -372,7 +376,7 @@
   "@veryHardDifficulty": {
     "description": "GNOME Sudoku string: Very Hard Difficulty"
   },
-  "customDifficulty": "Custom Difficulty",
+  "customDifficulty": "Нестандартная сложность",
   "@customDifficulty": {
     "description": "GNOME Sudoku string: Custom Difficulty"
   },
@@ -396,11 +400,11 @@
   "@themeSystem": {
     "description": "Settings: System"
   },
-  "themeLight": "Свет",
+  "themeLight": "Светлая",
   "@themeLight": {
     "description": "Settings: Light"
   },
-  "themeDark": "Темный",
+  "themeDark": "Тёмная",
   "@themeDark": {
     "description": "Settings: Dark"
   },

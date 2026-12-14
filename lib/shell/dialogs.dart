@@ -197,15 +197,15 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                         segments: [
                           ButtonSegment(
                             value: ZoomLevel.small,
-                            label: Text(strings(context).small),
+                            label: Text(strings(context).zoomSmall),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.medium,
-                            label: Text(strings(context).medium),
+                            label: Text(strings(context).zoomMedium),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.large,
-                            label: Text(strings(context).large),
+                            label: Text(strings(context).zoomLarge),
                           ),
                         ],
                         selected: {

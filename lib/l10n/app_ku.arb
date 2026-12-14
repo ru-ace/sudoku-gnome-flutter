@@ -106,7 +106,7 @@
   },
   "medium": "Navîn",
   "@medium": {
-    "description": "GNOME Sudoku string: Medium"
+    "description": "GNOME Sudoku string: Medium (puzzle difficulty, short label between Easy and Hard)"
   },
   "hard": "Zehmet",
   "@hard": {
@@ -150,15 +150,19 @@
   },
   "zoomLevel": "Zoom Level",
   "@zoomLevel": {
-    "description": "GNOME Sudoku string: Zoom Level"
+    "description": "GNOME Sudoku string: Zoom Level (Preferences setting for board zoom)"
   },
-  "small": "Small",
-  "@small": {
-    "description": "GNOME Sudoku string: Small"
+  "zoomSmall": "Small",
+  "@zoomSmall": {
+    "description": "GNOME Sudoku string: Small (Preferences zoom level option, not puzzle difficulty)"
   },
-  "large": "Large",
-  "@large": {
-    "description": "GNOME Sudoku string: Large"
+  "zoomMedium": "Medium",
+  "@zoomMedium": {
+    "description": "GNOME Sudoku string: Medium (Preferences zoom level option, not puzzle difficulty)"
+  },
+  "zoomLarge": "Large",
+  "@zoomLarge": {
+    "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
   "warnings": "Warnings",
   "@warnings": {
@@ -404,48 +408,48 @@
   "@themeDark": {
     "description": "Settings: Dark"
   },
-  "accentAuto": "Follow system",
-  "@accentAuto": {
-    "description": "Settings: accent follows system"
-  },
   "accent": "Accent color",
   "@accent": {
-    "description": "Settings: accent"
+    "description": "Settings: Accent color"
   },
   "accentBlue": "Blue",
   "@accentBlue": {
-    "description": "Settings: accentBlue"
+    "description": "Settings: Blue"
   },
   "accentTeal": "Teal",
   "@accentTeal": {
-    "description": "Settings: accentTeal"
+    "description": "Settings: Teal"
   },
   "accentGreen": "Green",
   "@accentGreen": {
-    "description": "Settings: accentGreen"
+    "description": "Settings: Green"
   },
   "accentYellow": "Yellow",
   "@accentYellow": {
-    "description": "Settings: accentYellow"
+    "description": "Settings: Yellow"
   },
   "accentOrange": "Orange",
   "@accentOrange": {
-    "description": "Settings: accentOrange"
+    "description": "Settings: Orange"
   },
   "accentRed": "Red",
   "@accentRed": {
-    "description": "Settings: accentRed"
+    "description": "Settings: Red"
   },
   "accentPink": "Pink",
   "@accentPink": {
-    "description": "Settings: accentPink"
+    "description": "Settings: Pink"
   },
   "accentPurple": "Purple",
   "@accentPurple": {
-    "description": "Settings: accentPurple"
+    "description": "Settings: Purple"
   },
   "accentSlate": "Slate",
   "@accentSlate": {
-    "description": "Settings: accentSlate"
+    "description": "Settings: Slate"
+  },
+  "accentAuto": "Follow system",
+  "@accentAuto": {
+    "description": "Settings: accent follows system"
   }
 }
