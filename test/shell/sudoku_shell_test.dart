@@ -121,7 +121,7 @@ void main() {
     });
 
     testWidgets(
-      'Preferences dialog shows all 14 settings including zoom-level',
+      'Preferences dialog shows all 15 settings including zoom-level and board alignment',
       (tester) async {
         final storage = MemorySudokuStorage();
         final backend = SudokuBackend(
@@ -169,6 +169,10 @@ void main() {
         expect(find.text('Number Picker on Second Click'), findsOneWidget);
         expect(find.text('Show Earmark Possibilities'), findsOneWidget);
         expect(find.text('Zoom Level'), findsOneWidget);
+        expect(find.text('Board vertical alignment'), findsOneWidget);
+        expect(find.text('Top'), findsOneWidget);
+        expect(find.text('Middle'), findsOneWidget);
+        expect(find.text('Bottom'), findsOneWidget);
         expect(find.text('Duplicate Warnings'), findsOneWidget);
         expect(find.text('Solution Warnings'), findsOneWidget);
         expect(find.text('Earmark Warnings'), findsOneWidget);
@@ -524,6 +528,16 @@ void main() {
 
       expect(find.text('Preferences'), findsOneWidget);
       expect(find.byKey(const ValueKey('pref-zoom-level')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('pref-board-vertical-alignment')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Bottom'));
+      await tester.pumpAndSettle();
+      expect(
+        backend.settings.boardVerticalAlignment,
+        BoardVerticalAlignment.bottom,
+      );
       // Модальная пауза останавливает таймер, но не переводит игру в
       // видимую паузу: метка «Paused» не должна появляться.
       expect(find.byKey(const ValueKey('paused-label')), findsNothing);

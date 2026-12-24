@@ -26,7 +26,7 @@ sources:
 ## Статическое поле — `test_driver/known_puzzle.dart`
 `KnownPuzzle.ascii` — фиксированный пазл; `KnownPuzzle.seed = 42`; `KnownPuzzle.blankCells` — известные пустые (не-fixed) клетки: `(0,0)`, `(0,2)`, `(4,4)`, `(8,5)`; `KnownPuzzle.cellKey(Coord)` — ключ `sudoku-cell-<row>-<col>`. Файл — чистый Dart, импортируется и таргетом, и host-side тестами.
 
-Таргет `test_driver/app_known_puzzle.dart`: `MemorySudokuStorage`, `nextSeed: () => KnownPuzzle.seed`, `enableTimers: false`, `enableClipboardCheck: false`.
+Таргет `test_driver/app_known_puzzle.dart`: `MemorySudokuStorage`, `nextSeed: () => KnownPuzzle.seed`, `enableTimers: false`, `enableClipboardCheck: false`. Дополнительно обработчик `enableFlutterDriverExtension` принимает команду `align:top|middle|bottom` и меняет `boardVerticalAlignment` через `backend.updateSettings` — используется в `test_driver/board_alignment_test.dart`; для прочих сообщений возвращает эхо. На широком окне (высота ограничивает размер доски) свободного вертикального пространства нет и снимки трёх режимов байт-идентичны — смещение проверяется widget-тестом на 480×800.
 
 ## Запуск drive
 ```bash

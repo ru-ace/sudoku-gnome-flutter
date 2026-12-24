@@ -164,6 +164,22 @@
   "@zoomLarge": {
     "description": "GNOME Sudoku string: Large (Preferences zoom level option, not puzzle difficulty)"
   },
+  "boardVerticalAlignment": "Board vertical alignment",
+  "@boardVerticalAlignment": {
+    "description": "Preferences setting: vertical alignment of the game board"
+  },
+  "boardAlignTop": "Top",
+  "@boardAlignTop": {
+    "description": "Preferences board vertical alignment option: align board to the top"
+  },
+  "boardAlignMiddle": "Middle",
+  "@boardAlignMiddle": {
+    "description": "Preferences board vertical alignment option: center board vertically"
+  },
+  "boardAlignBottom": "Bottom",
+  "@boardAlignBottom": {
+    "description": "Preferences board vertical alignment option: align board to the bottom"
+  },
   "warnings": "Warnings",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"

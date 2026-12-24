@@ -634,10 +634,17 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
             180.0,
             math.min(maxW, maxH) - math.min(marginH, marginV) * 2,
           );
-          final topOffset = math.min(
-            math.max(marginV, (maxH - side) / 2),
-            40.0,
-          );
+          final topOffset = switch (settings.boardVerticalAlignment) {
+            BoardVerticalAlignment.top => math.min(
+              math.max(marginV, (maxH - side) / 2),
+              40.0,
+            ),
+            BoardVerticalAlignment.middle => math.max(0.0, (maxH - side) / 2),
+            BoardVerticalAlignment.bottom => math.max(
+              0.0,
+              maxH - side - marginV,
+            ),
+          };
           final leftOffset = math.max(marginH, (maxW - side) / 2);
 
           return Stack(

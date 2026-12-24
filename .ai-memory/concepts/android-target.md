@@ -15,7 +15,7 @@ sources:
 
 # Android-таргет
 
-Шаг 7 плана ([porting-plan.md](../tasks/porting-plan.md)) завершён, пользователь тестирует порт. Шаг 8 (macOS/Windows/iOS) не начинать без подтверждения. `core` и `ui` не менялись: всё ветвление — в `shell/`.
+Шаг 7 плана ([porting-plan.md](../tasks/porting-plan.md)) завершён, пользователь тестирует порт. macOS/Windows/iOS (шаг 8) ушли в бэклог; текущая фаза — развитие и улучшение порта, новые таргеты не начинать без отдельной команды. `core` и `ui` не менялись: всё ветвление — в `shell/`.
 
 ## Создание платформы и идентификаторы
 - `flutter create --platforms=android --org tj.ace .`; в `.metadata` появился `platform: android`, `analysis_options.yaml` исключает `android/**`, сгенерированный `test/widget_test.dart` удалён как мусорный.

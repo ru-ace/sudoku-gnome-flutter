@@ -62,8 +62,10 @@ produces `precache_manifest.json`, which the service worker needs.
 
 - Flutter/Dart replaces Rust/GTK4/libadwaita; the shell is shared by the
   implemented targets.
-- Settings and saves use JSON instead of GSettings; language, theme and accent
-  were added as cross-platform settings.
+- Settings and saves use JSON instead of GSettings; language, theme, accent and
+  board vertical alignment were added as cross-platform settings.
+- Board vertical alignment (Top/Middle/Bottom, default Middle) positions the
+  board within the game area; upstream has no such setting.
 - The generator is a deterministic QQwing/fastrand port; the upstream thread
   pool is not reproduced.
 - UI follows the upstream `.blp` structure, but pixel-perfect fidelity was

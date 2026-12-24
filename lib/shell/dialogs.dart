@@ -231,6 +231,48 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(strings(context).boardVerticalAlignment),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<BoardVerticalAlignment>(
+                        key: const ValueKey('pref-board-vertical-alignment'),
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: BoardVerticalAlignment.top,
+                            label: Text(strings(context).boardAlignTop),
+                          ),
+                          ButtonSegment(
+                            value: BoardVerticalAlignment.middle,
+                            label: Text(strings(context).boardAlignMiddle),
+                          ),
+                          ButtonSegment(
+                            value: BoardVerticalAlignment.bottom,
+                            label: Text(strings(context).boardAlignBottom),
+                          ),
+                        ],
+                        selected: {settings.boardVerticalAlignment},
+                        onSelectionChanged: (selection) {
+                          widget.backend.updateSettings(
+                            settings.copyWith(
+                              boardVerticalAlignment: selection.first,
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 8,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(strings(context).accent),
                     const SizedBox(height: 8),
                     GridView.count(

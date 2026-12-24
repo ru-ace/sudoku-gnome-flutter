@@ -1,9 +1,10 @@
-// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс три
-// кроссплатформенные: язык интерфейса, тема и акцентный цвет поля.
+// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс четыре
+// кроссплатформенные: язык интерфейса, тема, акцентный цвет поля и
+// вертикальное выравнивание доски.
 // Хранение — собственный JSON на всех платформах, без GSettings.
 // Ключи апстрим-настроек совпадают с именами ключей gschema для совместимости.
 // Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel + language
-//   + theme + accent; toJsonMap/toJson, fromJson, copyWith.
+//   + theme + accent + boardVerticalAlignment; toJsonMap/toJson, fromJson, copyWith.
 import 'dart:convert';
 
 import 'enums.dart';
@@ -30,6 +31,10 @@ enum SudokuAccent {
 SudokuAccent resolveAccent(SudokuAccent selected, SudokuAccent? system) =>
     selected == SudokuAccent.auto ? (system ?? SudokuAccent.blue) : selected;
 
+/// Вертикальное выравнивание доски в игровом экране. Аналога в апстриме нет:
+/// кроссплатформенная настройка, дефолт — по центру.
+enum BoardVerticalAlignment { top, middle, bottom }
+
 class SudokuSettings {
   bool showTimer;
   bool autocleanEarmarks;
@@ -46,6 +51,7 @@ class SudokuSettings {
   String language;
   AppTheme theme;
   SudokuAccent accent;
+  BoardVerticalAlignment boardVerticalAlignment;
 
   SudokuSettings({
     this.showTimer = false,
@@ -62,6 +68,7 @@ class SudokuSettings {
     this.language = 'auto',
     this.theme = AppTheme.system,
     this.accent = SudokuAccent.auto,
+    this.boardVerticalAlignment = BoardVerticalAlignment.middle,
   });
 
   Map<String, dynamic> toJsonMap() => {
@@ -79,6 +86,7 @@ class SudokuSettings {
     'language': language,
     'theme': _themeToSchema(theme),
     'accent': accent.name,
+    'board-vertical-alignment': _boardAlignmentToSchema(boardVerticalAlignment),
   };
 
   String toJson() => const JsonEncoder.withIndent('  ').convert(toJsonMap());
@@ -132,6 +140,12 @@ class SudokuSettings {
               orElse: () => defaults.accent,
             )
           : defaults.accent,
+      boardVerticalAlignment: decoded['board-vertical-alignment'] is String
+          ? _boardAlignmentFromSchema(
+              decoded['board-vertical-alignment'] as String,
+              defaults.boardVerticalAlignment,
+            )
+          : defaults.boardVerticalAlignment,
     );
   }
 
@@ -150,6 +164,7 @@ class SudokuSettings {
     String? language,
     AppTheme? theme,
     SudokuAccent? accent,
+    BoardVerticalAlignment? boardVerticalAlignment,
   }) => SudokuSettings(
     showTimer: showTimer ?? this.showTimer,
     autocleanEarmarks: autocleanEarmarks ?? this.autocleanEarmarks,
@@ -166,6 +181,8 @@ class SudokuSettings {
     language: language ?? this.language,
     theme: theme ?? this.theme,
     accent: accent ?? this.accent,
+    boardVerticalAlignment:
+        boardVerticalAlignment ?? this.boardVerticalAlignment,
   );
 
   static String _zoomToSchema(ZoomLevel level) => switch (level) {
@@ -196,4 +213,21 @@ class SudokuSettings {
         'dark' => AppTheme.dark,
         _ => fallback,
       };
+
+  static String _boardAlignmentToSchema(BoardVerticalAlignment alignment) =>
+      switch (alignment) {
+        BoardVerticalAlignment.top => 'top',
+        BoardVerticalAlignment.middle => 'middle',
+        BoardVerticalAlignment.bottom => 'bottom',
+      };
+
+  static BoardVerticalAlignment _boardAlignmentFromSchema(
+    String value,
+    BoardVerticalAlignment fallback,
+  ) => switch (value) {
+    'top' => BoardVerticalAlignment.top,
+    'middle' => BoardVerticalAlignment.middle,
+    'bottom' => BoardVerticalAlignment.bottom,
+    _ => fallback,
+  };
 }

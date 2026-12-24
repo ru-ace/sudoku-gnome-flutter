@@ -1,5 +1,5 @@
 ---
-summary: "Пошаговый план порта GNOME Sudoku на Flutter/Dart: каркас, ядро, генератор, настройки, UI, Linux shell, web, Android (шаг 7 выполнен), остальные платформы. Читать перед портированием и при выборе следующего шага."
+summary: "Пошаговый план порта GNOME Sudoku на Flutter/Dart: каркас, ядро, генератор, настройки, UI, Linux shell, web, Android (шаг 7 выполнен), остальные платформы — бэклог. Читать перед портированием и при выборе следующего шага."
 sources:
   - ../../AGENTS.md
   - ../decisions/scope.md
@@ -46,10 +46,10 @@ sources:
 ## 7. Android — ВЫПОЛНЕНО
 Платформа добавлена (`flutter create --platforms=android --org tj.ace .`), адаптивный shell под мобильный экран (MobileShell) с тапбаром и touch-эквивалентами пикеров/pencil/undo/redo. `core` и `ui` не меняются. Детали, ловушки и проверки — [../concepts/android-target.md](../concepts/android-target.md); иконки — [platform-icons.md](platform-icons.md).
 
-Критерий подтверждён: `flutter analyze` — 0, `flutter test` — 92/92, `flutter build apk --debug` и `--release` ok, смоук на эмуляторе `pixel_agent`. Шаг 8 (macOS/Windows/iOS) начинать только после подтверждения пользователем; коммит — только по отдельной команде.
+Критерий подтверждён: `flutter analyze` — 0, `flutter test` — 92/92, `flutter build apk --debug` и `--release` ok, смоук на эмуляторе `pixel_agent`. macOS/Windows/iOS (шаг 8) — бэклог; коммит — только по отдельной команде.
 
-## 8. Остальные платформы
-macOS/Windows (десктопный shell) и iOS (мобильный shell) по той же схеме.
+## 8. Остальные платформы — БЭКЛОГ
+macOS/Windows (десктопный shell) и iOS (мобильный shell) по той же схеме. Не начинать без отдельной команды: текущая фаза — развитие и улучшение уже работающего порта (Linux, Web/PWA, Android).
 
 ## 9. Завершение
 Обновить `AGENTS.md` командами, зафиксировать устойчивые факты через `@ai-memory-keeper`, провести analyze/test/смоук-проверки, подготовить release-сборки.

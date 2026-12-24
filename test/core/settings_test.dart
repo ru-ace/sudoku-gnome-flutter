@@ -22,9 +22,10 @@ void main() {
     expect(settings.language, 'auto');
     expect(settings.theme, AppTheme.system);
     expect(settings.accent, SudokuAccent.auto);
+    expect(settings.boardVerticalAlignment, BoardVerticalAlignment.middle);
   });
 
-  test('JSON round-trip preserves all 14 settings', () {
+  test('JSON round-trip preserves all 15 settings', () {
     final settings = SudokuSettings(
       showTimer: true,
       autocleanEarmarks: true,
@@ -40,23 +41,30 @@ void main() {
       language: 'ru',
       theme: AppTheme.dark,
       accent: SudokuAccent.green,
+      boardVerticalAlignment: BoardVerticalAlignment.top,
     );
     final json = settings.toJson();
     final decoded = jsonDecode(json) as Map<String, dynamic>;
-    expect(decoded.length, 14);
+    expect(decoded.length, 15);
     expect(decoded['zoom-level'], 'large');
     expect(decoded['language'], 'ru');
     expect(decoded['theme'], 'dark');
     expect(decoded['accent'], 'green');
+    expect(decoded['board-vertical-alignment'], 'top');
     final restored = SudokuSettings.fromJson(json);
     expect(restored.toJson(), json);
   });
 
   test('unknown or missing keys fall back to defaults', () {
     final restored = SudokuSettings.fromJson(
-      '{"zoom-level":"huge","duplicate-warnings":false,"extra":1}',
+      '{"zoom-level":"huge","board-vertical-alignment":"sideways",'
+      '"duplicate-warnings":false,"extra":1}',
     );
     expect(restored.zoomLevel, ZoomLevel.medium);
+    expect(
+      restored.boardVerticalAlignment,
+      BoardVerticalAlignment.middle,
+    );
     expect(restored.duplicateWarnings, isFalse);
     expect(restored.solutionWarnings, isTrue);
     expect(SudokuSettings.fromJson('{}').toJson(), SudokuSettings().toJson());
@@ -80,9 +88,14 @@ void main() {
 
   test('copyWith changes only requested fields', () {
     final original = SudokuSettings();
-    final changed = original.copyWith(zoomLevel: ZoomLevel.small);
+    final changed = original.copyWith(
+      zoomLevel: ZoomLevel.small,
+      boardVerticalAlignment: BoardVerticalAlignment.bottom,
+    );
     expect(changed.zoomLevel, ZoomLevel.small);
+    expect(changed.boardVerticalAlignment, BoardVerticalAlignment.bottom);
     expect(changed.duplicateWarnings, original.duplicateWarnings);
     expect(original.zoomLevel, ZoomLevel.medium);
+    expect(original.boardVerticalAlignment, BoardVerticalAlignment.middle);
   });
 }

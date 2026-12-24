@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sudoku_gnome_flutter/core/backend.dart';
 import 'package:sudoku_gnome_flutter/core/enums.dart';
+import 'package:sudoku_gnome_flutter/core/settings.dart';
 import 'package:sudoku_gnome_flutter/ui/sudoku_grid.dart';
 import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
 
@@ -13,6 +14,8 @@ const String _samplePuzzle =
 Future<SudokuBackend> _pumpGrid(
   WidgetTester tester, {
   SudokuGridController? controller,
+  Size surfaceSize = const Size(480, 480),
+  BoardVerticalAlignment? alignment,
 }) async {
   final backend = SudokuBackend(
     storage: MemorySudokuStorage(),
@@ -21,14 +24,21 @@ Future<SudokuBackend> _pumpGrid(
   );
   addTearDown(backend.dispose);
   expect(backend.loadGameContent(_samplePuzzle), isTrue);
+  if (alignment != null) {
+    backend.updateSettings(
+      backend.settings.copyWith(boardVerticalAlignment: alignment),
+    );
+  }
+  await tester.binding.setSurfaceSize(surfaceSize);
+  addTearDown(() => tester.binding.setSurfaceSize(null));
 
   final gridController = controller ?? SudokuGridController();
   await tester.pumpWidget(
     MaterialApp(
       home: Scaffold(
         body: SizedBox(
-          width: 480,
-          height: 480,
+          width: surfaceSize.width,
+          height: surfaceSize.height,
           child: SudokuGridWidget(
             backend: backend,
             controller: gridController,
@@ -76,6 +86,35 @@ void main() {
       await tester.pump();
       expect(backend.gameValue(const Coord(8, 5)), isNull);
     });
+
+    testWidgets('board vertical alignment moves the grid', (tester) async {
+      const surface = Size(480, 800);
+      const cell = ValueKey('sudoku-cell-0-0');
+
+      await _pumpGrid(
+        tester,
+        surfaceSize: surface,
+        alignment: BoardVerticalAlignment.top,
+      );
+      final top = tester.getTopLeft(find.byKey(cell)).dy;
+
+      await _pumpGrid(
+        tester,
+        surfaceSize: surface,
+        alignment: BoardVerticalAlignment.middle,
+      );
+      final middle = tester.getTopLeft(find.byKey(cell)).dy;
+
+      await _pumpGrid(
+        tester,
+        surfaceSize: surface,
+        alignment: BoardVerticalAlignment.bottom,
+      );
+      final bottom = tester.getTopLeft(find.byKey(cell)).dy;
+
+      expect(middle, greaterThan(top + 40));
+      expect(bottom, greaterThan(middle + 40));
+    }, timeout: const Timeout(Duration(seconds: 30)));
 
     testWidgets('earmarkMode flips digit and Ctrl+digit input', (tester) async {
       final backend = await _pumpGrid(tester);
