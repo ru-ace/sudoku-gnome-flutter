@@ -1,10 +1,11 @@
-// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс четыре
-// кроссплатформенные: язык интерфейса, тема, акцентный цвет поля и
-// вертикальное выравнивание доски.
+// Чистый порт 11 настроек GNOME Sudoku (backend.rs:145-155) плюс пять
+// кроссплатформенных: язык интерфейса, тема, акцентный цвет поля,
+// вертикальное выравнивание доски и положение тапбара (только MobileShell).
 // Хранение — собственный JSON на всех платформах, без GSettings.
 // Ключи апстрим-настроек совпадают с именами ключей gschema для совместимости.
 // Публичный API: SudokuSettings — 10 bool-переключателей + zoomLevel + language
-//   + theme + accent + boardVerticalAlignment; toJsonMap/toJson, fromJson, copyWith.
+//   + theme + accent + boardVerticalAlignment + tapBarPosition;
+//   toJsonMap/toJson, fromJson, copyWith.
 import 'dart:convert';
 
 import 'enums.dart';
@@ -35,6 +36,10 @@ SudokuAccent resolveAccent(SudokuAccent selected, SudokuAccent? system) =>
 /// кроссплатформенная настройка, дефолт — по центру.
 enum BoardVerticalAlignment { top, middle, bottom }
 
+/// Положение тапбара в `MobileShell`. Настройка кроссплатформенная (единый
+/// JSON), но показывается только в мобильной версии; дефолт — под доской.
+enum TapBarPosition { top, boardTop, boardBottom, bottom }
+
 class SudokuSettings {
   bool showTimer;
   bool autocleanEarmarks;
@@ -52,6 +57,7 @@ class SudokuSettings {
   AppTheme theme;
   SudokuAccent accent;
   BoardVerticalAlignment boardVerticalAlignment;
+  TapBarPosition tapBarPosition;
 
   SudokuSettings({
     this.showTimer = false,
@@ -69,6 +75,7 @@ class SudokuSettings {
     this.theme = AppTheme.system,
     this.accent = SudokuAccent.auto,
     this.boardVerticalAlignment = BoardVerticalAlignment.middle,
+    this.tapBarPosition = TapBarPosition.boardBottom,
   });
 
   Map<String, dynamic> toJsonMap() => {
@@ -87,6 +94,7 @@ class SudokuSettings {
     'theme': _themeToSchema(theme),
     'accent': accent.name,
     'board-vertical-alignment': _boardAlignmentToSchema(boardVerticalAlignment),
+    'tap-bar-position': _tapBarPositionToSchema(tapBarPosition),
   };
 
   String toJson() => const JsonEncoder.withIndent('  ').convert(toJsonMap());
@@ -146,6 +154,12 @@ class SudokuSettings {
               defaults.boardVerticalAlignment,
             )
           : defaults.boardVerticalAlignment,
+      tapBarPosition: decoded['tap-bar-position'] is String
+          ? _tapBarPositionFromSchema(
+              decoded['tap-bar-position'] as String,
+              defaults.tapBarPosition,
+            )
+          : defaults.tapBarPosition,
     );
   }
 
@@ -165,6 +179,7 @@ class SudokuSettings {
     AppTheme? theme,
     SudokuAccent? accent,
     BoardVerticalAlignment? boardVerticalAlignment,
+    TapBarPosition? tapBarPosition,
   }) => SudokuSettings(
     showTimer: showTimer ?? this.showTimer,
     autocleanEarmarks: autocleanEarmarks ?? this.autocleanEarmarks,
@@ -183,6 +198,7 @@ class SudokuSettings {
     accent: accent ?? this.accent,
     boardVerticalAlignment:
         boardVerticalAlignment ?? this.boardVerticalAlignment,
+    tapBarPosition: tapBarPosition ?? this.tapBarPosition,
   );
 
   static String _zoomToSchema(ZoomLevel level) => switch (level) {
@@ -228,6 +244,25 @@ class SudokuSettings {
     'top' => BoardVerticalAlignment.top,
     'middle' => BoardVerticalAlignment.middle,
     'bottom' => BoardVerticalAlignment.bottom,
+    _ => fallback,
+  };
+
+  static String _tapBarPositionToSchema(TapBarPosition position) =>
+      switch (position) {
+        TapBarPosition.top => 'top',
+        TapBarPosition.boardTop => 'board-top',
+        TapBarPosition.boardBottom => 'board-bottom',
+        TapBarPosition.bottom => 'bottom',
+      };
+
+  static TapBarPosition _tapBarPositionFromSchema(
+    String value,
+    TapBarPosition fallback,
+  ) => switch (value) {
+    'top' => TapBarPosition.top,
+    'board-top' => TapBarPosition.boardTop,
+    'board-bottom' => TapBarPosition.boardBottom,
+    'bottom' => TapBarPosition.bottom,
     _ => fallback,
   };
 }

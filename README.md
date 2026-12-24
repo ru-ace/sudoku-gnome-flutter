@@ -66,6 +66,9 @@ produces `precache_manifest.json`, which the service worker needs.
   board vertical alignment were added as cross-platform settings.
 - Board vertical alignment (Top/Middle/Bottom, default Middle) positions the
   board within the game area; upstream has no such setting.
+- Mobile-only Tap bar position (Top / Board top / Board bottom / Bottom, default
+  Board bottom) moves the rounded, board-width tab bar island; the board is
+  laid out together with the island so it never overlaps.
 - The generator is a deterministic QQwing/fastrand port; the upstream thread
   pool is not reproduced.
 - UI follows the upstream `.blp` structure, but pixel-perfect fidelity was

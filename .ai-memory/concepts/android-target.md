@@ -45,7 +45,8 @@ Classic + adaptive из `linux/runner/res/tj.ace.sudoku.svg` через `rsvg-co
 - Первый билд докачал Gradle 9.5.0, NDK r28c, CMake 3.22.1, Android SDK Platform 34; это нормально и больше не повторится.
 - Эмулятор `pixel_agent` (Pixel 7, API 35, google_apis x86_64), поднят через `flutter emulators --launch pixel_agent`. DTD — отдельный инстанс от `flutter run`, выполнен hot restart.
 - Визуальная проверка/снимки на Android — через `android screen capture` и `android layout` (скил `android-cli`), исключение из общего правила `flutter drive`; подробности — [testing-and-screenshots.md](../tasks/testing-and-screenshots.md).
-- Смоук: стартовый экран → Start Game → тапбар в порядке New Game → Preferences → Earmark Mode → Undo → Redo; long-press открывает value picker; ввод 5, undo/redo работают; настройки открываются (14 параметров, zoom); системная Back закрывает настройки; runtime errors нет.
+- Тапбар — скруглённый остров шириной с доску (X как у доски), положение задаёт мобильная настройка `tapBarPosition` (дефолт Board bottom); доска и остров считаются вместе в `lib/ui/sudoku_layout.dart`.
+- Смоук: стартовый экран → Start Game → тапбар в порядке New Game → Preferences → Earmark Mode → Undo → Redo; long-press открывает value picker; ввод 5, undo/redo работают; настройки открываются (16 параметров, включая мобильное положение тапбара); системная Back закрывает настройки; runtime errors нет.
 
 ## Окружение
 - Удалён пакет `android-sdk-cmdline-tools-latest` (ставил `/opt/android-sdk` и profile.d с неверным `ANDROID_HOME`); `ANDROID_HOME`/`ANDROID_SDK_ROOT` = `/home/ace/Android/Sdk` в `~/.zshrc` и `~/.profile`, Flutter config указывает туда же. Остался безобидный warning про два `adb` (`/usr/bin/adb` из android-tools).

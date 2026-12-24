@@ -8,9 +8,12 @@ import 'package:sudoku_gnome_flutter/core/board.dart';
 import 'package:sudoku_gnome_flutter/core/enums.dart';
 import 'package:sudoku_gnome_flutter/core/settings.dart';
 import 'package:sudoku_gnome_flutter/main.dart';
+import 'package:sudoku_gnome_flutter/shell/dialogs.dart';
 import 'package:sudoku_gnome_flutter/shell/json_file_storage.dart';
 import 'package:sudoku_gnome_flutter/shell/sudoku_window.dart';
 import 'package:sudoku_gnome_flutter/ui/sudoku_grid.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_layout.dart';
+import 'package:sudoku_gnome_flutter/ui/sudoku_theme.dart';
 
 const String _samplePuzzle =
     '.6.8.93245...2..8....1.69...3.2..8.........6.....3..1.8..4..2.6..6.93.5.......1..';
@@ -121,7 +124,7 @@ void main() {
     });
 
     testWidgets(
-      'Preferences dialog shows all 15 settings including zoom-level and board alignment',
+      'Preferences dialog shows all 16 settings, mobile tab bar hidden on desktop',
       (tester) async {
         final storage = MemorySudokuStorage();
         final backend = SudokuBackend(
@@ -179,6 +182,14 @@ void main() {
         expect(find.text('Highlight Row and Column'), findsOneWidget);
         expect(find.text('Highlight Block'), findsOneWidget);
         expect(find.text('Highlight Matching Numbers'), findsOneWidget);
+        // Мобильная настройка в desktop-диалоге не показывается.
+        expect(find.byKey(const ValueKey('pref-tap-bar-position')), findsNothing);
+        expect(
+          tester
+              .widget<SudokuPreferencesBody>(find.byType(SudokuPreferencesBody))
+              .mobileShell,
+          isFalse,
+        );
 
         // Меняем Zoom Level на Large и включаем Timer and Highscores.
         await tester.ensureVisible(find.text('Large'));
@@ -532,12 +543,35 @@ void main() {
         find.byKey(const ValueKey('pref-board-vertical-alignment')),
         findsOneWidget,
       );
-      await tester.tap(find.text('Bottom'));
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('pref-board-vertical-alignment')),
+          matching: find.text('Bottom'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(
         backend.settings.boardVerticalAlignment,
         BoardVerticalAlignment.bottom,
       );
+      expect(
+        tester
+            .widget<SudokuPreferencesBody>(find.byType(SudokuPreferencesBody))
+            .mobileShell,
+        isTrue,
+      );
+      expect(
+        find.byKey(const ValueKey('pref-tap-bar-position')),
+        findsOneWidget,
+      );
+      await tester.tap(
+        find.descendant(
+          of: find.byKey(const ValueKey('pref-tap-bar-position')),
+          matching: find.text('Bottom'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(backend.settings.tapBarPosition, TapBarPosition.bottom);
       // Модальная пауза останавливает таймер, но не переводит игру в
       // видимую паузу: метка «Paused» не должна появляться.
       expect(find.byKey(const ValueKey('paused-label')), findsNothing);
@@ -549,5 +583,83 @@ void main() {
       await tester.pumpAndSettle();
       expect(backend.gamePaused, isFalse);
     });
+
+    testWidgets('tab bar island follows TapBarPosition and matches board width', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(400, 500));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final backend = SudokuBackend(
+        storage: MemorySudokuStorage(),
+        nextSeed: () => 11,
+        enableTimers: false,
+      );
+      addTearDown(backend.dispose);
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+      await tester.pumpWidget(
+        SudokuApp(
+          backend: backend,
+          mobileShell: true,
+          enableClipboardCheck: false,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final scaffold = tester.getRect(find.byType(Scaffold));
+      final appBar = tester.getRect(find.byType(AppBar));
+      final bodySize = Size(scaffold.width, scaffold.height - appBar.height);
+      final palette = SudokuBoardTheme.of(tester.element(find.byType(Scaffold)));
+
+      for (final position in TapBarPosition.values) {
+        backend.updateSettings(
+          backend.settings.copyWith(tapBarPosition: position),
+        );
+        await tester.pumpAndSettle();
+        final layout = computeSudokuGameLayout(
+          size: bodySize,
+          bottomInset: 0,
+          palette: palette,
+          alignment: BoardVerticalAlignment.middle,
+          position: position,
+        );
+        final expected = layout.island;
+        final expectedBoard = layout.board;
+        final actual = tester.getRect(
+          find.byKey(const ValueKey('mobile-tab-bar-island')),
+        );
+        expect(actual.left, closeTo(expected.left, 0.5), reason: '$position x');
+        // getRect даёт глобальные координаты: body начинается под appBar.
+        expect(
+          actual.top,
+          closeTo(expected.top + appBar.height, 0.5),
+          reason: '$position y',
+        );
+        expect(
+          actual.width,
+          closeTo(expected.width, 0.5),
+          reason: '$position width',
+        );
+        expect(
+          actual.height,
+          closeTo(expected.height, 0.5),
+          reason: '$position height',
+        );
+        // Клетки считаются от того же квадрата, что и доска: на узком окне
+        // собственный side сетки больше, и без boardRect поле растягивается.
+        final lastCell = tester.getRect(
+          find.byKey(const ValueKey('sudoku-cell-8-8')),
+        );
+        expect(
+          lastCell.right,
+          lessThanOrEqualTo(expectedBoard.right + 1),
+          reason: '$position cells overflow board horizontally',
+        );
+        expect(
+          lastCell.bottom,
+          lessThanOrEqualTo(expectedBoard.bottom + appBar.height + 1),
+          reason: '$position cells overflow board vertically',
+        );
+      }
+    }, timeout: const Timeout(Duration(seconds: 30)));
   });
 }

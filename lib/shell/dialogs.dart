@@ -20,6 +20,14 @@ import '../core/settings.dart';
 import 'platform_files.dart';
 import 'system_accent.dart';
 
+/// Подпись сегмента `SegmentedButton`: растягиваем на всю ширину сегмента и
+/// центрируем каждую строку. Иначе двухстрочные подписи переносятся, но их
+/// строки выравниваются по левому краю и выглядят сдвинутыми.
+Widget _segmentLabel(BuildContext context, String label) => SizedBox(
+  width: double.infinity,
+  child: Text(label, textAlign: TextAlign.center, maxLines: 2),
+);
+
 /// Диалог настроек (`origin/src/blueprints/preferences-dialog.blp` + `zoom-level`).
 Future<void> showSudokuPreferencesDialog(
   BuildContext context,
@@ -43,7 +51,7 @@ class _SudokuPreferencesDialog extends StatelessWidget {
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
-          child: SudokuPreferencesBody(backend: backend),
+          child: SudokuPreferencesBody(backend: backend, mobileShell: false),
         ),
       ),
       actions: [
@@ -59,8 +67,17 @@ class _SudokuPreferencesDialog extends StatelessWidget {
 /// Общее тело настроек для диалога (DesktopShell) и экрана (MobileShell).
 class SudokuPreferencesBody extends StatefulWidget {
   final SudokuBackend backend;
+  /// Признак MobileShell. Секции только для мобильной версии оборачивать в
+  /// `if (widget.mobileShell)`, только для desktop — в `if (!widget.mobileShell)`.
+  /// Передаётся явно точками входа, а не через `useMobileShell`, чтобы тесты с
+  /// инъекцией `mobileShell: true` были детерминированы.
+  final bool mobileShell;
 
-  const SudokuPreferencesBody({super.key, required this.backend});
+  const SudokuPreferencesBody({
+    super.key,
+    required this.backend,
+    this.mobileShell = false,
+  });
 
   @override
   State<SudokuPreferencesBody> createState() => SudokuPreferencesBodyState();
@@ -157,15 +174,15 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                         segments: [
                           ButtonSegment(
                             value: AppTheme.system,
-                            label: Text(strings(context).themeSystem),
+                            label: _segmentLabel(context, strings(context).themeSystem),
                           ),
                           ButtonSegment(
                             value: AppTheme.light,
-                            label: Text(strings(context).themeLight),
+                            label: _segmentLabel(context, strings(context).themeLight),
                           ),
                           ButtonSegment(
                             value: AppTheme.dark,
-                            label: Text(strings(context).themeDark),
+                            label: _segmentLabel(context, strings(context).themeDark),
                           ),
                         ],
                         selected: {settings.theme},
@@ -197,15 +214,15 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                         segments: [
                           ButtonSegment(
                             value: ZoomLevel.small,
-                            label: Text(strings(context).zoomSmall),
+                            label: _segmentLabel(context, strings(context).zoomSmall),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.medium,
-                            label: Text(strings(context).zoomMedium),
+                            label: _segmentLabel(context, strings(context).zoomMedium),
                           ),
                           ButtonSegment(
                             value: ZoomLevel.large,
-                            label: Text(strings(context).zoomLarge),
+                            label: _segmentLabel(context, strings(context).zoomLarge),
                           ),
                         ],
                         selected: {
@@ -241,15 +258,15 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                         segments: [
                           ButtonSegment(
                             value: BoardVerticalAlignment.top,
-                            label: Text(strings(context).boardAlignTop),
+                            label: _segmentLabel(context, strings(context).boardAlignTop),
                           ),
                           ButtonSegment(
                             value: BoardVerticalAlignment.middle,
-                            label: Text(strings(context).boardAlignMiddle),
+                            label: _segmentLabel(context, strings(context).boardAlignMiddle),
                           ),
                           ButtonSegment(
                             value: BoardVerticalAlignment.bottom,
-                            label: Text(strings(context).boardAlignBottom),
+                            label: _segmentLabel(context, strings(context).boardAlignBottom),
                           ),
                         ],
                         selected: {settings.boardVerticalAlignment},
@@ -265,6 +282,53 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                   ],
                 ),
               ),
+              if (widget.mobileShell)
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(strings(context).tapBarPosition),
+                      const SizedBox(height: 8),
+                      SizedBox(
+                        width: double.infinity,
+                        child: SegmentedButton<TapBarPosition>(
+                          key: const ValueKey('pref-tap-bar-position'),
+                          showSelectedIcon: false,
+                          segments: [
+                            ButtonSegment(
+                              value: TapBarPosition.top,
+                              label: _segmentLabel(context, strings(context).tapBarTop),
+                            ),
+                            ButtonSegment(
+                              value: TapBarPosition.boardTop,
+                              label: _segmentLabel(context, strings(context).tapBarBoardTop),
+                            ),
+                            ButtonSegment(
+                              value: TapBarPosition.boardBottom,
+                              label: _segmentLabel(context, strings(context).tapBarBoardBottom),
+                            ),
+                            ButtonSegment(
+                              value: TapBarPosition.bottom,
+                              label: _segmentLabel(context, strings(context).tapBarBottom),
+                            ),
+                          ],
+                          selected: {settings.tapBarPosition},
+                          onSelectionChanged: (selection) {
+                            widget.backend.updateSettings(
+                              settings.copyWith(
+                                tapBarPosition: selection.first,
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,

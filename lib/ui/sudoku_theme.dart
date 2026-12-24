@@ -54,6 +54,17 @@ class SudokuBoardTheme {
     this.cornerRadius = 10.0,
   });
 
+  /// Отступ доски от края области по горизонтали/вертикали (бывший
+  /// `_calcAlign` в `sudoku_grid.dart`): 8/10 px при ширине ≤360, 23/25 px
+  /// при ≥600, линейно между ними. Используется и доской, и тапбаром.
+  double boardEdgeMargin(double size) {
+    final minMargin = isDark ? 10.0 : 8.0;
+    final maxMargin = isDark ? 25.0 : 23.0;
+    if (size > 600) return maxMargin;
+    final factor = ((size - 360.0) / (600.0 - 360.0)).clamp(0.0, 1.0);
+    return minMargin + (maxMargin - minMargin) * factor;
+  }
+
   factory SudokuBoardTheme.of(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;

@@ -33,12 +33,16 @@ class SudokuGridWidget extends StatefulWidget {
   final SudokuBackend backend;
   final SudokuGridController? controller;
   final VoidCallback? onCompletedAnimationFinished;
+  /// Положение доски, посчитанное shell вместе с тапбаром. Если null — сетка
+  /// считает геометрию сама (desktop, unit-тесты).
+  final Rect? boardRect;
 
   const SudokuGridWidget({
     super.key,
     required this.backend,
     this.controller,
     this.onCompletedAnimationFinished,
+    this.boardRect,
   });
 
   @override
@@ -628,8 +632,8 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
           final maxH = constraints.maxHeight.isFinite
               ? constraints.maxHeight
               : 420.0;
-          final marginH = _calcAlign(maxW, palette.isDark);
-          final marginV = _calcAlign(maxH, palette.isDark);
+          final marginH = palette.boardEdgeMargin(maxW);
+          final marginV = palette.boardEdgeMargin(maxH);
           final side = math.max(
             180.0,
             math.min(maxW, maxH) - math.min(marginH, marginV) * 2,
@@ -646,21 +650,25 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
             ),
           };
           final leftOffset = math.max(marginH, (maxW - side) / 2);
+          final boardRect = widget.boardRect ??
+              Rect.fromLTWH(leftOffset, topOffset, side, side);
 
           return Stack(
             children: [
               Positioned(
-                left: leftOffset,
-                top: topOffset,
-                width: side,
-                height: side,
+                left: boardRect.left,
+                top: boardRect.top,
+                width: boardRect.width,
+                height: boardRect.height,
                 child: CompositedTransformTarget(
                   link: _gridLink,
                   child: OverlayPortal(
                     controller: _popoverController,
                     overlayChildBuilder: _buildPopoverOverlay,
                     child: _buildGridBox(
-                      side: side,
+                      // Клетки должны считаться от того же квадрата, что и
+                      // Positioned: иначе на узких окнах поле растягивается.
+                      side: boardRect.width,
                       palette: palette,
                       settings: settings,
                       paused: paused,
@@ -674,14 +682,6 @@ class SudokuGridWidgetState extends State<SudokuGridWidget>
         },
       ),
     );
-  }
-
-  double _calcAlign(double size, bool isDark) {
-    final minMargin = isDark ? 10.0 : 8.0;
-    final maxMargin = isDark ? 25.0 : 23.0;
-    if (size > 600) return maxMargin;
-    final factor = ((size - 360.0) / (600.0 - 360.0)).clamp(0.0, 1.0);
-    return minMargin + (maxMargin - minMargin) * factor;
   }
 
   Widget _buildGridBox({

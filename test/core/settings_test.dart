@@ -23,9 +23,10 @@ void main() {
     expect(settings.theme, AppTheme.system);
     expect(settings.accent, SudokuAccent.auto);
     expect(settings.boardVerticalAlignment, BoardVerticalAlignment.middle);
+    expect(settings.tapBarPosition, TapBarPosition.boardBottom);
   });
 
-  test('JSON round-trip preserves all 15 settings', () {
+  test('JSON round-trip preserves all 16 settings', () {
     final settings = SudokuSettings(
       showTimer: true,
       autocleanEarmarks: true,
@@ -42,15 +43,17 @@ void main() {
       theme: AppTheme.dark,
       accent: SudokuAccent.green,
       boardVerticalAlignment: BoardVerticalAlignment.top,
+      tapBarPosition: TapBarPosition.boardTop,
     );
     final json = settings.toJson();
     final decoded = jsonDecode(json) as Map<String, dynamic>;
-    expect(decoded.length, 15);
+    expect(decoded.length, 16);
     expect(decoded['zoom-level'], 'large');
     expect(decoded['language'], 'ru');
     expect(decoded['theme'], 'dark');
     expect(decoded['accent'], 'green');
     expect(decoded['board-vertical-alignment'], 'top');
+    expect(decoded['tap-bar-position'], 'board-top');
     final restored = SudokuSettings.fromJson(json);
     expect(restored.toJson(), json);
   });
@@ -58,13 +61,14 @@ void main() {
   test('unknown or missing keys fall back to defaults', () {
     final restored = SudokuSettings.fromJson(
       '{"zoom-level":"huge","board-vertical-alignment":"sideways",'
-      '"duplicate-warnings":false,"extra":1}',
+      '"tap-bar-position":"floating","duplicate-warnings":false,"extra":1}',
     );
     expect(restored.zoomLevel, ZoomLevel.medium);
     expect(
       restored.boardVerticalAlignment,
       BoardVerticalAlignment.middle,
     );
+    expect(restored.tapBarPosition, TapBarPosition.boardBottom);
     expect(restored.duplicateWarnings, isFalse);
     expect(restored.solutionWarnings, isTrue);
     expect(SudokuSettings.fromJson('{}').toJson(), SudokuSettings().toJson());
@@ -91,11 +95,14 @@ void main() {
     final changed = original.copyWith(
       zoomLevel: ZoomLevel.small,
       boardVerticalAlignment: BoardVerticalAlignment.bottom,
+      tapBarPosition: TapBarPosition.bottom,
     );
     expect(changed.zoomLevel, ZoomLevel.small);
     expect(changed.boardVerticalAlignment, BoardVerticalAlignment.bottom);
+    expect(changed.tapBarPosition, TapBarPosition.bottom);
     expect(changed.duplicateWarnings, original.duplicateWarnings);
     expect(original.zoomLevel, ZoomLevel.medium);
     expect(original.boardVerticalAlignment, BoardVerticalAlignment.middle);
+    expect(original.tapBarPosition, TapBarPosition.boardBottom);
   });
 }

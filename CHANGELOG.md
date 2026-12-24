@@ -5,6 +5,32 @@ All notable changes to this project are documented here. The format is based on
 follow the tags in this repository. The Flutter build number (`+1`) is not part
 of the public version.
 
+## [1.2.3] - 2026-12-24
+
+### Added
+
+- `Board vertical alignment` setting (Top / Middle / Bottom, default Middle)
+  positions the board within the game area.
+- Mobile-only `Tap bar position` setting (Top / Board top / Board bottom /
+  Bottom, default Board bottom). The tab bar is now a rounded island with the
+  board's width and X alignment; the board is laid out together with the island
+  and never overlaps it.
+- Shell-scoped preferences: `SudokuPreferencesBody` takes an explicit
+  `mobileShell` flag, so mobile-only sections and future desktop-only sections
+  can be hidden per shell.
+
+### Changed
+
+- New ARB keys are added only to the English and Russian catalogs; all other
+  locales use the automatic English fallback from `flutter gen-l10n`.
+- All `SegmentedButton` labels go through a shared centering helper, so
+  two-line options align the same way as one-line options.
+
+### Fixed
+
+- The board no longer stretches on narrow mobile viewports: cell sizes are now
+  derived from the same square as the board position.
+
 ## [1.2.2] - 2026-12-14
 
 ### Added
@@ -140,6 +166,7 @@ the board UI, the Linux shell, localization, and the web/PWA target.
 - Completion animation and the trimmed quit dialog restored.
 - Popover positioning stabilized and drive tests pinned to a fixed puzzle.
 
+[1.2.3]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.3
 [1.2.2]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.2
 [1.2.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.1
 [1.2.0]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.0

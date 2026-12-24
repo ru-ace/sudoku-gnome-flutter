@@ -12,31 +12,56 @@ import 'package:sudoku_gnome_flutter/main.dart' as app;
 import 'known_puzzle.dart';
 
 void main() {
+  // `--dart-define=MOBILE_SHELL=true` позволяет снимать MobileShell на Linux.
+  const mobileShell = bool.fromEnvironment('MOBILE_SHELL');
   final backend = SudokuBackend(
     storage: MemorySudokuStorage(),
     nextSeed: () => KnownPuzzle.seed,
     enableTimers: false,
   );
-  // Команда drive-теста: переключить выравнивание доски без прохода по меню.
-  // Для остальных сообщений обработчик возвращает null (обычный requestData).
+  // Команды drive-теста: `align:*` и `pos:*` меняют настройки без прохода по
+  // меню. Для прочих сообщений обработчик возвращает эхо.
   enableFlutterDriverExtension(
     handler: (message) async {
       if (message == null) return '';
-      if (!message.startsWith('align:')) return message;
-      final value = message.substring('align:'.length);
-      final alignment = switch (value) {
-        'top' => BoardVerticalAlignment.top,
-        'middle' => BoardVerticalAlignment.middle,
-        'bottom' => BoardVerticalAlignment.bottom,
-        _ => null,
-      };
-      if (alignment == null) return message;
-      backend.updateSettings(
-        backend.settings.copyWith(boardVerticalAlignment: alignment),
-      );
-      return value;
+      if (message.startsWith('align:')) {
+        final value = message.substring('align:'.length);
+        final alignment = switch (value) {
+          'top' => BoardVerticalAlignment.top,
+          'middle' => BoardVerticalAlignment.middle,
+          'bottom' => BoardVerticalAlignment.bottom,
+          _ => null,
+        };
+        if (alignment == null) return message;
+        backend.updateSettings(
+          backend.settings.copyWith(boardVerticalAlignment: alignment),
+        );
+        return value;
+      }
+      if (message.startsWith('pos:')) {
+        final value = message.substring('pos:'.length);
+        final position = switch (value) {
+          'top' => TapBarPosition.top,
+          'board-top' => TapBarPosition.boardTop,
+          'board-bottom' => TapBarPosition.boardBottom,
+          'bottom' => TapBarPosition.bottom,
+          _ => null,
+        };
+        if (position == null) return message;
+        backend.updateSettings(
+          backend.settings.copyWith(tapBarPosition: position),
+        );
+        return value;
+      }
+      return message;
     },
   );
   backend.loadGameContent(KnownPuzzle.ascii);
-  runApp(app.SudokuApp(backend: backend, enableClipboardCheck: false));
+  runApp(
+    app.SudokuApp(
+      backend: backend,
+      mobileShell: mobileShell,
+      enableClipboardCheck: false,
+    ),
+  );
 }

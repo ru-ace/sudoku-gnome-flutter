@@ -31,7 +31,7 @@ class SudokuPreferencesScreen extends StatelessWidget {
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 420),
-              child: SudokuPreferencesBody(backend: backend),
+              child: SudokuPreferencesBody(backend: backend, mobileShell: true),
             ),
           ),
         ),

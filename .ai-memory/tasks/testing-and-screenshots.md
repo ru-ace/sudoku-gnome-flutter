@@ -26,7 +26,7 @@ sources:
 ## Статическое поле — `test_driver/known_puzzle.dart`
 `KnownPuzzle.ascii` — фиксированный пазл; `KnownPuzzle.seed = 42`; `KnownPuzzle.blankCells` — известные пустые (не-fixed) клетки: `(0,0)`, `(0,2)`, `(4,4)`, `(8,5)`; `KnownPuzzle.cellKey(Coord)` — ключ `sudoku-cell-<row>-<col>`. Файл — чистый Dart, импортируется и таргетом, и host-side тестами.
 
-Таргет `test_driver/app_known_puzzle.dart`: `MemorySudokuStorage`, `nextSeed: () => KnownPuzzle.seed`, `enableTimers: false`, `enableClipboardCheck: false`. Дополнительно обработчик `enableFlutterDriverExtension` принимает команду `align:top|middle|bottom` и меняет `boardVerticalAlignment` через `backend.updateSettings` — используется в `test_driver/board_alignment_test.dart`; для прочих сообщений возвращает эхо. На широком окне (высота ограничивает размер доски) свободного вертикального пространства нет и снимки трёх режимов байт-идентичны — смещение проверяется widget-тестом на 480×800.
+Таргет `test_driver/app_known_puzzle.dart`: `MemorySudokuStorage`, `nextSeed: () => KnownPuzzle.seed`, `enableTimers: false`, `enableClipboardCheck: false`. Дополнительно обработчик `enableFlutterDriverExtension` принимает команды `align:top|middle|bottom` (меняет `boardVerticalAlignment`, `test_driver/board_alignment_test.dart`) и `pos:top|board-top|board-bottom|bottom` (меняет `tapBarPosition`, `test_driver/mobile_tab_bar_test.dart`) через `backend.updateSettings`; для прочих сообщений возвращает эхо. `--dart-define=MOBILE_SHELL=true` в таргете включает MobileShell на Linux для снимков тапбара. На широком окне (высота ограничивает размер доски) свободного вертикального пространства нет и снимки трёх режимов байт-идентичны — смещение проверяется widget-тестом на 480×800.
 
 ## Запуск drive
 ```bash

@@ -11,6 +11,8 @@ import '../core/game.dart';
 import '../core/settings.dart';
 import '../ui/localized_labels.dart';
 import '../ui/sudoku_grid.dart';
+import '../ui/sudoku_layout.dart';
+import '../ui/sudoku_theme.dart';
 import 'dialogs.dart';
 import 'platform_files.dart';
 
@@ -334,9 +336,21 @@ class SudokuGameViewState extends State<SudokuGameView> {
                 if (!widget.mobileShell) widget.menuButton,
               ],
             ),
-            body: Stack(
-              children: [
-                GestureDetector(
+            body: LayoutBuilder(
+              builder: (context, bodyConstraints) {
+                final layout = widget.mobileShell
+                    ? computeSudokuGameLayout(
+                        size: bodyConstraints.biggest,
+                        bottomInset: MediaQuery.paddingOf(context).bottom,
+                        palette: SudokuBoardTheme.of(context),
+                        alignment:
+                            widget.backend.settings.boardVerticalAlignment,
+                        position: widget.backend.settings.tapBarPosition,
+                      )
+                    : null;
+                return Stack(
+                  children: [
+                    GestureDetector(
                   behavior: HitTestBehavior.translucent,
                   onTap: () {
                     if (hasGame && !widget.backend.gamePaused) {
@@ -352,6 +366,7 @@ class SudokuGameViewState extends State<SudokuGameView> {
                     backend: widget.backend,
                     controller: widget.gridController,
                     onCompletedAnimationFinished: showCompletedDialog,
+                    boardRect: layout?.board,
                   ),
                 ),
                 // `game-view.blp:5-7` + `game_view.rs:574-588`: label «Paused»
@@ -394,10 +409,17 @@ class SudokuGameViewState extends State<SudokuGameView> {
                       ),
                     ),
                   ),
+                    if (layout != null)
+                      Positioned.fromRect(
+                        rect: layout.island,
+                        child: _buildMobileTabBar(context, showRedo),
+                      ),
               ],
+                );
+              },
             ),
             bottomNavigationBar: widget.mobileShell
-                ? _buildMobileTabBar(context, showRedo)
+                ? null
                 : portrait
                     ? BottomAppBar(
                         height: 56,
@@ -419,33 +441,43 @@ class SudokuGameViewState extends State<SudokuGameView> {
     );
   }
 
-  /// Нижний тапбар MobileShell: undo, redo, mode, new game, settings.
+  /// Тапбар MobileShell: ширина и X совпадают с доской, положение задаёт
+  /// `computeSudokuGameLayout`. Цвет — штатный цвет `BottomAppBar`, скругление
+  /// и обрезка — как у доски (`SudokuBoardTheme.cornerRadius`).
   Widget _buildMobileTabBar(BuildContext context, bool showRedo) {
-    return BottomAppBar(
-      height: 60,
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Row(
-        children: [
-          Expanded(
-            child: IconButton(
-              key: const ValueKey('mobile-new-game-button'),
-              tooltip: strings(context).newGame,
-              icon: const Icon(Icons.add_circle_outline),
-              onPressed: widget.onNewGame,
+    final palette = SudokuBoardTheme.of(context);
+    return Container(
+      key: const ValueKey('mobile-tab-bar-island'),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(palette.cornerRadius),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: BottomAppBar(
+        height: 60,
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: IconButton(
+                key: const ValueKey('mobile-new-game-button'),
+                tooltip: strings(context).newGame,
+                icon: const Icon(Icons.add_circle_outline),
+                onPressed: widget.onNewGame,
+              ),
             ),
-          ),
-          Expanded(
-            child: IconButton(
-              key: const ValueKey('mobile-settings-button'),
-              tooltip: strings(context).preferences,
-              icon: const Icon(Icons.settings_outlined),
-              onPressed: widget.onSettings,
+            Expanded(
+              child: IconButton(
+                key: const ValueKey('mobile-settings-button'),
+                tooltip: strings(context).preferences,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: widget.onSettings,
+              ),
             ),
-          ),
-          Expanded(child: _earmarkModeButton()),
-          Expanded(child: _undoButton()),
-          if (showRedo) Expanded(child: _redoButton()),
-        ],
+            Expanded(child: _earmarkModeButton()),
+            Expanded(child: _undoButton()),
+            if (showRedo) Expanded(child: _redoButton()),
+          ],
+        ),
       ),
     );
   }

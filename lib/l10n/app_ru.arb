@@ -180,6 +180,26 @@
   "@boardAlignBottom": {
     "description": "Preferences board vertical alignment option: align board to the bottom"
   },
+  "tapBarPosition": "Положение тапбара",
+  "@tapBarPosition": {
+    "description": "Mobile-only Preferences setting: position of the bottom tab bar"
+  },
+  "tapBarTop": "Верх",
+  "@tapBarTop": {
+    "description": "Mobile tab bar position option: directly under the app bar"
+  },
+  "tapBarBoardTop": "Над доской",
+  "@tapBarBoardTop": {
+    "description": "Mobile tab bar position option: attached above the board"
+  },
+  "tapBarBoardBottom": "Под доской",
+  "@tapBarBoardBottom": {
+    "description": "Mobile tab bar position option: attached below the board"
+  },
+  "tapBarBottom": "Низ",
+  "@tapBarBottom": {
+    "description": "Mobile tab bar position option: bottom of the screen"
+  },
   "warnings": "Предупреждения",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"
