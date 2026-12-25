@@ -44,6 +44,8 @@ void main() {
       backend.generateGame(seed: 7);
       expect(backend.gameExists, isTrue);
       expect(backend.gameDifficulty, DifficultyCategory.easy);
+      // Новая игра сохраняется сразу, ещё до первого хода.
+      expect(storage.activeSaveJson, isNotNull);
 
       // Найти первую не-fixed клетку и записать туда цифру.
       Coord? emptyPos;
@@ -66,8 +68,8 @@ void main() {
 
       backend.gameUndo();
       expect(backend.gameValue(target), isNull);
-      // Пустая доска не сохраняется (как и в апстриме).
-      expect(storage.activeSaveJson, isNull);
+      // По новой семантике пустая доска тоже остаётся сохранённой.
+      expect(storage.activeSaveJson, isNotNull);
       expect(backend.gameCanUndo, isTrue); // Redo-стек не пуст.
       backend.gameRedo();
       expect(backend.gameValue(target), 4);
@@ -85,6 +87,64 @@ void main() {
       addTearDown(restored.dispose);
       expect(restored.gameExists, isTrue);
       expect(restored.gameValue(target), 4);
+    });
+
+    test('fresh empty game survives restart', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 42,
+        enableTimers: false,
+      );
+      backend.setSelectedDifficulty(DifficultyCategory.easy);
+      backend.generateGame(seed: 42);
+      expect(backend.gameIsEmpty, isTrue);
+      expect(storage.activeSaveJson, isNotNull);
+      backend.dispose();
+
+      final restored = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 42,
+        enableTimers: false,
+      );
+      addTearDown(restored.dispose);
+      expect(restored.gameExists, isTrue);
+      expect(restored.gameIsEmpty, isTrue);
+      expect(restored.gameDifficulty, DifficultyCategory.easy);
+    });
+
+    test('undo back to empty board survives restart', () {
+      final storage = MemorySudokuStorage();
+      final backend = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 42,
+        enableTimers: false,
+      );
+      expect(backend.loadGameContent(_samplePuzzle), isTrue);
+      Coord? target;
+      for (var r = 0; r < 9 && target == null; r++) {
+        for (var c = 0; c < 9; c++) {
+          final pos = Coord(r, c);
+          if (!backend.gameFixed(pos)) {
+            target = pos;
+            break;
+          }
+        }
+      }
+      backend.gameSetValue(target!, 5);
+      backend.gameUndo();
+      expect(backend.gameIsEmpty, isTrue);
+      expect(storage.activeSaveJson, isNotNull);
+      backend.dispose();
+
+      final restored = SudokuBackend(
+        storage: storage,
+        nextSeed: () => 42,
+        enableTimers: false,
+      );
+      addTearDown(restored.dispose);
+      expect(restored.gameExists, isTrue);
+      expect(restored.gameIsEmpty, isTrue);
     });
 
     test('showPossibilities enables earmarks immediately on toggle', () {

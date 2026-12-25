@@ -1,6 +1,6 @@
 /// Версия приложения для UI. Синхронизируется с `pubspec.yaml` вручную:
 /// при смене версии обновляются оба места.
-const String appVersion = '1.2.3';
+const String appVersion = '1.2.4';
 
 /// Апстрим, на котором основан порт.
 const String upstreamUrl = 'https://gitlab.gnome.org/GNOME/gnome-sudoku/';

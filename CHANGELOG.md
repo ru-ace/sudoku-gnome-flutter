@@ -5,6 +5,28 @@ All notable changes to this project are documented here. The format is based on
 follow the tags in this repository. The Flutter build number (`+1`) is not part
 of the public version.
 
+## [1.2.4] - 2026-12-25
+
+### Added
+
+- Web/PWA settings have a `Check for updates` button next to the version. It
+  forces an update check without the daily limit and shows an `Already up to
+  date` feedback toast; automatic checks stay silent.
+
+### Changed
+
+- The app now selects its own service worker registration by script URL,
+  activates a waiting worker via `SKIP_WAITING`, and cache-busts the update
+  manifest for manual checks.
+- Active save lifecycle: a game is saved from the moment it is started and
+  after every action, including an empty board after undoing back to the
+  beginning. Only successful completion removes the active save (the finished
+  board is still archived).
+
+### Fixed
+
+- Repeated update toasts no longer cancel each other with stale timers.
+
 ## [1.2.3] - 2026-12-24
 
 ### Added
@@ -166,6 +188,7 @@ the board UI, the Linux shell, localization, and the web/PWA target.
 - Completion animation and the trimmed quit dialog restored.
 - Popover positioning stabilized and drive tests pinned to a fixed puzzle.
 
+[1.2.4]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.4
 [1.2.3]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.3
 [1.2.2]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.2
 [1.2.1]: https://github.com/ru-ace/sudoku-gnome-flutter/releases/tag/v1.2.1

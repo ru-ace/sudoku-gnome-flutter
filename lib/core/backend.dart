@@ -345,6 +345,9 @@ class SudokuBackend {
     setEarmarkMode(false);
     gameEnableAllPossibilities();
     _onGameChanged();
+    // Сохраняем сразу: новая игра/импорт должны пережить рестарт даже до
+    // первого хода (пустая доска теперь тоже сериализуется).
+    saveGame();
   }
 
   void deleteGame() {
@@ -383,9 +386,10 @@ class SudokuBackend {
 
   String? serializeActiveGameJson() {
     final current = _game;
-    if (current == null ||
-        current.board.isComplete() ||
-        current.board.isEmpty()) {
+    // Пустая доска тоже сохраняется: пользователь должен вернуться к своей
+    // игре после рестарта, даже если выбрал сложность и ещё не сделал ход.
+    // Исключение — завершённая игра (active save удаляется saveCompleted()).
+    if (current == null || current.board.isComplete()) {
       return null;
     }
     final elapsedTime = _settings.showTimer ? current.totalTimePlayed : -1.0;

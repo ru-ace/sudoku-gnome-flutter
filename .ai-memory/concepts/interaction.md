@@ -40,4 +40,6 @@ sources:
 Диалог завершения — санкционированная девиация (п. 18 [decisions/scope.md](../decisions/scope.md)): только `start-menu` и `play-again`, ответа `quit` и `onQuit` в `SudokuGameView` нет; `SudokuWindow.onQuit` (Ctrl+Q/меню) сохранён, ARB-ключ `quit` остаётся для шорткатов в [dialogs.dart](../../lib/shell/dialogs.dart). Регресс — `test/shell/completion_test.dart`: доска 80 цифр + пустая (8,8), `gameSetValue`, проверки «нет `paused-label`», `SudokuCellWidget.completed=true / paused=false`, диалог без Quit.
 
 ## Undo/redo
+Сохранение при undo к пустой доске **не удаляется** (изменение девиации №15 по команде пользователя): active save пишется с начала игры и после каждого действия, включая пустую доску; исключение — успешное завершение (`saveCompleted()` удаляет save и архивирует). См. [decisions/scope.md](../decisions/scope.md), п. 15.
+
 Стек `StackItem{value_changes, earmark_changes, action}`; новый action обрезает redo (`game.rs:113-122,207-222,571-634`). Известный quirk — в [../decisions/upstream-quirks.md](../decisions/upstream-quirks.md).
