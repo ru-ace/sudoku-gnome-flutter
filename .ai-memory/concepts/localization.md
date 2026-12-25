@@ -1,5 +1,5 @@
 ---
-summary: "Flutter i18n: 92 ARB из 93 origin/po, 122 ключа (zoom* ≠ difficulty medium; схемные small/medium/large не переводятся; boardAlign* и tapBar* только en+ru); strings(context) EN-fallback, делегаты для xh; Group A (58) переведён, B/C fallback. JSON-ключи/бренды/биндинги не переводятся."
+summary: "Flutter i18n: 92 ARB из 93 origin/po, 123 ключа (zoom* ≠ difficulty medium; схемные small/medium/large не переводятся; boardAlign*, tapBar*, checkForUpdates только en+ru); strings(context) EN-fallback, делегаты для xh; Group A (58) переведён, B/C fallback. JSON-ключи/бренды/биндинги не переводятся."
 sources:
   - ../../origin/po
   - ../../l10n.yaml
@@ -15,7 +15,7 @@ sources:
 ---
 
 ## Источник и генерация
-- 93 `origin/po/*.po` → 92 `lib/l10n/app_*.arb`; пропущены 3 `@`-каталога (`ca@valencia`, `en@shaw`, `sr@latin`). 122 ключа (прежние 117 + 5 ключей тапбара `tapBarPosition`/`tapBarTop`/`tapBarBoardTop`/`tapBarBoardBottom`/`tapBarBottom`, а также 4 ключа выравнивания `boardVerticalAlignment`/`boardAlignTop`/`boardAlignMiddle`/`boardAlignBottom` — все только в `app_en.arb` и `app_ru.arb`; остальные 90 ARB не содержат этих ключей и получают English fallback при `flutter gen-l10n`; 6 ключей настроек + 11 акцентных `accent`/`accentAuto`/`accentBlue`…`accentSlate` + 1 от разделения `medium`; `accentAuto` = EN "Follow system" / RU "Как в системе"). Zoom-ключи переименованы/разделены по прямой команде пользователя: `small`→`zoomSmall`, `large`→`zoomLarge`, `medium` сохранён как короткая подпись сложности пазла, добавлен `zoomMedium` для Preferences zoom; порядок `zoomSmall`/`zoomMedium`/`zoomLarge` — сразу после `zoomLevel`, `@meta` синхронизированы из `app_en.arb`. Добавлен базовый `zh` как фолбэк для `zh_CN/HK/TW`.
+- 93 `origin/po/*.po` → 92 `lib/l10n/app_*.arb`; пропущены 3 `@`-каталога (`ca@valencia`, `en@shaw`, `sr@latin`). 123 ключа (прежние 122 + `checkForUpdates` только в en/ru; 5 ключей тапбара `tapBarPosition`/`tapBarTop`/`tapBarBoardTop`/`tapBarBoardBottom`/`tapBarBottom`, а также 4 ключа выравнивания `boardVerticalAlignment`/`boardAlignTop`/`boardAlignMiddle`/`boardAlignBottom` — все только в `app_en.arb` и `app_ru.arb`; остальные 90 ARB не содержат этих ключей и получают English fallback при `flutter gen-l10n`; 6 ключей настроек + 11 акцентных `accent`/`accentAuto`/`accentBlue`…`accentSlate` + 1 от разделения `medium`; `accentAuto` = EN "Follow system" / RU "Как в системе"). Zoom-ключи переименованы/разделены по прямой команде пользователя: `small`→`zoomSmall`, `large`→`zoomLarge`, `medium` сохранён как короткая подпись сложности пазла, добавлен `zoomMedium` для Preferences zoom; порядок `zoomSmall`/`zoomMedium`/`zoomLarge` — сразу после `zoomLevel`, `@meta` синхронизированы из `app_en.arb`. Добавлен базовый `zh` как фолбэк для `zh_CN/HK/TW`.
 - Каталоги апстрима местами устарели: непереведённые msgid'ы фолбэчат на английский; покрытие некоторых локалей низкое — ожидаемо, не баг.
 - `l10n.yaml`: `output-dir: lib/l10n/generated`, класс `AppLocalizations`; `flutter pub get` регенерирует каталог (он в `.gitignore`). Pubspec: `flutter_localizations` + `intl`, `generate: true`.
 

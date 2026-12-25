@@ -190,6 +190,10 @@ void main() {
               .mobileShell,
           isFalse,
         );
+        expect(
+          find.byKey(const ValueKey('check-for-updates-button')),
+          findsNothing,
+        );
 
         // Меняем Zoom Level на Large и включаем Timer and Highscores.
         await tester.ensureVisible(find.text('Large'));
@@ -661,5 +665,57 @@ void main() {
         );
       }
     }, timeout: const Timeout(Duration(seconds: 30)));
+  });
+
+  testWidgets('forced update check button is web-only', (tester) async {
+    final backend = SudokuBackend(
+      storage: MemorySudokuStorage(),
+      nextSeed: () => 11,
+      enableTimers: false,
+    );
+    addTearDown(backend.dispose);
+    var calls = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SudokuPreferencesBody(
+              backend: backend,
+              webTarget: true,
+              onCheckUpdates: () => calls++,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final button = find.byKey(const ValueKey('check-for-updates-button'));
+    expect(button, findsOneWidget);
+    expect(find.text('Check for updates'), findsOneWidget);
+    await tester.ensureVisible(button);
+    await tester.pumpAndSettle();
+    // Кнопка прижата к правому краю строки версии (Spacer).
+    final versionRow = find.ancestor(
+      of: button,
+      matching: find.byType(Row),
+    );
+    expect(
+      tester.getRect(button).right,
+      closeTo(tester.getRect(versionRow).right, 1),
+    );
+    await tester.tap(button);
+    expect(calls, 1);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: SudokuPreferencesBody(backend: backend, webTarget: false),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(button, findsNothing);
   });
 }

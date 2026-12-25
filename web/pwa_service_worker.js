@@ -56,6 +56,15 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Страница просит активировать уже установленного waiting-воркера, чтобы не
+// ждать закрытия всех вкладок и не показывать повторный toast «доступна новая
+// версия».
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
+});
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;

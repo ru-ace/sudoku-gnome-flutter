@@ -200,6 +200,10 @@
   "@tapBarBottom": {
     "description": "Mobile tab bar position option: bottom of the screen"
   },
+  "checkForUpdates": "Проверить обновления",
+  "@checkForUpdates": {
+    "description": "Preferences button that forces a PWA update check"
+  },
   "warnings": "Предупреждения",
   "@warnings": {
     "description": "GNOME Sudoku string: Warnings"

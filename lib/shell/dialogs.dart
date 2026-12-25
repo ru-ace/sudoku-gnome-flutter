@@ -19,6 +19,7 @@ import '../core/enums.dart';
 import '../core/settings.dart';
 import 'platform_files.dart';
 import 'system_accent.dart';
+import 'update_checker.dart';
 
 /// Подпись сегмента `SegmentedButton`: растягиваем на всю ширину сегмента и
 /// центрируем каждую строку. Иначе двухстрочные подписи переносятся, но их
@@ -72,11 +73,17 @@ class SudokuPreferencesBody extends StatefulWidget {
   /// Передаётся явно точками входа, а не через `useMobileShell`, чтобы тесты с
   /// инъекцией `mobileShell: true` были детерминированы.
   final bool mobileShell;
+  /// Принудительная проверка обновлений доступна только в PWA. Инъекция
+  /// нужна для widget-тестов на нативном хосте.
+  final bool? webTarget;
+  final VoidCallback? onCheckUpdates;
 
   const SudokuPreferencesBody({
     super.key,
     required this.backend,
     this.mobileShell = false,
+    this.webTarget,
+    this.onCheckUpdates,
   });
 
   @override
@@ -109,6 +116,7 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
   @override
   Widget build(BuildContext context) {
     final settings = widget.backend.settings;
+    final showUpdateCheck = widget.webTarget ?? isWebUpdateTarget;
     return Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -435,10 +443,33 @@ class SudokuPreferencesBodyState extends State<SudokuPreferencesBody> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      appVersion,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    // Внешний Column выровнен по левому краю и сужается до
+                    // widest child, поэтому строке явно задаём полную ширину —
+                    // иначе кнопка «прилипает» к тексту About, а не к краю.
+                    SizedBox(
+                      width: double.infinity,
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Text(
+                            appVersion,
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
+                          ),
+                          if (showUpdateCheck) ...[
+                            const Spacer(),
+                            TextButton(
+                              key: const ValueKey('check-for-updates-button'),
+                              onPressed:
+                                  widget.onCheckUpdates ?? requestUpdateCheck,
+                              child: Text(strings(context).checkForUpdates),
+                            ),
+                          ],
+                        ],
                       ),
                     ),
                     const SizedBox(height: 4),

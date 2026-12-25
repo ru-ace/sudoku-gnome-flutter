@@ -117,13 +117,19 @@
   <script>
     var sudokuCheckIntervalMs = 86400000; // не чаще раза в сутки
     var sudokuToastMs = 5000;
+    // Механизм обновления есть только в PWA; на нативных таргетах кнопка
+    // в настройках не показывается.
+    window.sudokuForceUpdateCheck = function () {};
 
+    var sudokuToastTimers = {};
     function sudokuShowToast(id, message) {
       var el = document.getElementById(id);
       if (!el) return;
       if (message) el.textContent = message;
       el.style.display = 'block';
-      window.setTimeout(function () {
+      // Повторный toast не должен гаситься таймером предыдущего.
+      if (sudokuToastTimers[id]) window.clearTimeout(sudokuToastTimers[id]);
+      sudokuToastTimers[id] = window.setTimeout(function () {
         el.style.display = 'none';
       }, sudokuToastMs);
     }
@@ -170,17 +176,21 @@
         } catch (_) {}
       }
 
-      async function checkForUpdate() {
+      async function checkForUpdate(force, announce) {
         if (document.hidden || !navigator.onLine) return;
         var now = Date.now();
-        if (now - sudokuLastCheckAt() < sudokuCheckIntervalMs) return;
+        if (!force && now - sudokuLastCheckAt() < sudokuCheckIntervalMs) return;
         sudokuRememberCheck(now);
         try {
           // precache_manifest.json не кэшируется воркером; no-cache даёт
           // серверу возможность ответить 304 и экономит трафик.
-          var response = await fetch('precache_manifest.json', {
-            cache: 'no-cache',
-          });
+          // При ручной проверке добавляем уникальный параметр: локальные
+          // серверы могут отвечать 304 и отдавать устаревший манифест из
+          // HTTP-кэша, тогда кнопка «проверить» ничего не найдёт.
+          var manifestUrl = force
+            ? 'precache_manifest.json?t=' + Date.now()
+            : 'precache_manifest.json';
+          var response = await fetch(manifestUrl, { cache: 'no-cache' });
           if (!response.ok) return;
           var manifest = await response.json();
           var entries = manifest && manifest.entries ? manifest.entries : [];
@@ -189,11 +199,37 @@
           });
           if (!main || !main.hash) return;
           var registrations = await navigator.serviceWorker.getRegistrations();
-          var active = registrations[0] &&
-            ((registrations[0].active && registrations[0].active.scriptURL) ||
-             (registrations[0].installing &&
-              registrations[0].installing.scriptURL));
-          if (sudokuVersionFromUrl(active) === main.hash) return;
+          // Ищем СВОЮ регистрацию по имени скрипта: getRegistrations()[0]
+          // может быть чужим воркером на том же origin.
+          var ours = registrations.filter(function (registration) {
+            // У ServiceWorkerRegistration нет scriptURL в 일부 браузерах —
+            // смотрим URL у active/waiting/installing воркеров.
+            return [registration.active, registration.waiting, registration.installing]
+              .some(function (worker) {
+                return worker &&
+                  String(worker.scriptURL || '').indexOf('/pwa_service_worker.js') !== -1;
+              });
+          });
+          function hashOf(worker) {
+            return worker ? sudokuVersionFromUrl(worker.scriptURL) : '';
+          }
+          // Нужная версия уже установлена, скачивается или ждёт активации —
+          // повторная регистрация и жёлтый toast не нужны.
+          var knownVersion = ours.some(function (registration) {
+            return hashOf(registration.active) === main.hash ||
+              hashOf(registration.installing) === main.hash ||
+              hashOf(registration.waiting) === main.hash;
+          });
+          if (knownVersion) {
+            var waiting = ours[0] && ours[0].waiting;
+            if (waiting && hashOf(waiting) === main.hash) {
+              waiting.postMessage({ type: 'SKIP_WAITING' });
+            }
+            if (announce) {
+              sudokuShowToast('sudoku-update-done-toast', 'Already up to date');
+            }
+            return;
+          }
 
           // Сначала уведомление, затем в следующем кадре — скачка.
           sudokuShowToast('sudoku-update-toast');
@@ -211,6 +247,11 @@
           // на текущей версии, не меняем registration и не делаем reload.
         }
       }
+
+      // Кнопка в настройках форсит проверку, обходя дневной лимит.
+      window.sudokuForceUpdateCheck = function () {
+        checkForUpdate(true, true);
+      };
 
       navigator.serviceWorker.addEventListener('controllerchange', function () {
         if (!updatePending) return;
